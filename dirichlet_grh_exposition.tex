@@ -378,7 +378,7 @@ cited Lean sources.
 \draw[arrow] (arith.south) -- (bound.north);
 \draw[arrow,rounded corners=3pt] (fibre.south) |- (bound.east);
 \draw[arrow] (bound.south) -- (zero.north);
-\draw[arrow,rounded corners=3pt] (analytic.south) |- (zero.west);
+\draw[arrow] (analytic.south) -- (analytic.south |- zero.north);
 \draw[arrow] (zero.south) -- (grh.north);
 \end{tikzpicture}
 \caption{The arithmetic and analytic estimates in the proof of Theorem~\ref{thm:grh}.}
