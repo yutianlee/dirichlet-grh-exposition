@@ -1,10 +1,10 @@
-# Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet $L$-functions
+# Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet *L*-functions
 
 *A detailed exposition* by Yutian Li · 28 November 2026
 
 [Read the paper (PDF, 665 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
 
-This paper gives a detailed exposition of Levent Alpöge’s argument for the generalized Riemann hypothesis (GRH) for Dirichlet $L$-functions. Theorem 1.1 states that for every Dirichlet character $\chi$, every zero of $L(s,\chi)$ in the strip $0<\operatorname{Re}s<1$ lies on the line $\operatorname{Re}s=1/2$. The character of conductor one gives the Riemann hypothesis for the Riemann zeta function (Corollary 1.2).
+This paper gives a detailed exposition of Levent Alpöge’s argument for the generalized Riemann hypothesis (GRH) for Dirichlet *L*-functions. If χ is a Dirichlet character and L(s, χ) = 0 with 0 < Re(s) < 1, then Re(s) = 1/2 (Theorem 1.1). The character of conductor one gives the Riemann hypothesis for the Riemann zeta function (Corollary 1.2).
 
 ## Where to begin
 
