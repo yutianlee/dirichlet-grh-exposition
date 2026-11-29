@@ -6399,6 +6399,7 @@ and the factor \(b^{-6k}\) for the selected split pair.
 \Slink{New/Spanning/Frames/OneFrame}{L614-L675}{summation of the weighted squares}.
 
 \paragraph{The orthonormal block at every finite place in \(T\).}
+\label{moment-all-place-block}
 Let \(T\) be a finite set of places stable under conjugation,
 \(A=\prod_{w\in T}E_w\), \(R=\prod_{w\in T}\mathcal O_w\),
 \(A^-=\{x:\bar x=-x\}\), \(R^-=R\cap A^-\). Use the filling's
@@ -6447,6 +6448,7 @@ translate of \(a^{-1}R^D\).
 \rangeref{Lib/SiegelWeil/OneVector/StandardQuadrics}{L96-L149}{StandardQuadrics}.
 Trace-dual bases reduce all the local blocks to the same scalar density}
 
+\phantomsection\label{moment-block-euler}
 In the prescribed dimensions \(m=n+2\varrho+4\), \(n[E:\mathbb Q]\le2^{2\varrho}\).
 The finite Euler product gives \(\zeta_R(m)\le\zeta(m)^{[E:\mathbb Q]}\).
 The integral test gives \(\zeta(m)-1\le(1+2/(m-1))2^{-m}\le2^{1-m}\).
@@ -6985,8 +6987,12 @@ In the basis adapted to the flag, hold the coordinates outside \(X'\)
 fixed on the output and use Cauchy--Schwarz on the corresponding
 input fibres. The change of basis gives input size \(l+10\). At fixed free
 coordinates solve the norm equation in the reserved block of rank
-\(d_B=6\varrho+14\). Its mass is at most \(\Lambda^{d_B(l+11)}\) by
-the translated-box estimate on p.~\pageref{moment-dot-product-boxes}.
+\(d_B=2m+4\), where \(m=3\varrho+5\). For a translate of
+\(\alpha^{-(l+10)}R^{d_B}\), the estimate at all places in \(T\)
+on pp.~\pageref{moment-all-place-block}--\pageref{moment-block-euler}
+gives mass at most \(\zeta_R(m)|\alpha|^{-(l+10)(d_B-1)}
+\le\Lambda^{d_B(l+11)}\), since \(\zeta_R(m)\le2\) and
+\(\Lambda=2/|\alpha|\ge2\).
 Each of the other \(r_i-X-d_B\) coordinates costs at most \(\Lambda^{l+11}\).
 Since \(r_i-X<99n\), the total is at most \(\Lambda^{99n(l+12)}\).
 The same bound holds at the last stage
@@ -9205,8 +9211,8 @@ left by the formal degree and the genus mass below.
 \leanref{\src{New/Spanning/Unfolding/FillingAdmissible}{207}{card_besselCoord_mul_factorial_le}}
 
 \textit{The formal degree on the chosen parameter.}
-Write \(\kappa_v\) for the integral weight at the place \(v\) in this
-paragraph, and put \(S=\sum_v\log\kappa_v\). Thus \(0\le S\le fL\).
+Write \(\kappa_v\) for the integral weight at \(v\), so that
+\(f\bar w=\sum_v\log\kappa_v\) as in Section~\ref{sec:scales}.
 The rank \(k\) is even. With \(\Delta=2r^8\), the ordered row parameter
 is
 \[
@@ -9233,7 +9239,7 @@ Indeed \(2m\Delta\le x^{42}\le\kappa_v/x\) eventually, by
 Thus \eqref{fit36-degree-product} gives
 \begin{equation}
 \begin{aligned}
- \log e_B+f\sum_{l=k-1}^{r-1}\log(l!)&=m(k-1)S+E_{\rm deg},\\
+ \log e_B+f\sum_{l=k-1}^{r-1}\log(l!)&=fm(k-1)\bar w+E_{\rm deg},\\
  0\le E_{\rm deg}-f\log\!\left(\Delta^{\binom m2}
             \prod_{j=1}^{m-1}j!\right)&\le fm(k-1)/x .
 \end{aligned}
@@ -9272,7 +9278,7 @@ Put
 \]
 Proposition~\ref{prop:scales} chooses the fine prime in a dyadic interval, so
 \[
- \log N=mS/f+(m-1)G-\tfrac{15}{2}L+E_N,
+ \log N=m\bar w+(m-1)G-\tfrac{15}{2}L+E_N,
  \qquad 0\le E_N\le\log 2 .
 \]
 Also write \(e_N=\log(1-N^{-k})\), so
@@ -9284,13 +9290,13 @@ Also write \(e_N=\log(1-N^{-k})\), so
  \log(C/I)
  &=fk\bigl(\log M-\tfrac{15}{2}L\bigr)
        +\log\bigl(d_B((k-1)!)^f\bigr)+T,\label{fit36-ratio-center}\\
- T&=mS-f(m-1)(\varrho G+h_0)
+ T&=fm\bar w-f(m-1)(\varrho G+h_0)
            +fkE_N-E_{\rm deg}-E_{\rm mass}+fe_N.
  \label{fit36-ratio-remainder}
 \end{align}
 Here \(\sum_{j=k}^{r-1}j=(m-1)(k+\varrho)\), since \(r=k+m-1\)
 and \(m=2\varrho+2\). The power \(u_M\) cancels the remaining unipotent
-factor. As \(S\le fL\), \(G,|h_0|\ll L\), and \(\log(m\Delta)\ll\log x\ll L\),
+factor. As \(0\le\bar w\le L\), \(G,|h_0|\ll L\), and \(\log(m\Delta)\ll\log x\ll L\),
 equations \eqref{fit36-degree-error}--\eqref{fit36-ratio-remainder} give
 \begin{equation}
  \frac{T}{fk}=E_N+
@@ -51099,7 +51105,7 @@ character and the source form, and the coefficient bound is \(B^{3m}\).
 \Slink{Lib/Weil/Periods/Unfolding}{L225-L553}{The one-step orbit elimination and integral identity};
 \Slink{New/UpperBound/Seesaw/UnfoldingStages}{L230-L557}{Two constant terms and the stacked shift};
 \Slink{New/UpperBound/Seesaw/UnfoldingStages}{L706-L853}{The character-independent real factor};
-\Slink{New/UpperBound/Seesaw/UnfoldingStages}{L1005-L1170}{Ramification and the required support};
+\Slink{New/UpperBound/Seesaw/UnfoldingStages}{L1005-L1166}{Ramification and the required support};
 \Slink{New/UpperBound/Seesaw/Cut}{L40-L237}{The original finite cuts};
 \Slink{New/UpperBound/Seesaw/SeesawIdentity}{L401-L580}{The iterated period identity}.
 
