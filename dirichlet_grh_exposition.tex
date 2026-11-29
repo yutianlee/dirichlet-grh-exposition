@@ -61,7 +61,7 @@ for Dirichlet \(L\)-functions\\[0.45em]
 {\large\normalfont A detailed exposition}}
 \author{Yutian Li\\
   {\small\href{mailto:yutianlee@gmail.com}{\nolinkurl{yutianlee@gmail.com}}}}
-\date{\small 28 November 2026}
+\date{\small 29 November 2026}
 \makeatletter
 \def\ps@grh{\def\@oddhead{\normalfont\footnotesize\itshape\leftmark\hfil}
   \let\@evenhead\@oddhead\def\@oddfoot{\hfil\normalfont\thepage\hfil}
@@ -1343,84 +1343,75 @@ translates of \(FX\) spans a subspace of codimension at most \(\eta D\).
 Moreover \(\mu\le(1-\epsilon)^{-1}\).
 \end{lemma}
 \begin{proof}
-Truncate the eigenvalues of \(FF^*\) at \(1\), and denote the resulting
-positive contraction by \(Q_0\). Put
-\(Q_g=\rho(g)Q_0\rho(g)^*\) and \(M=\mathbb E_g Q_g\).
+Let \(Q_0=\min(FF^*,I)\) by spectral calculus, let
+\(Q_g=\rho(g)Q_0\rho(g)^*\), and put \(M=\mathbb E_gQ_g\).
 The singular values of \(F\) give
+\(\tr M=v-\tr(I_X-F^*F)_+\ge(1-\epsilon)v\). Since \(M\le I\),
+this proves the bound on \(\mu\). Since \(0\le M\le C\), eigenvalue
+monotonicity gives \(\tr M^2\le\tr C^2\), hence
 \[
- \tr M=v-\tr(I_X-F^*F)_+\ge(1-\epsilon)v .
+ \|I-M/\mu\|_{\HS}^2=D-2\tr M/\mu+\tr M^2/\mu^2\le3\epsilon D.
 \]
-As \(M\le I\), this gives the bound on \(\mu\). Since \(0\le M\le C\),
-eigenvalue monotonicity gives \(\tr M^2\le\tr C^2\). Consequently
-\[
- \|I-M/\mu\|_{\HS}^2
- =D-2\tr M/\mu+\tr M^2/\mu^2\le 3\epsilon D .
-\]
-Let \(R\) project orthogonally onto the complement of the translates
-already chosen, and let \(s=\tr R\). Adding \(\rho(g)FX\) gains
-\(\dim R\rho(g)FX\) dimensions. This is at least \(\tr(RQ_gR)\),
-since \(RQ_gR\) is a positive contraction with range contained in
-\(R\rho(g)FX\). Averaging and applying Cauchy--Schwarz gives a translate
-gaining at least
-\[
- \tr(RM)\ge\mu\bigl(s-\sqrt{3\epsilon Ds}\bigr).
-\]
-While \(s>\eta D\), this gain is at least
-\(\mu(1-\sqrt{3\epsilon/\eta})s\). Starting at \(s=D\), iteration
-and \(1-u\le e^{-u}\) give the stated number of translates.
-\leanproof{The formal proof estimates the dimension of the inverse image
-of the chosen span. Here the Hilbert--Schmidt bound is tested on the
-orthogonal complement of the chosen span. See
+Let \(R\) project onto the orthogonal complement of the translates
+already chosen, of dimension \(s\). The new dimensions from
+\(\rho(g)FX\) number at least \(\tr(RQ_gR)\), since this positive
+contraction has range in \(R\rho(g)FX\). By Cauchy--Schwarz their
+average is at least \(\tr(RM)\ge\mu(s-\sqrt{3\epsilon Ds})\).
+While \(s>\eta D\), some translate therefore reduces \(s\) by at least
+the fraction \(\mu(1-\sqrt{3\epsilon/\eta})\). Iteration from \(D\)
+gives the bound, using \(1-u\le e^{-u}\).
+\leanproof{Lean estimates the inverse image of the chosen span.
+Here the trace is tested on its orthogonal complement. See
 \src{New/Spanning/SecondMoment/FewTranslates}{320}{isSpread_of_second_moment},
 \src{New/Spanning/SecondMoment/FewTranslates}{479}{IsSpread.exists_few_le_finrank_iSup_range},
 \src{New/Spanning/SecondMoment/FewTranslates}{537}{finrank_biSup_range_le}}
 \end{proof}
 
-Put \(v=\dim X\). Let \(P\) be \(\Pi\) multiplied by the inverse square root
-of the product of the principal-level volume and the unipotent covolume.
-The identity class and a Bessel coordinate give \(v>0\). The first-moment
-bounds below give \(\|eP\|_{\HS}^2\ge(1-o(1))v\), hence \(D>0\).
-Let \(R:X\to X\) be the orthogonal projection onto \(X_{\rm ram}\), whose
-codimension is \(v[1-(1-1/(N-1))^f]\le fv/(N-1)\le vb^{-8}\)
-by \eqref{short37-dimension}. Apply the lemma to
-\(F=ePR:X\to V\).
-Since \(I-F^*F=(I-R)+R(I-P^*P)R+RP^*(I-e)PR\), the first-moment bounds give
+Normalize \(\Pi\) by the inverse square root of the product of the
+principal-level volume and the unipotent covolume, and call the result \(P\).
+Equip the source with the Euclidean norm in the coordinates of
+Section~\ref{full:moments}. In those coordinates \(P=L\), by
+\eqref{block36-map-identity} and its normalization. The identity class and a Bessel
+coordinate give \(v=\dim X>0\). By \eqref{eq:projected-first-moment},
+\(\|eP\|_{\HS}^2\ge(1-5b^{-4})v\), so \(D>0\).
+Let \(R\) project onto \(X_{\rm ram}\) and put \(F=ePR\).
+By \eqref{short37-dimension}, \(\dim\ker R\le fv/(N-1)\le b^{-8}v\).
+On \(RX\), let \(U\) be the sum of the eigenspaces of \(F^*F\)
+with eigenvalue below one. Applying \eqref{eq:projected-first-moment}
+to \(U\) gives
 \[
- \tr(I-F^*F)_+
- \le\codim_X X_{\rm ram}+\sqrt v\,\|I-P^*P\|_{\HS}
-                  +\|(I-e)P\|_{\HS}^2
- \le(b^{-8}+b^{-6}+4b^{-4})v .
+ \tr(I_X-F^*F)_+
+   =\dim\ker R+\dim U-\|eP\operatorname{pr}_U\|_{\HS}^2
+   \le (b^{-8}+5b^{-4})v.
 \]
-Indeed one may take the trace against the spectral projection of \(I-F^*F\)
-on its positive eigenspace and apply Cauchy--Schwarz to the middle term.
-Put \(C_P=\mathbb E_g\rho(g)PP^*\rho(g)^*\). Since \(0\le R\le I\)
-and \(e\) commutes with \(\rho\), the average of \(FF^*\) under conjugation
-is bounded by \(eC_Pe\). Its Hilbert--Schmidt norm is at most \(\|C_P\|_{\HS}\).
-By cyclicity of trace and invariance of the group average,
-\(\tr C_P^2=\mathbb E_g\|P^*\rho(g)P\|_{\HS}^2\). The second-moment and
-dimension estimates give \(D\tr C_P^2\le(1+9b^{-4})v^2\)
-(Sections~\ref{full:moments}--\ref{full:traces}). Green's character
-formulas enter the estimate of the rejected finite types \cite{green}.
+Let \(C_P=\mathbb E_g\rho(g)PP^*\rho(g)^*\). Since \(e\) commutes
+with \(\rho\) and \(R\le I\), the corresponding average \(C\) for \(F\)
+satisfies \(0\le C\le eC_Pe\). Thus the trace identity and
+\eqref{eq:target-second-moment} give
+\[
+ D\tr C^2\le D\|C_P\|_{\HS}^2
+ =D\,\mathbb E_g\|P^*\rho(g)P\|_{\HS}^2\le (1+9b^{-4})v^2 .
+\]
 \leanref{\src{New/Spanning/Unfolding/Moments}{1230}{HasAmplitudeBlocks.isNearIsometry_piTensorElem_comp},
 \src{New/Spanning/SecondMoment/SpanningTheorem}{288}{targetDim_mul_sum_hilbertSchmidtNorm_sq_le}}
 
-Apply Lemma~\ref{lem:span} with \(\epsilon=9b^{-4}\) and
-\(\eta=x^{-204}\). Then \(3\epsilon=o(\eta)\), and
-\(v/D\le(1-\epsilon)^{-1}\). The maps \(B_g\) on \(X_{\rm ram}\)
-have the same images as \(\rho(g)F\). From the translates in the
-lemma choose independent columns \(B_gu\), \(u\in\mathcal S\),
-spanning their sum. If \(T\) is the set of translates and \(n\) is
-the number of columns, then
+For \(\eta=x^{-204}\), Lemma~\ref{lem:span} requires only
+\(\epsilon\le\eta/12\) in its two moment bounds to give
+\(1-\sqrt{3\epsilon/\eta}\ge1/2\). The bounds just proved satisfy
+this with \(\epsilon=9b^{-4}\) for large \(x\), by \eqref{eq:scales}.
+The images of \(B_g\) are \(\rho(g)FX\). From the translates selected
+by the lemma choose independent columns \(B_gu\), \(u\in\mathcal S\),
+spanning their sum. For their number \(n\) and set \(T\) of translates,
 \begin{equation}\label{eq:rank}
- |T|v\ll D\log x,\qquad D-n\le Dx^{-204}.
+    |T|v\ll D\log x,\qquad D-n\le Dx^{-204}.
 \end{equation}
-Indeed the ceiling in the lemma adds at most \(v/D\) to \(|T|v/D\).
-Corollary~\ref{auxcomplete20-cost} bounds the cost of completing
-these columns to a basis by \(Db\).
-\leanref{Lean restricts the source after selecting translates.
-Applying the moment bounds to \(ePR\) includes that restriction in the
-first moment. The auxiliary level in Section~\ref{full:completion}
-allows the single cutoff \(x^{-204}\).
+The ceiling costs at most \(v/D\le(1-\epsilon)^{-1}\) in the first
+bound. Corollary~\ref{auxcomplete20-cost} bounds the cost of completing
+the columns to a basis by \(Db\).
+\leanref{Lean restricts the source after choosing translates.
+Here both moment bounds apply to \(ePR\) before the choice.
+See also the precision estimate in
+\href{https://github.com/jimjamzola/RH-Alpoge-Reconstruction/blob/c062bca17a28940ea2d203b3c629f784158457ed/canonical/sections/precision.tex}{Adriazola, Proposition~12.3}.
 \src{New/Spanning/Unfolding/FillingAdmissible}{125}{sourceFormCoords},
 \src{New/Spanning/SecondMoment/SpanningTheorem}{307}{finrank_targetForms_ne_zero},
 \src{New/UpperBound/Size/ShortColumns}{944}{le_finrank_ramifiedSourceForms},
@@ -1832,41 +1823,30 @@ chord bound reduce the determinant calculation to one fourth power per interval.
 \addtocontents{toc}{\protect\setcounter{tocdepth}{1}}
 \setcounter{tocdepth}{1}
 \begin{proof}[Proof of Theorem~\ref{thm:grh}]
-For each integer \(j\ge3\), set \(Q_j=18480j!\) and
-\(\beta_j=1/2+1/j\). By Proposition~\ref{prop:twist} choose one prime
-\(d_j\equiv Q_j/2-1\pmod{Q_j}\) so that every \(L(s,\psi\chi_{d_j})\),
-\(\psi\bmod Q_j\), is nonzero for \(\Re s\ge\beta_j\), \(|\Im s|\le j\).
-Fix \(j\) and write \(R=R_{d_j,Q_j}\). For the cutoff selected in each
-sufficiently large interval \([16^k,16^{k+1}]\), the short columns of
-Proposition~\ref{prop:short} and \eqref{eq:rank} have Gram bound \eqref{eq:c}
-and index bound \eqref{eq:index}. Combining both bounds with
-Proposition~\ref{prop:lower} gives \(mS\le C_{Q_j,d_j}\,fa\log b\)
-by Theorem~\ref{thm:arith}.
-Equations~\eqref{eq:rb} and~\eqref{eq:fourth-power-cutoff} in
-Proposition~\ref{prop:rbound} give \(R(y)\le C_j y^{-1/2+1/j}\) for all
-sufficiently large real \(y\). The threshold may depend on \(j\).
-Integrating gives \(P(Y)=Y^{-1}\int_1^Y R(y)\,dy\le C'_jY^{\beta_j-1}\),
-so the positive part of \(P\) has convergent Mellin integral for every real
-\(\sigma>\beta_j\). Equation~\eqref{eq:one-twist-rectangle} excludes zeros
-of all numerator characters modulo \(Q_j\) for \(\Re s>\beta_j\), \(|\Im s|\le j\).
-
-For a putative zero \(\rho\) of \(L(s,\chi)\), \(\chi\bmod q\), with
-\(\Re\rho>1/2\), Lemma~\ref{lem:analytic-boundary} gives \(\Re\rho<1\).
-Take \(j\) so large that \(q\mid j!\), \(\beta_j<\Re\rho\) and
-\(|\Im\rho|\le j\). Inducing \(\chi\) to modulus \(Q_j\) preserves \(\rho\),
-since the additional Euler factors are nonzero in \(\Re s>0\).
-This contradicts the exclusion just proved. Applying the functional equation
-in Lemma~\ref{lem:analytic-boundary} to the conjugate character excludes
-zeros in \(0<\Re s<1/2\).
-Finally, for the principal character \(\chi_0\bmod q\),
+Fix \(q\ge1\) and put \(Q=18480q\). For each prime
+\(d\equiv Q/2-1\pmod Q\), Proposition~\ref{prop:short} gives the short
+columns and \eqref{eq:rank} gives their rank. Theorem~\ref{thm:arith}
+compares their determinant with the lower bound of Proposition~\ref{prop:lower}
+and gives \(mS\le C_{Q,d}fa\log b\). By Proposition~\ref{prop:rbound},
+for each \(\varepsilon>0\) and all sufficiently large real \(y\),
+\(R_{d,Q}(y)\le y^{-1/2+\varepsilon}\). Integrating gives
 \[
-       L(s,\chi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s}).
+ P(Y)=\frac1Y\int_1^Y R_{d,Q}(y)\,dy
+        \le C_{Q,d,\varepsilon}Y^{-1/2+\varepsilon}.
 \]
-The finite product at \(s=1\) is \(\varphi(q)/q>0\), also for \(q=1\)
-by the empty-product convention. The simple pole of \(\zeta\) at \(1\)
-thus gives the asserted simple pole.
-\leanproof{Lean uses the remainder bound for each prime in the progression.
-Here one twist suffices at each factorial modulus and height. See
+For \(\sigma>1/2\), take \(0<\varepsilon<\sigma-1/2\). Then
+\(\int_1^\infty\max(P(Y),0)Y^{-\sigma}\,dY<\infty\).
+
+Since \(4\mid Q\), the class \(Q/2-1\) is coprime to \(Q\).
+The prime number theorem in arithmetic progressions \cite{davenport}
+gives \(\delta=1\) in Proposition~\ref{prop:analytic-criterion} for the
+set of all primes in this class. That proposition gives nonvanishing
+in \(\Re s>1/2\) for every character modulo \(q\) and puts all zeros in
+the open strip on the critical line. For the principal character,
+\(L(s,\chi_0)=\zeta(s)\prod_{p\mid q}(1-p^{-s})\). The finite product
+at \(1\) is \(\varphi(q)/q>0\), so the pole is simple.
+\leanproof{Lean applies the pointwise prime-sum criterion. Here its
+integrated form, Proposition~\ref{prop:analytic-criterion}, applies at fixed \(q\). See
 \src{New/Reduction/MainInequality}{87}{star_inequality},
 \src{New/Reduction/OneSidedBound}{200}{eventually_primeRemainder_le_rpow},
 \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le},
@@ -1905,33 +1885,27 @@ It suffices that for all sufficiently large real \(y\),
 \]
 \end{proposition}
 \begin{proof}
-Write \(R=R_{d,Q}\). Sum \eqref{eq:fibre} over the pieces.
-Each dyadic interval \([X,2X)\) has at most \(2X\) nonempty pieces,
-each with total error at most \(X^{-3}\), including the piece truncated
-at \(N\). Thus \(\sum_{x_0\le x\le N}(R(x)-S_x/(a_xB_x))=O_{Q,d}(1)\).
-The same conclusion follows from the singleton choices and
-\(\sum_{x\ge x_0}x^{-2}<\infty\).
-Since \(R(y)+\mu_Q\log y\) is nondecreasing, on \(n-1<y\le n\) we have
-\(R(y)\le R(n)+O_Q(1/n)\) for \(n\ge2\). Integrating and summing
-adds \(O_Q(\log(2N))\), and the incomplete unit interval contributes
-\(O_{Q,d}(1)\) by Lemma~\ref{lem:tail}. The first estimate therefore
-gives \(P(Y)\le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon}\) for every
-\(\varepsilon>0\). Its positive part has the required Mellin integral.
+Write \(R=R_{d,Q}\). By \eqref{eq:fibre} and Proposition~\ref{prop:scales},
+each nonempty piece in \([X,2X)\), including a truncated one, has
+total signed error at most \(X^{-3}\). There are at most \(2X\) pieces,
+so \(\sum_{x_0\le x\le N}(R(x)-S_x/(a_x B_x))=O_{Q,d}(1)\).
+On \((n-1,n]\), monotonicity of \(R(y)+\mu_Q\log y\) gives
+\(R(y)\le R(n)+O_Q(1/n)\), and the last incomplete interval costs \(O_{Q,d}(1)\)
+by Lemma~\ref{lem:tail}. The first hypothesis therefore gives
+\(P(Y)\le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon}\).
 
-The full sum \(\sum_n\lambda_Q(n)k_y(n)\) exceeds the prime sum by
-\(O_{d,Q,\lambda}(y^{-2/3})\). Indeed \(0\le k_y(n)\le 1/y\), and the
-discarded terms through \(\lambda^2y\) have total weight \(O_{d,Q,\lambda}(y^{1/3})\)
-by the proof of Lemma~\ref{lem:tail}. Put \(Tf(y)=f(\lambda y)\).
-Then \((T-1)(T-\lambda^{-1})\) sends \((1/n-1/y)_+\) to \(k_y(n)\) and
-\(\mu_Q\log y+c_{d,Q}\) to the displayed main term.
-For \(D(y)=R(y)-R(\lambda y)\) the estimate gives
-\(D(\lambda y)\le\lambda^{-1}D(y)+C y^{-\alpha}\) for each
-\(0<\alpha<1/2\). Iterating from a fixed interval \([Y_0,\lambda Y_0]\)
-gives \(D(y)\le C' y^{-\alpha}\), since \(\lambda^{\alpha-1}<1\)
-and \(D\) is bounded on that interval. Lemma~\ref{lem:tail} gives
-\(R(\lambda^j y)\to0\), so telescoping yields
-\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). Its mean satisfies
-the required upper bound as well.
+For the second, let \(Tf(y)=f(\lambda y)\). The operator
+\((T-1)(T-\lambda^{-1})\) sends \((1/n-1/y)_+\) to \(k_y(n)\) and
+\(\mu_Q\log y+c_{d,Q}\) to \(\mu_Q(1-\lambda^{-1})\log\lambda\).
+Including the discarded prime powers costs \(O_{d,Q,\lambda}(y^{-2/3})\),
+since \(0\le k_y\le1/y\) and their weight is \(O_{d,Q,\lambda}(y^{1/3})\)
+by Lemma~\ref{lem:tail}. Thus \(D(y)=R(y)-R(\lambda y)\) satisfies
+\(D(\lambda y)\le\lambda^{-1}D(y)+C y^{-\alpha}\) for \(0<\alpha<1/2\).
+Iteration from a fixed interval \([Y_0,\lambda Y_0]\) gives
+\(D(y)\le C'y^{-\alpha}\), since \(\lambda^{\alpha-1}<1\).
+Now \(R(\lambda^j y)\to0\) by Lemma~\ref{lem:tail}. Telescoping gives
+\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). In both cases the
+positive part of the mean has the required Mellin integral.
 \leanproof{The pointwise argument is
 \src{New/Reduction/OneSidedBound}{200}{eventually_primeRemainder_le_rpow}
 and \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}.
@@ -4302,11 +4276,11 @@ the remaining powers of \(2\) and \(R_E\) give the exact identity
        F_*c_G^f D_E^{\varrho/2}=c_S Q_N^2 V^{n+2a}.
 \]
 Substitution, including the free class count, gives
-\[
+\begin{equation}\label{eq:mass-normalization}
  \frac{A_* V^n}{C e_B c_G^f(\nu L_*/d_B)^2}
  =\frac{H F_*m_r}{n_X}
  =\frac{F_*m_r}{Q_Nm_k}\frac{Q_N}{Y}\le1+b^{-9}.
-\]
+\end{equation}
 \Slink{New/Spanning/Unfolding/FrameMass}{L306-L352}{Real and finite constants},
 \Slink{New/Spanning/Unfolding/FillingAdmissible}{L529-L587}{scaled Siegel constant}.
 
@@ -5383,74 +5357,43 @@ the degree formula is at most \(q^r\), this share is at least
 \Slink{Lib/LocalGL/Green/TauFunctions}{L716-L778}{label degrees},
 \Slink{Lib/LocalGL/Green/LabelCharacters}{L277-L302}{irreducibility}.
 
-Draw \(f\) independent uniform monic degree-\(r\) polynomials. A
-polynomial is allowed if it is a label and avoids every \(m_0\)-th root
-of unity in \(\mathbb F_q\). The probability of a forbidden root,
-including zero, is at most \((1+m_0)/q\). For each \(1\le d'\le r/2\)
-there are at most \(q^{d'}\) monic degree-\(d'\) choices for a repeated
-factor and at most \(q^{r-2d'}\) multiples of its square. Thus the
-probability of a repeated factor is at most \(r/q\).
-There are exactly \(\varphi(q^r-1)/r\) primitive polynomials, since
-each generator of \(\mathbb F_{q^r}^{\times}\) has a Frobenius orbit
-of size \(r\). By Rosser and Schoenfeld's totient estimate
-\(n/\varphi(n)\ll\log\log(3n)\) \cite[Theorem~15]{rosserschoenfeld},
-the primitive fraction
-\(u=\varphi(q^r-1)/(rq^r)\) satisfies
-\(u\gg1/[r\log(r\log q)]\) at these levels.
+Take \(f\) independent uniform monic polynomials of degree \(r\).
+A zero root or an \(m_0\)-th root of unity occurs with probability
+at most \((1+m_0)/q\) per polynomial. A repeated irreducible factor
+of degree \(d'\) has probability at most \(q^{d'}q^{-2d'}\) after
+summing over the factors. Summing over \(1\le d'\le r/2\) costs
+at most \(r/q\).
 
-A tuple is good when all entries are allowed and some entry is
-primitive. Its probability of failure is at most
-\(f(1+m_0+r)/q+e^{-fu}\). Each good tuple has regular-representation
-share at least \((1-r/q)^f\) times its uniform probability, by the
-tensor product formula. As \(1-(1-r/q)^f\le fr/q\), the identity
-coefficient of \(x_i=1-\sum_{c\ {\rm good}}e_c\), the rejected
-projector in the group algebra of the \(i\)-th prime factor, is at most
+The fraction of primitive polynomials is
+\(u=\varphi(q^r-1)/(rq^r)\), since each generator gives a Frobenius
+orbit of length \(r\). The \(i\)-th smallest prime factor of \(q^r-1\)
+is at least \(i+1\). If there are \(h\) such factors, then
+\(\varphi(q^r-1)/(q^r-1)\ge\prod_{i=1}^h i/(i+1)=1/(h+1)\),
+where \(h\le\log_2(q^r-1)\).
+Thus \(u\gg1/(r^2\log q)\). Rosser and Schoenfeld give a sharper
+totient estimate \cite[Theorem~15]{rosserschoenfeld}.
+
+A tuple is good if each entry has no forbidden or repeated root and
+some entry is primitive. Its share in the regular representation is at least
+\((1-r/q)^f\) times its uniform probability. By the union bound and
+\((1-u)^f\le e^{-fu}\), the rejected projector \(x_i\) therefore satisfies
 \[
-                \frac{f(1+m_0+2r)}q+
-                \exp\!\left(-\frac{c f}{r\log(r\log q)}\right)
+ x_i(1)\le \frac{f(1+m_0+2r)}q+
+              \exp\!\left(-\frac{c f}{r^2\log q}\right)
+ \qquad(c>0\text{ absolute}).
 \]
-for an absolute \(c>0\).
-\leanref{The selected tuples are the same in Lean. The totient estimate
-improves the probability of missing all primitive labels.
-\rangeref{New/Spanning/MainTerm/BadTypes}{L220-L272}{Tuple bound}}
-
-On the same datum write \(x=\exp(\log X)\) for its first scale.
-The size bounds give \(m_0\le b^{1/9}\), \(f\le b/1000\),
-\(r=k+2\varrho+1\le 2b\), \(b^{10}\le q\le b^{11}\),
-\(r\le3x^5\), \(f\ge x^{11}\), and \(x\ge(\log b)^{100}\).
-The first term is at most \(6b^{-8}/1000\).
-Since \(r\le3x^5\), \(\log q\le11\log b\le11x^{1/100}\)
-and \(f\ge x^{11}\), we have
-\(9r\log(r\log q)\log b=o(f)\).
-The second term is at most \(b^{-9}\), so their sum is at most \(b^{-8}/2\)
-for each of the two projectors.
-\Slink{New/Reduction/Data/Magnitudes}{L76-L85}{Scales},
-\Slink{New/Reduction/Data/Magnitudes}{L423-L428}{row rank},
-\Slink{New/Reduction/Data/Magnitudes}{L487-L506}{degree and level prime},
-\Slink{New/UpperBound/Objects/LiftChains}{L588-L604}{residue-character order},
-\Slink{New/Spanning/SecondMoment/SpanningTheorem}{L216-L247}{the actual two projectors}.
-
-\smallskip\noindent\emph{Other irreducible labels.}
-Let \(u_0=q^{r/3}\) and choose a prime \(p_*\ne3\) dividing
-\(u_0^2+u_0+1>3\), which is \(3\bmod9\). Then
-\(\operatorname{ord}_{p_*}(q)=r\), since \(p_*\nmid u_0-1\).
-For a generator \(g\) take \(\xi=g^e\) with \((e,3p_*)=1\) and
-\(p^2\nmid e\) for every other \(p\mid m_0\). For every prime power \(\ell^a\),
-\(\xi^{\ell^a}\) retains the full \(3\)- or \(p_*\)-part of \(q^r-1\)
-and hence lies outside the maximal proper subfield \(\mathbb F_{q^{r/3}}\).
-At \(p\mid m_0\), the order of the norm has valuation at least
-\(v_p(q-1)-1>v_p(m_0)\), since \(m_0^2\mid q-1\) and \(v_p(m_0)\ge2\).
-Multiplying by an \(m_0\)-th root in \(\mathbb F_q^\times\) preserves
-both conclusions, since Frobenius fixes the multiplier and its norm has
-order dividing \(m_0\). As \(p_*\ge7\), the Chinese remainder theorem
-gives a fraction \(\ge(2/3)(6/7)\prod_{n\ge2}(1-n^{-2})=2/7\) of
-the exponents, hence \(\ge2(1-q^{-r})/(7r)\ge1/(5r)\) of all monic
-degree-\(r\) polynomials. With these labels the cuspidality test in
-\eqref{target-dimension26-local-projector} uses irreducibility. The
-two order properties above would replace the primitive-place hypothesis
-of Theorem~\ref{liftlabels20-main-range} in the proof of
-Theorem~\ref{matrix13-selected-types}.
-
+Indeed \(1-(1-r/q)^f\le fr/q\). For the chosen data,
+\(m_0\le b^{1/9}\), \(f\le b/1000\), \(r\le2b\) and
+\(b^{10}\le q\le b^{11}\), so the first term is at most \(6b^{-8}/1000\).
+Since \(f\ge x^{11}\), \(r\le3x^5\) and \(x\ge(\log b)^{100}\),
+the exponent \(cf/(r^2\log q)\) exceeds \(9\log b\) for large \(x\).
+Hence \(x_i(1)\le b^{-8}/2\) at each of the two primes.
+\leanref{Here the elementary totient bound suffices for
+the primitive labels used in Lean.
+\rangeref{New/Spanning/MainTerm/BadTypes}{L220-L272}{Tuple bound},
+\rangeref{New/Reduction/Data/Magnitudes}{L423-L506}{rank, degree and level},
+\rangeref{New/UpperBound/Objects/LiftChains}{L588-L604}{residue-character order},
+\rangeref{New/Spanning/SecondMoment/SpanningTheorem}{L216-L247}{the two projectors}}
 \paragraph{The finite Bessel character mean.}
 Extend the reduced unipotent character \(\psi\) by zero to the residue
 group \(G\) and let \(\psi^\natural(s)=|G|^{-1}\sum_{g\in G}\psi(gsg^{-1})\).
@@ -5531,12 +5474,9 @@ subspace \(U\), write \(\pi=\operatorname{pr}_U\). The identity
 \(\|\pi\|_{\HS}=\sqrt{\dim U}\le\sqrt v\) give
 \(\|L\pi\|_{\HS}^2\ge\dim U-b^{-6}v\) by the full return estimate.
 Orthogonality and \(\|(1-e)L\pi\|_{\HS}\le\|(1-e)L\|_{\HS}\) now give
-\[
- {\quad\|eL\pi\|_{\HS}^2
-     \ge \dim U-(2b^{-4}+3b^{-6})v
-     \ge \dim U-5b^{-4}v .\quad}
-\]
-Every term is measured on the same admissible datum.
+\begin{equation}\label{eq:projected-first-moment}
+ \|eL\pi\|_{\HS}^2\ge\dim U-(2b^{-4}+3b^{-6})v\ge\dim U-5b^{-4}v .
+\end{equation}
 
 
 
@@ -5595,17 +5535,16 @@ We deduce the one-place estimate
                  \frac{\mathcal M(Z)}z\le b^{-6k}\frac{\mathcal M(K)}V .
 \]
 \begin{proof}
-The contribution of \(K_M\) to \(\mathcal M(Z)\) is exactly \(z^2v_M\).
-On its complement apply \eqref{shell-gap29}. Using
-\(z\le VB^{-(t+1)}\) and \(B^{-n}\le V\), we obtain
+The kernel contributes \(z^2v_M\) for \(Z\), and \(V^2v_M\) for
+\(K\). Using \eqref{shell-gap29} on its full complement and the
+bounds \(z\le VB^{-(t+1)}\), \(V\ge B^{-n}\), we get
 \[
- \frac{\mathcal M(Z)}z
+ \frac{\mathcal M(Z)}{z}
  \le v_M\bigl(z+B^{-(t+1+n)}\bigr)
- \le 2Vv_M B^{-(t+1)}\le Vv_M B^{-t}.
+ \le 2Vv_M B^{-(t+1)}
+ \le b^{-6k}\frac{\mathcal M(K)}V ,
 \]
-The last inequality uses \(B\ge2\). For the full integral group, the
-same computation on \(K_M\) gives \(\mathcal M(K)\ge V^2v_M\).
-Since \(B=b^9\) and \(9t\ge6k\), the asserted inequality follows.
+since \(B\ge2\) and \(9t\ge6k\).
 \proofcode{}{\src{New/Spanning/Frames/FiniteShells}{693}{massIntegral_le_main_add_error},
 \src{New/Spanning/Frames/FixedLines}{266}{index_comap_vectorFixer},
 \src{New/Spanning/Frames/FixedLines}{309}{IsFillingData.massIntegral_mul_le_of_relIndex_eq}}
@@ -6715,12 +6654,10 @@ We prove the first case at \(l=0\) and both cases for
 \Slink{New/Spanning/Unfolding/BesselLevelStructure}{L348-L359}{head weights},
 \Slink{New/Spanning/MainTerm/EnergyEstimate}{L582-L615}{global energy and sieve}.
 
-\paragraph{Fourier decay at the first stage.}\label{residue-classes30}
-Fix the full \(T\), the same subgroup \(Z\), and a frequency
-\(\xi\in A^\times\). Let \(J=R\cap\xi^{-1}R\) and \(D=[R:J]\).
-Write \(r\) for the ambient rank of the first quadric, and \(h(v,w)=v^*H w\)
-for its integral unimodular form. Its orbit measure is the prescribed
-fibre measure. We first bound the measure of each residue class.
+\paragraph{The Fourier operator on two quadric fibres.}\label{residue-classes30}
+Write \(r\) for the ambient rank, \(R\) for the integral lattice in \(A\),
+and \(h(v,w)=v^*Hw\) for the integral unimodular form.
+With the prescribed orbit measure, every fibre satisfies
 
 For any \(a\in A^\times\), center \(x_0\in A^r\) and fibre value \(\beta\),
 \[
@@ -6732,34 +6669,36 @@ orthonormal block. They range over a box of mass one and change only the
 prescribed value on that block. The translated-block estimate above is
 uniform in the value and the center, which proves the claim.
 
-At the initial stage the lower integration variable is \(1\) and the tuples
-are empty. At a fixed position \(x\) both factors use the same
-\(F_x(\sigma)=P_1(\sigma,\sigma x)\). For \(F_x(\sigma)\ne0\),
-some \(\gamma\in Q_1\) has \(\gamma\sigma\in K\). This group fixes
-\(e_0\), so \(v=\sigma^{-1}e_0=(\gamma\sigma)^{-1}e_0\in R^r\).
-The Fourier kernel on these orbit vectors \(v,w\) is
-\(\psi(\xi h(v,w))\). It only sees the classes
-of \(v\bmod\bar J R^r\) and \(w\bmod J R^r\).
-Self-duality of \(R\) and \(H\in\mathrm{GL}_r(R)\) make this a
-perfect pairing of finite groups of order \(D^r\). Consequently its
-unnormalized character matrix has operator norm \(D^{r/2}\), by
-orthogonality of its rows.
-\Slink{New/Spanning/Frames/Gains}{L488-L509}{Orbit pairing at the two arguments},
-\Slink{New/Spanning/MainTerm/FillingLevel}{L344-L365}{annihilator of the integral lattice}.
+Let the two vectors lie in \(a_1^{-1}R^r,a_2^{-1}R^r\) for
+self-adjoint \(a_i\in R\cap A^\times\). In the variables \(a_1v,a_2w\),
+the kernel \(\psi(\eta h(v,w))\) has frequency
+\(\eta'=\eta/(a_1a_2)\). Put \(J'=R\cap(\eta')^{-1}R\),
+\(D'=[R:J']\), and \(B_0=|a_1a_2|^{-1}\).
+Self-duality of \(R\) and unimodularity of \(H\) give a perfect
+pairing of the two quotients by \(\bar J'R^r,J'R^r\). Its character
+matrix has norm \((D')^{r/2}\) by row orthogonality. On fibre \(i\)
+a residue class has mass at most \(\zeta_R(m)(|a_i|D')^{1-r}\) by the
+box bound above. Cauchy--Schwarz on the classes bounds the operator
+norm by the character-matrix norm times the geometric mean of the two
+class-mass bounds, namely
+\begin{equation}\label{eq:finite-two-quadrics}
+       \zeta_R(m)B_0^{1/2}(B_0/D')^{(r-2)/2},
+          \qquad B_0/D'\le I(\eta).
+\end{equation}
+The last inequality follows from \(D'\ge|\eta'|\).
 
-Integrate \(F_x\) over the preimage of each class under the orbit map.
-For either partition the vector of these integrals has squared norm
-at most \(\zeta_R(m)D^{1-r}\int|F_x|^2d\theta_0\), by
-Cauchy--Schwarz on each class and the class-mass bound.
-Multiplication by the character matrix gives the pointwise estimate
+For the empty tuple both inputs are \(F_x(\sigma)=P_1(\sigma,\sigma x)\).
+On its support some \(\gamma\in Q_1\) has \(\gamma\sigma\in K\) and fixes
+\(e_0\), so \(\sigma^{-1}e_0=(\gamma\sigma)^{-1}e_0\in R^r\).
+With \(a_1=a_2=1\) and \(D=[R:R\cap\xi^{-1}R]\),
+\eqref{eq:finite-two-quadrics} bounds the twisted double integral by
 \[
- |{\cal A}_x(\xi)|\le
- \zeta_R(m)D^{\,1-r/2}\int |F_x|^2\,d\theta_0 .
+ |{\cal A}_x(\xi)|\le \zeta_R(m)D^{1-r/2}\int|F_x|^2\,d\theta_0 .
 \]
-Here \({\cal A}_x\) is the twisted double integral at \(x\).
-For \(\xi\in R\) its phase is identically one on its support, so
-\(\mathcal I_0(p,q;\psi(\xi\,\mathrm{Gram}_{00}))=\mathcal I_0(p,q;1)\).
-
+For \(\xi\in R\) its phase is one on this support.
+\Slink{New/Spanning/Frames/Gains}{L64-L151}{Two-orbit Fourier estimate},
+\Slink{New/Spanning/Frames/Gains}{L488-L509}{orbit pairing},
+\Slink{New/Spanning/MainTerm/FillingLevel}{L344-L365}{annihilator of the lattice}.
 \paragraph{The two denominator factors.}
 Keep \(D=[R:R\cap\xi^{-1}R]\) for the frequency, and \(I\) for the
 index of the ideal clearing \((x-1)/g\). The two indices concern
@@ -6806,230 +6745,26 @@ have different sizes in a common coordinate system.
 \Slink{New/Spanning/Frames/Gains}{L505-L533}{two heads in a common gauge},
 \Slink{New/Spanning/MainTerm/FiniteSieveSystem}{L96-L138}{required frequency loss}.
 
-\paragraph{Distinct parameters at the first stage with external weight \(1\).}\label{gauge-one31}
-Fix the admissible filling at the conjugation-stable set \(T\), with
-\(A=\prod_{w\in T}E_w\), \(R=\prod_{w\in T}\mathcal O_w\), and
-\(g=M|_T\). Assume \(M^{-1}\) is integral off \(T\). Use the same
-\(K(g)\subseteq Z\subseteq K\), its vector \(W_Z\), and its Haar measures.
-We first take \(\omega_{\rm ext}=1\) with
-\(\xi=g^{-1}(p_0^{-1}-q_0^{-1})\in A^\times\), so the difference is
-nonzero at every place of \(T\). All oscillation in this term comes
-from the two Bessel characters. Write \(e=e_0\), \(e^*=e_0^*\),
-\(P=p_0,\ Q=q_0\in A^\times\) and \(w_Pe=P e^*\).
-Nearness at the first stage means that some element fixing \(e\) carries the
-point into \(K\). In particular, if \(y\) and \(w_P^{-1}y\) are near,
-the columns \(y^{-1}e,\ P y^{-1}e^*\) are integral. Their Hermitian
-pairing is \(P\). A nonzero absolute majorant gives such a pair for
-\(P,y\) and for \(Q,yx\): each nonzero pivot supplies a nonzero
-correlation, its two arguments are near, and later stages fix \(e\).
-Thus \(P,Q\in R\) whenever the majorant is nonzero anywhere. Otherwise
-the form vanishes at all frequencies. This proves the zero-weight
-case of \eqref{nonzero-frequency30}.
-\Slink{Lib/DiscreteSeries/Bruhat/FloorGroups}{L157-L168}{Weyl action},
-\Slink{New/Spanning/Frames/FiniteDepth}{L219-L261}{support of both heads}.
-
-On this support take the integral self-adjoint scale
-\[
- \alpha=g\,\overline{PQ}\,PQ,\qquad \Lambda=2/|\alpha|.
-\]
-The elements \(\alpha/P,\alpha/Q,\alpha/g\) and
-\(\alpha(P^{-1}-Q^{-1})\) are integral. In this gauge,
-size \(u\) means that multiplying by \(\alpha^u\) gives integral entries.
-One common change of coordinates suffices for the two orbits. Indeed,
-write a boxing element for \(y\) as \(s n_0\), with \(s\) fixing
-\(e,e^*\) and \(n_0\) in the first Heisenberg group \(N_0\). Put
-\(k_0=s n_0y\in K\), \(n'=s n_0s^{-1}\). Then
-\[
- P n'e^*=k_0(P y^{-1}e^*)\in R^r,\qquad sy=(n')^{-1}k_0.
-\]
-The last column of \(n'\) is \((c,v,1)\) in the decomposition
-\(Ae\oplus V_1\oplus Ae^*\); the other nonconstant entries are those
-of \(-v^*H_1\), for the integral middle Gram matrix \(H_1\).
-As \(\alpha/P,\alpha/\bar P\in R\), both \(\alpha n'\) and its
-Hermitian adjoint \(\alpha(n')^{-1}\) are integral.
-Hence \(sy\) has size one. Since \(s\) commutes with \(w_P\)
-and \(\alpha w_P^{-1}\) is integral, \(s w_P^{-1}y\) has size two.
-The corresponding supported orbit vectors have these same bounds.
-For example, when \(\gamma\sigma y\in K\) with \(\gamma\) unitriangular
-on the first two vectors and \(\sigma\) on the first stage, project
-\((sy)(\gamma\sigma y)^{-1}e_1\) onto \(V_1\).
-This gives \(s\sigma^{-1}e_1\) because \(\gamma^{-1}e_1-e_1\in Ae\).
-\Slink{New/Spanning/Frames/Depth}{L751-L778}{Simultaneous change of coordinates},
-\Slink{New/Spanning/Frames/Gains}{L505-L543}{two orbit supports}.
-
-The depth estimate for the remaining lines is proved for arbitrary
-tuple length on p.~\pageref{head-geometry32}.
-
-\paragraph{The measure and the phase on the first Heisenberg section.}
-Write \(P=p_0,\ Q=q_0,\ u=P^{-1}\).
-Let \(w_P,w_Q\) be the length-one Weyl elements. Write \(C_j\) for
-the partial correlation of the measured vector \(W_Z\) with the stated
-Weyl ratio \(d=w_Q^{-1}w_P\) on the second argument (equivalently,
-\(d\) has entry \(P/Q\) on \(e_0\)). Write \(h(z,y)=z^*Hy\).
-For fixed arguments \(a,a'\), put \(F(\sigma)=C_2(\sigma a,\sigma a')\)
-and \(y=\sigma^{-1}f_1\). The first Heisenberg group \(N\) has
-coordinates \(\nu(\omega,\gamma)\), with \(\omega\) in the
-middle space of rank \(r_0=k+1+2(\varrho-1)\) and \(\gamma\in A^-\).
-For \(e=e_0,\ e^*=e_0^*\), the section point is
-\[
- y'=\bar P\,\nu^{-1}e^*
-    =\bar P(e^*-\omega+c\,e),\qquad h(e,y')=\bar P .
-\]
-Here \(c\) is the \(e\)-entry of \(\nu^{-1}e^*\).
-The first-stage isometries fix both \(e,e^*\), so \(y\) is
-orthogonal to both. Unfolding one stage in \(C_1(\nu a,\nu a')\)
-conjugates \(\nu\) by \(\sigma\). The only adjacent entry in its
-frame block is \(-h(\omega,y)\). The ratio \(d\) multiplies that
-entry by \(P/Q\), and the first argument contributes its negative.
-The raw discrepancy is \(\lambda=g^{-1}(P/Q-1)=-\xi P\).
-Its character is \(\psi(-\lambda h(\omega,y))\).
-Since \(h(y',y)=-P h(\omega,y)\), the signed identity is
-\[
- C_1(\nu a,\nu a')
-   =\int\psi(-\xi h(y',y))F(\sigma)\,d\theta_1(\sigma).
-\]
-\Slink{New/Spanning/Frames/QuadricPlancherel}{L254-L325}{Conjugation and the adjacent root},
-\Slink{New/Spanning/Frames/Gains}{L855-L916}{phase on the section}.
-
-Let \(S=\{\nu\in N:w_P\nu a\text{ is near at }1\}\). The estimate
-is immediate if \(C_1(\nu a,\nu a')\) vanishes on \(S\).
-Otherwise its active subset also has \(\nu a\) near, by support. There
-the preceding common-center calculation, applied to \(w_P\nu a,\nu a\),
-gives \(s_\nu\) fixing \(e,e^*\) with \(s_\nu\nu a\) of size
-\(i=99n^2\), and \(P\) of size at most \(10n\).
-Choose one contributing \(\nu_0\) and put \(s=s_{\nu_0}\).
-For every contributing \(\nu\), the column
-\[
- (s\nu_0\nu^{-1}s^{-1}-1)e^*
-       =\big[(s\nu_0a)(s_\nu\nu a)^{-1}-1\big]e^*
-\]
-has size at most \(2i+6\) by the unitary inverse formula. Multiplying
-by \(u^{-1}=P\) leaves it of size at most \(j=999n^2\).
-At the initial stage there are no earlier isotropic directions to quotient out.
-To bound the input orbit using the same \(s\), for \(F(\sigma)\ne0\)
-take \(l\in Q_2\) with \(l\sigma a\in K\). Project the \(f_1\)-column
-of \((s\nu_0a)(l\sigma a)^{-1}\) to the middle space. Since
-\(l^{-1}f_1-f_1\in Ae\) and \(\nu_0\) acts trivially on
-\(e^\perp/Ae\), the result is \(s y\), of size at most \(i+6\).
-\Slink{New/Spanning/Frames/Gains}{L589-L610}{Column comparison},
-\Slink{New/Spanning/Frames/Gains}{L647-L690}{support from a single center}.
-
-Use \(d\nu=d\omega\,d\mu_-(\gamma)\), the original product Haar
-measure with both integral coordinate lattices of mass one. Make the
-substitution \(\nu=s^{-1}\nu(uv,\gamma)s\nu_0\). Right translation
-preserves Haar measure. Conjugation by \(s\) fixes the skew centre
-and has product determinant modulus one on the vector coordinates,
-since \((\det s)\overline{\det s}=1\) there. The vector change
-\(\omega=uv\) contributes \(|u|^{r_0}\). In these coordinates
-the bounded column is \((\nu(uv,\gamma)^{-1}-1)e^*/u\).
-It forces \(v\) into the box of size \(j\). Its \(e\)-entry before
-division is \(c(v)-\gamma\), with \(c(v)\) independent of \(\gamma\).
-Thus for fixed \(v\), the active skew slice \(S_v\), if nonempty,
-lies in \(\gamma_0+D_v\), where \(\gamma_0\in S_v\) and
-\(D_v=A^-\cap b_jR,\ b_j=u\alpha^{-(j+1)}\).
-
-Let \(\tau+\bar\tau=1\) and \(\bar\delta=-\delta\) be the prescribed
-integral trace-one element and skew unit. The additive isomorphism
-\[
- (A^-)^2\longrightarrow A,\quad (d_1,d_2)\longmapsto\tau\delta^{-1}d_1+d_2
-\]
-has inverse \(z\mapsto(\delta(z+\bar z),\,z-\tau(z+\bar z))\).
-It maps \((R^-)^2\) onto \(R\), so it sends \(\mu_-\otimes\mu_-\)
-to the specified Haar measure on \(A\). Since \(\tau\delta^{-1}\in R\),
-it sends \(D_v^2\) into \(b_jR\). Consequently
-\[
- \mu_-(S_v)^2\le\mu_-(D_v)^2\le |b_j|,
- \qquad \mu_-(S_v)\le |u|^{1/2}|\alpha|^{-(j+1)/2}
-                      \le |u|^{1/2}\Lambda^{j+2}.
-\]
-This is a bound on the skew slice for arbitrary \(u\in A^\times\).
-At a split pair the single skew coordinate has to satisfy both
-component bounds. Its allowed mass is at most their minimum.
-Combining the slice bound with the vector Jacobian gives the
-stage modulus \(\Delta_0(u)=|u|^{r_0+1/2}\) times the gauge loss.
-\Slink{New/Spanning/Frames/Levels}{L258-L264}{Floor modulus},
-\Slink{New/Spanning/MainTerm/FillingLevel}{L418-L452}{integral elements and normalized Haar},
-\Slink{New/Spanning/Frames/QuadricVolumes}{L201-L232}{skew mass},
-\Slink{New/Spanning/Frames/QuadricVolumes}{L237-L333}{Heisenberg Haar integration}.
-
-The vector part after recentering is \(s^{-1}uv+\omega_0\).
-The translate \(\omega_0\) contributes a unit phase depending only on
-the input. The Fourier scalar on the variable \(v\) is
-\(\vartheta=-\lambda\bar u=\xi P/\bar P\), hence
-\(|\vartheta|=|\xi|\) in the product modulus. Under
-\(\sigma\mapsto s\sigma^{-1}f_1\), the input measure pushes to the
-first-stage quadric measure \(\mu\). With the unit phase included, write
-\(F_*\) for the conditional mean of \(F\) on these fibres. It satisfies
-\(\int|F_*|^2d\mu\le\int|F|^2d\theta_1\) and is supported in the
-box of size \(i+6\). The output has ambient vector Haar measure.
-
-Split the basis adapted to the flag as \(X'\oplus (X')^\perp\), and write
-\(y=(a,z)\), \(v=(b,c)\), \(D_X=\dim_A X'\). Passing to this basis
-adds four to each box exponent. Disintegrate the boxed input as
-\(da\,d\mu_a(z)\), with \(da\) the original Haar measure.
-With \(a\) fixed, solve the norm equation in one reserved orthonormal
-block of rank \(d_B=6\varrho+14\). At coordinate size \(l=i+10\)
-its mass is at most \(\Lambda^{d_B(l+1)}\) at every shifted norm.
-The other \(r_0-D_X-d_B\) coordinates each contribute at most
-\(\Lambda^{l+1}\). As \(r_0-D_X=20\varrho+40<99n\), this gives
-\(\sup_a\mu_a(1)\le M_{\rm in}=\Lambda^{99n(i+12)}\).
-On the output, box the disjoint reserved block and the other coordinates
-of \(c\) at size \(j+4\). They have ordinary Haar volume at most
-\(M_{\rm out}=\Lambda^{99n(j+6)}\).
-\Slink{New/Spanning/Frames/QuadricVolumes}{L51-L163}{Floor coordinates and the two reserved blocks}.
-
-For fixed \(c\) put
-\(G_c(a)=\int\psi(\vartheta h(c,z))F_*(a,z)\,d\mu_a(z)\).
-Cauchy--Schwarz gives \(\|G_c\|_2^2\le M_{\rm in}\|F_*\|_2^2\).
-The transform at \((b,c)\) is now the ordinary Fourier transform of
-\(G_c\) in the orthonormal coordinates \(a\), with kernel
-\(\psi(\vartheta\bar b\cdot a)\). Integrating its square over all
-\(b\in A^{D_X}\) gives exactly \(I(\xi)^{D_X}\|G_c\|_2^2\)
-by self-dual Plancherel. Integrating over the allowed \(c\) gives the
-squared-norm bound \(M_{\rm out}M_{\rm in}I(\xi)^{D_X}\|F\|_2^2\).
-With the skew-slice loss included the gauge exponent is at most
-\(j+2+99n(i+j+18)\le100n(i+j+31)\le10^6n^3\).
-\Slink{New/Spanning/MainTerm/FillingLevel}{L418-L450}{Finite Plancherel normalization},
-\Slink{New/Spanning/Frames/QuadricPlancherel}{L176-L253}{Fourier estimate},
-\Slink{New/Spanning/Frames/QuadricPlancherel}{L383-L402}{its ambient output on the section}.
-
-Consequently, for \(C_\Gamma=\Lambda^{10^6n^3}\), the section estimate is
-\begin{equation}\label{heis-section31}
- \int_{S}|C_1(\nu a,\nu a')|^2d\nu
- \le I(\xi)^{D_X}\,\Delta_0(P^{-1})\,C_\Gamma
-                    \int |C_2(\sigma a,\sigma a')|^2d\theta_1(\sigma).
+\paragraph{The measure of a skew coordinate.}
+Write \(A=\prod_{w\in T}E_w\), \(R=\prod_{w\in T}\mathcal O_w\) and
+\(A^-=\{z\in A:\bar z=-z\}\). Write \(|a|\) for the product of the
+local moduli, and normalize the additive Haar measures to give \(R\)
+and \(R^-=R\cap A^-\) mass one. For any \(a\in A^\times\),
+\begin{equation}\label{eq:skew-slice}
+                 \mu_-(A^-\cap aR)\le |a|^{1/2}.
 \end{equation}
-\Slink{New/Spanning/Frames/Levels}{L178-L188}{Free and reserved ranks},
-\Slink{New/Spanning/MainTerm/FillingLevel}{L527-L545}{fitted dimension},
-\Slink{New/Spanning/Frames/QuadricPlancherel}{L339-L413}{translated frequency},
-\Slink{New/Spanning/Frames/Gains}{L918-L947}{section bound}.
-
-\paragraph{The Fourier operator on two quadric fibres.}
-Let the two orbit vectors lie in \(a_1^{-1}R^r\) and \(a_2^{-1}R^r\),
-where \(a_1,a_2\in R\cap A^\times\) are self-adjoint. Equip both
-fibres with their original orbit measures. For \(\eta\in A^\times\) put
-\[
- B_0=|a_1a_2|^{-1},\qquad
- D'=[R:R\cap(\eta/(a_1a_2))^{-1}R].
-\]
-In the scaled variables \(a_1v,a_2w\) the character
-\(\psi(\eta h(v,w))\) factors through the paired residue classes
-of frequency \(\eta/(a_1a_2)\). Their character matrix has norm
-\((D')^{r/2}\) by orthogonality. In the original variables each class
-on the \(i\)-th fibre has mass at most
-\(\zeta_R(m)(|a_i|D')^{1-r}\) by the translated-box estimate on
-p.~\pageref{residue-classes30}. Cauchy--Schwarz on the classes then
-bounds the operator norm by
-\[
-     \zeta_R(m)\,B_0^{1/2}(B_0/D')^{(r-2)/2}.
-\]
-Since \(D'\ge|\eta/(a_1a_2)|\), one has \(B_0/D'\le I(\eta)\).
-The other Fourier estimate, for unequal last entries, uses
-\eqref{heis-section31}. We now apply both estimates for all nonempty
-tuples, including those with one entry.
-\Slink{New/Spanning/Frames/Gains}{L64-L151}{Gram character on two orbits},
-\Slink{New/Spanning/Frames/Gains}{L489-L566}{supports of the two orbit vectors}.
-
+Indeed, take the integral element \(\tau\) of trace one and the skew
+unit \(\delta\) of the level datum. The map
+\((u,v)\mapsto\tau\delta^{-1}u+v\) sends \((R^-)^2\) isomorphically
+onto \(R\), with inverse \(z\mapsto(\delta(z+\bar z),z-\tau(z+\bar z))\).
+It therefore preserves the normalized Haar measures and maps
+\((A^-\cap aR)^2\) into \(aR\), of mass \(|a|\).
+\Slink{New/Spanning/MainTerm/FillingLevel}{L418-L452}{Integral elements and Haar measures},
+\Slink{New/Spanning/Frames/QuadricVolumes}{L201-L232}{skew measure}.
+For unequal last entries we integrate over a Heisenberg
+group in \eqref{heis-section31}. Both estimates apply to tuples of
+every positive length.
+\Slink{New/Spanning/Frames/Gains}{L489-L566}{Supports with nonempty tuples}.
 \paragraph{Integral minors for tuples of arbitrary length.}\label{head-geometry32}
 Fix \(1\le j\le\varrho\). Write \(P_a=\prod_{i=0}^a p_i\),
 \(Q_a=\prod_{i=0}^a q_i\), and \(P_{-1}=Q_{-1}=1\).
@@ -7053,6 +6788,8 @@ entries have poles.
 
 Set \(b_p=\prod_{a<j}P_a,\ b_q=\prod_{a<j}Q_a\) and
 \(\alpha=g\overline{b_pb_q}\,b_pb_q,\ \Lambda=2/|\alpha|\).
+A vector or matrix has size at most \(t\) if multiplying by
+\(\alpha^t\) makes its entries integral.
 Each \(P_a\) divides \(b_p\) in \(R\), so \(\alpha\) clears \(p_a\)
 and \(p_a^{-1}\), ratios of successive cumulative products.
 The same holds for \(q\), their conjugates and the inverse level.
@@ -7151,8 +6888,7 @@ is at most \(2|\alpha|^{-(r_a-s)}\) by the scaled content moment on
 \(X'\) and ordinary volume on the complement. At fixed middle
 coordinate the skew parameters have differences in
 \(\bar p_a^{-1}\alpha^{-1}R\), so their mass is at most
-\(|p_a\alpha|^{-1/2}\) by the trace-one decomposition used for
-\eqref{heis-section31}. The resulting integral of
+\(|p_a\alpha|^{-1/2}\) by \eqref{eq:skew-slice}. The integral of
 \({\bf1}_{\mathrm{near}_{a+1}}\mathrm{depth}_a^s\) contributes at most
 \(\Delta_a(p_a^{-1})\Lambda^{200n}\) since \(r_a-s+1<200n\).
 \Slink{New/Spanning/Frames/Depth}{L315-L375}{Common rows and section Haar}.
@@ -7193,56 +6929,85 @@ Write \(B_b(u)\) for the sum from \(j\) with the first \(j\)
 orbit variables held fixed at their product \(u\). Integrating \(B_b\)
 over those variables gives \(E_j^b\).
 
-On the Heisenberg group \(N_i\), all earlier hyperbolic pairs are
-fixed. In its middle space of rank \(r_i\), the section and the
-next orbit vector are \(y'=\bar P\nu^{-1}e_i^*
-=\bar P(e_i^*-\omega+c e_i)\) and \(y=\sigma^{-1}f_j\).
-The latter is orthogonal to \(e_i,e_i^*\).
-Only the adjacent entry \(-h(\omega,y)\) of the conjugated
-Heisenberg element contributes to the difference of simple-root
-sums. The ratio \(d\) multiplies this entry by \(P/Q\); the earlier
-entries give zero. Thus at \(\xi=g^{-1}(P^{-1}-Q^{-1})\in A^\times\),
+Fix \(a'=ax\), write \(g=M|_T\), \(u=P^{-1}\), and assume
+\(\xi=g^{-1}(P^{-1}-Q^{-1})\in A^\times\). Use the Hermitian form
+\(h(z,y)=z^*Hy\). The Heisenberg element \(\nu=\mathbf n(\omega,\gamma)\in N_i\)
+fixes the earlier pairs and gives the section vector
+\(y'=\bar P\nu^{-1}e_i^*=\bar P(e_i^*-\omega+c e_i)\), where \(c\) is
+its central entry before multiplication by \(\bar P\).
+The next orbit vector \(y=\sigma^{-1}f_j\) is orthogonal to
+\(e_i,e_i^*\), so \(h(y',y)=-P h(\omega,y)\).
+On unfolding, the only adjacent entry that changes is \(-h(\omega,y)\).
+The ratio \(d\) multiplies it by \(P/Q\), and
+\(g^{-1}(P/Q-1)=-\xi P\). Thus, writing
+\(F(\sigma)=C_{j+1}^2(\sigma a,\sigma a')\), we have
 \[
- C_j^2(\nu a,\nu a')=\int\psi(-\xi h(y',y))\,
-                C_{j+1}^2(\sigma a,\sigma a')\,d\theta_j(\sigma).
+ C_j^2(\nu a,\nu a')=\int\psi(-\xi h(y',y))F(\sigma)\,d\theta_j(\sigma).
 \]
-The superscript \(2\) labels the twisted kernel. The phase is integrated
-before taking absolute values.
-\Slink{New/Spanning/Frames/Gains}{L855-L916}{Section identity}.
+The superscript \(2\) denotes the twisted correlation.
+\Slink{New/Spanning/Frames/QuadricPlancherel}{L254-L325}{Adjacent root},
+\Slink{New/Spanning/Frames/Gains}{L855-L916}{phase of the section}.
 
-Here the proof of \eqref{heis-section31} works on \(N_i\) with its
-original Haar measure. To check the support, only \(\nu\) with both
-\(w_j\nu a\) and \(\nu a\) near at \(j\) contribute. The common
-change of coordinates gives \(s_\nu\in G_j\) with \(s_\nu\nu a\)
-of size \(99n^2\), and the parameter \(P\) has size at most \(10n\).
-Choose one such \(\nu_0\) and \(s=s_{\nu_0}\).
-The column \((s\nu_0\nu^{-1}s^{-1}-1)e_i^*\) equals the
-\(e_i^*\)-column of \((s\nu_0a)(s_\nu\nu a)^{-1}-1\),
-since \(s,s_\nu\) fix that column. It has size at most \(198n^2+6\).
-After multiplying by \(P\) it has size at most \(999n^2\).
-Projecting the supported next vector off the first \(j\) pairs in
-these same coordinates bounds \(sy\) by size \(99n^2+6\).
-In \(\nu=s^{-1}\nu(P^{-1}v,\gamma)s\nu_0\), the vector Jacobian and
-skew-volume bound of \eqref{heis-section31} give \(\Delta_i(P^{-1})\);
-the effective Fourier scalar \(\xi P/\bar P\) has product modulus \(|\xi|\).
-The same free-coordinate Plancherel estimate applies since
-\(X+1\le r_i\le r_0,\ r_i-X<99n\). With
-\(\phi_2(a)=|C_j^2(a,ax)|\), and \(B_2(a)\) the sum of weighted
-squares from stage \(j\), this proves
+Let \(S=\{\nu:w_j\nu a\text{ is near at }j\}\).
+Where the integrand on the left of \eqref{heis-section31} is nonzero,
+\(\nu a\) is near as well. The minor calculation on
+p.~\pageref{head-geometry32} gives \(s_\nu\in G_j\) with \(s_\nu\nu a\)
+of size at most \(l=99n^2\), and \(P\) of size at most \(10n\).
+If this set is nonempty, fix one \(\nu_0\) in it and put \(s_0=s_{\nu_0}\).
+Since \(s_0,s_\nu\) fix \(e_i^*\),
 \[
- \int_{\{w_j\nu a\ {\rm near}_j\}}\!\phi_2(\nu a)^2\,d\nu
- \le I(\xi)^X\Delta_i(P^{-1}) C\, B_2(a)/h_j(a).
+ (s_0\nu_0\nu^{-1}s_0^{-1}-1)e_i^*
+   =\big[(s_0\nu_0 a)(s_\nu\nu a)^{-1}-1\big]e_i^*.
 \]
-Here \(h_a\) denotes the positive depth weight of length \(a\).
-At \(j=\varrho\), \(f_j=z\) has norm \(-N\). The orbit measure
-is the prescribed measure at this value of the middle form. Its lattice
-is unimodular since the first \(j\) hyperbolic planes split integrally
-from the unimodular full lattice. The translated-box estimate uses the
-reserved block and holds at every fibre value, including \(-N\).
-\Slink{New/Spanning/Frames/Gains}{L613-L690}{Section support and Jacobian},
-\Slink{New/Spanning/MainTerm/FillingLevel}{L460-L471}{integral lattice isometry},
-\Slink{New/Spanning/Frames/TopFloor}{L146-L158}{last orbit vector}.
+The unitary inverse formula bounds this column by size \(2l+6\),
+hence by size \(h_0=999n^2\) after multiplication by \(P\).
+For \(F(\sigma)\ne0\), choose a flag element \(t\) with \(t\sigma a\)
+in the integral group. Projecting the \(f_j\)-column of
+\((s_0\nu_0 a)(t\sigma a)^{-1}\) to the middle space gives \(s_0 y\),
+of size at most \(l+6\). Indeed the flag changes \(f_j\) only by an
+earlier isotropic vector, and \(\nu_0\) acts trivially on the quotient.
+\Slink{New/Spanning/Frames/Gains}{L589-L690}{Support of the two variables}.
 
+Set \(\nu=s_0^{-1}\mathbf n(uv,\gamma)s_0\nu_0\). Conjugation by \(s_0\)
+fixes the skew centre and has vector determinant of product modulus one.
+Right translation preserves Haar measure, so the Jacobian is \(|u|^{r_i}\).
+The column bound puts \(v\) in the box of size \(h_0\). For fixed \(v\),
+the central entry is a translate of \(-\gamma\), so the possible
+\(\gamma\)'s differ by elements of \(u\alpha^{-(h_0+1)}R\). By
+\eqref{eq:skew-slice} their measure is at most
+\(|u|^{1/2}\Lambda^{h_0+2}\).
+After absorbing the translation into a unit phase on the input, the
+Fourier parameter on \(v\) is \(\xi P/\bar P\), of product modulus
+\(|\xi|\). Push the input onto the quadric by \(\sigma\mapsto s_0 y\).
+Conditional expectation decreases its \(L^2\) norm.
+
+In the basis adapted to the flag, hold the coordinates outside \(X'\)
+fixed on the output and use Cauchy--Schwarz on the corresponding
+input fibres. The change of basis gives input size \(l+10\). At fixed free
+coordinates solve the norm equation in the reserved block of rank
+\(d_B=6\varrho+14\). Its mass is at most \(\Lambda^{d_B(l+11)}\) by
+the translated-box estimate on p.~\pageref{moment-dot-product-boxes}.
+Each of the other \(r_i-X-d_B\) coordinates costs at most \(\Lambda^{l+11}\).
+Since \(r_i-X<99n\), the total is at most \(\Lambda^{99n(l+12)}\).
+The same bound holds at the last stage
+\(f_j=z\) of norm \(-N\), since the reserved-block bound is uniform in
+the norm and removing the integral hyperbolic pairs leaves a unimodular
+lattice. The complementary output coordinates have Haar volume at most
+\(\Lambda^{99n(h_0+6)}\). In the \(X\) free coordinates self-dual
+Plancherel supplies exactly \(I(\xi)^X\) in squared norm.
+Since \(h_0+2+99n(l+h_0+18)\le10^6 n^3\), we obtain
+\begin{equation}\label{heis-section31}
+ \int_S|C_j^2(\nu a,\nu a')|^2\,d\nu
+ \le I(\xi)^X\Delta_i(P^{-1})\,C\int|F(\sigma)|^2\,d\theta_j(\sigma).
+\end{equation}
+The last integral is at most \(B_2(a)/h_j(a)\), since
+its integrand times the depth weight contributes to \(B_2(a)\). Here \(h_j\)
+is the positive depth weight. The same calculation includes \(i=0\).
+\Slink{New/Spanning/Frames/QuadricVolumes}{L51-L163}{Reserved blocks},
+\Slink{New/Spanning/Frames/QuadricPlancherel}{L176-L253}{free-coordinate Plancherel},
+\Slink{New/Spanning/Frames/QuadricPlancherel}{L339-L413}{translated frequency},
+\Slink{New/Spanning/Frames/Gains}{L918-L947}{section estimate},
+\Slink{New/Spanning/Frames/TopFloor}{L146-L158}{last orbit}.
 Write \(v_a={\bf1}_{\mathrm{near}_a}/h_a\), \(\mu_j\) for the full
 measure below the tuple, and \(\Theta_j\) for the product of the first
 \(j\) orbit measures in descending order. The squared correlations with their depth weights, and hence
@@ -7257,8 +7022,8 @@ sides, with cost \(CD_a\) at length \(a\).
 \Slink{New/Spanning/Frames/Levels}{L817-L840}{Weyl change of variables}.
 For the Gram character choose \(\eta\) as on
 p.~\pageref{frequency-budget31}, and first suppose \(I(\eta)<1\). On the two supported orbits the Gram entry has size
-at most \(200n^2\). The two-box estimate applied with
-box exponents \(60n^2+6,99n^2+6\) bounds the squared signed pivot by
+at most \(200n^2\). Apply \eqref{eq:finite-two-quadrics} with box
+exponents \(60n^2+6,99n^2+6\). The squared signed pivot is at most
 \(C I(\eta)^X [B_1v_j](u)[B_2v_j](w_j^{-1}u)\).
 Indeed the orbit
 rank minus two is at least \(X\) and the box prefactor is at most
@@ -7270,7 +7035,7 @@ by the definitions of the three sums.
 \Slink{New/Spanning/Frames/Gains}{L64-L151}{Crossed Gram integrals},
 \Slink{New/Spanning/Frames/Gains}{L489-L546}{Gram phase on the support}.
 
-For unequal last entries put \(\phi_1(u)=|C_j^1(u,ux)|\).
+For unequal last entries put \(\phi_b(u)=|C_j^b(u,ux)|\), \(b=1,2\).
 The integrand has modulus \(\phi_1(u)\phi_2(w_j^{-1}u)\).
 On common support use the squared Cauchy--Schwarz factors
 \[
@@ -9085,94 +8850,47 @@ support is empty,
 \Slink{New/Spanning/Frames/Gains}{L234-L412}{first deep floor and two pivots},
 \Slink{New/Spanning/Frames/RealShells}{L311-L394}{remote support and floor mass}.
 
-\emph{A common shell summation for both gains.}
-Write
+\emph{Summation over the shells.}
+Let \(t=K\) or \(K+6\), where \(K=k-n^7\), and put
+\(\lambda=t/D\), \(D=k-5\). Thus \(0\le\lambda<1\).
+At frequency \(\nu\ne0\), write \(g=(\pi/|\nu|)^D\).
+The pointwise Fourier bound and \eqref{complex-mass36} give
+\(\phi\le g^\lambda V^{1-\lambda}\sqrt{\mathcal P_j}\).
+On a shell \(H>H_*\), \eqref{complex-remote36} supplies the extra
+factor \(H^{-\beta(1-\lambda)}\). Since \(\beta=s/(198n)\),
+\(D\le2s\), and \(n\ge10^8\),
 \[
- u=|\nu|,\qquad g=(\pi/u)^D,\qquad
- a=\alpha/\beta=9900000n^3/s.
+ \beta(1-\lambda)\ge \frac{n^7-11}{396n}\ge \alpha+1,
+ \qquad \alpha=50000n^2 .
 \]
-We have \(0<a<1\), \(\alpha\ge1\), and \(\beta-\alpha\ge1\).
-Equations \eqref{complex-shell36}, \eqref{complex-mass36}, and
-\eqref{complex-remote36} imply the useful interpolation bound
+Apply \eqref{complex-shell36}. The dyadic sum of \(H^\alpha\) for
+\(H\le H_*\) is at most \(2H_*^\alpha\), and that of
+\(H^{\alpha-\beta(1-\lambda)}\) for \(H>H_*\) is at most \(2\).
+Consequently
 \begin{equation}\label{complex-interpolate36}
- \kappa_j\int\phi(x)\,d\mu(x)
-       \le4U_F L^{2A_0}H_*^\alpha
-                             V^a\min(g,V)^{1-a}.
+ \kappa_j\int\phi\,d\mu\le
+ 4U_F L^{2A_0}H_*^\alpha\pi^k|\nu|^{-t}\rho^{49n^7}.
 \end{equation}
-To check it directly, first suppose \(g\le V\), and split the
-dyadic shells at \(X=\max(H_*,(V/g)^{1/\beta})\).
-Below \(X\) use \(\phi\le g\sqrt{\mathcal P_j}\);
-the geometric sum is at most \(2gX^\alpha\).
-Above \(X\) use \(\phi\le VH^{-\beta}\sqrt{\mathcal P_j}\);
-the sum is at most \(2VX^{\alpha-\beta}\).
-Since \(X^\alpha\le H_*^\alpha(V/g)^a\) and
-\(X^{\alpha-\beta}\le(V/g)^{a-1}\), the claimed bound follows.
-If \(g\ge V\), split at \(H_*\), use the absolute bound on
-the first part and the remote bound on the second, obtaining
-\(4VH_*^\alpha\). This is the same formula.
+Indeed \(V=(\pi\rho^{24})^k\rho^{9999n}\),
+\(D\lambda+k(1-\lambda)\le k\), and
+\(k(1-\lambda)\le 2n^7\), since \(k/D\le2\).
 
-There is a large margin in the frequency exponent:
-\[
- Da\le19800000n^3<2\cdot10^7n^3,\qquad
- E:=D(1-a)\ge k-n^7+6=K+6.
-\]
-Indeed \(D/s\le2\), and \(n^7\ge2\cdot10^7n^3+11\).
-Moreover
-\[
- V^a g^{1-a}
-    =\pi^{ka+D(1-a)}\rho^{(24k+9999n)a}u^{-E},
- \qquad
- ka+D(1-a)\le k,\qquad
- (24k+9999n)a\le10^9n^3.
-\]
-The last inequalities use \(k/s\le2\) and \(9999n/s\le1\).
-For \(u\ge1\), \eqref{complex-interpolate36} therefore gives
-the factor \(u^{-K-6}\), with a remaining \(\rho\)-cost at
-most \(\rho^{10^9n^3}\). For
-\(\rho^{-24}\le u\le1\), one has \(g\le V\) and
-\[
- u^{-E}\le u^{-D}\le u^{-K}\rho^{24(n^7-5)}.
-\]
-For \(0<u\le\rho^{-24}\), simply bound
-\(V^a\min(g,V)^{1-a}\le V\); because \(K\ge0\),
-\[
- \rho^{24k+9999n}
-             \le u^{-K}\rho^{24n^7+9999n}.
-\]
-In all three cases the \(\pi\)-power is at most \(\pi^k\)
-and is absorbed by \eqref{complex-normalization36}.
-
-Finally choose
-\[
- L=\max\bigl(\rho,\ |P_l|^{-1},\ |Q_l|^{-1}:0\le l\le j\bigr).
-\]
-The parameter-dependent exponent is
-\[
- B_L=2A_0+2400n^2\alpha
-     =120000000n^4+3000000n^3+50000n^2+2\le n^6.
-\]
-On the nonzero support, all indicators for the tuples equal one, and
-\[
- L^{B_L}\le L^{n^6}\le\rho^{n^6}H_j(p)H_j(q).
-\]
-The latter follows by bounding a maximum by the product of the
-factors \(\max(1,|P_l|^{-1})\),
-\(\max(1,|Q_l|^{-1})\), times \(\rho\).
-All remaining factors are bounded by
-\[
- 4\rho^{n^6+10^9n^3+24n^7+9999n}
-             \le4\rho^{30n^7}\le b^{2000n^9}.
-\]
-Multiplying \eqref{complex-interpolate36} by \(d c_F\) proves
-\eqref{complex-all-wave36} and \eqref{complex-all-heads36}, with
-the parameter weights and the sixth-power damping. If an indicator in
-a tuple weight vanishes, \eqref{complex-minors36} gives a zero stage
-form. At \(j=0\) there are no prescribed entries, the earlier
-density is the empty product, and \(H_0(p)=H_0(q)=1\).
-The first estimate therefore gives \eqref{empty-wave35} with the same
-constant and frequency exponent. In the formal proof the shell bound
-also applies to every tuple length.
-\leanref{\src{New/Spanning/Frames/RealShells}{662}{norm_floorForm_le}}
+Take \(L=\max(\rho,|P_l|^{-1},|Q_l|^{-1}:0\le l\le j)\).
+With \(H_*=L^{2400n^2}\), the exponent \(2A_0+2400n^2\alpha\)
+is at most \(n^6\). On the support,
+\(L^{n^6}\le\rho^{n^6}H_j(p)H_j(q)\) by the definitions of the tuple
+weights. If an indicator in either weight vanishes, the stage form is
+zero by \eqref{complex-minors36}. Now
+\(4\rho^{49n^7+n^6}\le b^{2000n^9}\).
+Multiply \eqref{complex-interpolate36} by \(d c_F\), apply
+\eqref{complex-normalization36}, and take the smaller of the bounds
+for \(t=K,K+6\). This gives
+\(|\nu|^{-K}\min(1,|\nu|^{-1})^6\) in both
+\eqref{complex-all-wave36} and \eqref{complex-all-heads36}.
+The empty tuple has \(H_0=1\), giving \eqref{empty-wave35}.
+\leanref{Here each of the two required powers is obtained by interpolating
+before summing the shells.
+\src{New/Spanning/Frames/RealShells}{662}{norm_floorForm_le}}
 
 \paragraph{Removing the entries in the product over places.}\label{product-sieve32}
 Fix a finite set \(A_0\subset E^\times\) of allowed entries, all
@@ -9222,8 +8940,12 @@ tuples by recursion. Their equal last entries give \(S_i\). For
 distinct last entries \(u,u'\), the difference
 \(y=(u^{-1}-{u'}^{-1})/M\) is a nonzero \(T\)-integer. Its finite
 frequency is \(y_T\); its infinite frequencies are \(M\Phi_v(y)/s_{v,i-1}\).
-The second decay estimate therefore bounds each cross term by
-\(\varepsilon H_i^{\rm glob}(p)H_i^{\rm glob}(q)\).
+Let \(w_u\) be the sum of the prefix weights ending in \(u\). For fixed
+\(u\), the differences \(y\) are distinct as \(u'\ne u\) varies, and
+likewise for fixed \(u'\). The frequency bound thus gives row and
+column sums at most \(\varepsilon\) for the off-diagonal majorant.
+By \(2w_uw_{u'}\le w_u^2+w_{u'}^2\), the total absolute contribution
+is at most \(\varepsilon\sum_u w_u^2\le\varepsilon W_i^2\).
 Thus \(S_{i+1}\le c_i(S_i+2\varepsilon W_i^2)\), also for \(i=0\)
 when there are no distinct last entries. Divide by \(\prod_{a\le i}c_a\)
 and sum. Restricting the terminal entries to those occurring in the
@@ -9232,18 +8954,15 @@ energy can only decrease the answer.
 \Slink{New/Spanning/MainTerm/GlobalSieve}{L607-L777}{two errors and iteration}.
 
 
-\paragraph{The numerical frequency sum.}
-Here and in the next two paragraphs all quantities belong to the same
-admissible datum. Put \(n=\varrho+1\), \(f=[E:\mathbb Q]/2\),
-\(K=k-n^7\), and
+\paragraph{Counting the frequencies and the parameter tuples.}
+Put \(n=\varrho+1\), \(f=[E:\mathbb Q]/2\), \(K=k-n^7\), and
 \[
  s_{va}=\frac{M_v^{2(\varrho-a)}}{N},\qquad
  x_v=\frac{|M_v|^{2\varrho+1}}{MN},\qquad
  \mathcal D=\Theta^f\prod_v x_v^K.
 \]
-Only indices \(0\le a\le\varrho\) occur. Thus \(\mathcal D\) is the
-quantity denoted \(\mathrm{decayConst}\) above. The size hypotheses used
-below are
+Here \(0\le a\le\varrho\) and \(\mathcal D\) is the decay factor in the
+preceding recursion. The data satisfy
 \begin{gather}
  b\ge1000,\quad \varrho\ge10^5,\quad
  512000n^9\le k\le b,\quad f\le b/1000,\quad
@@ -9252,8 +8971,6 @@ below are
  1\le M\le b^{23},\qquad 1\le N\le b^{60n}.
  \label{gb36-size-b}
 \end{gather}
-These are properties of the datum, not estimates obtained by summing
-frequencies.
 
 For \(y\in E\), let
 \(\mathfrak b(y)=\{a\in\mathcal O_E:ay\in\mathcal O_E\}\) and put
@@ -9267,27 +8984,23 @@ For every finite \(X\subset E\),
        \le (59/5)^f\zeta_E(2)<32^f.
  \label{gb36-height-sum}
 \end{equation}
-In any coset of \(\mathcal O_E\), the polydisks of radius \(1/2\)
-about the images \((\Phi_v(y))_v\) have disjoint interiors. Otherwise
-the difference of two centers would come from a nonzero algebraic
-integer with all conjugates of modulus less than one. In the disk
-\(|u-z|<1/2\), one has
-\(\max(1,|z|)^{-6}\le\max(1,|u|-1/2)^{-6}\).
-The integral of this majorant divided by the disk area is
-\[
- 8\left(\int_0^{3/2}r\,dr+
-          \int_{3/2}^\infty r(r-1/2)^{-6}\,dr\right)=\frac{59}{5}.
-\]
-Integrating over the disjoint polydisks bounds the sum of the
-archimedean weights in each coset by \((59/5)^f\).
-The elements with denominator \(\mathfrak b\) lie in
-\(\mathfrak b^{-1}\), which contains \(\operatorname N\mathfrak b\)
-cosets of \(\mathcal O_E\). Multiplying by
-\((\operatorname N\mathfrak b)^{-3}\) and summing gives the factor
-\(\zeta_E(2)\). Its Euler product is bounded by
-\(\zeta(2)^{2f}=(\pi^2/6)^{2f}\), proving \eqref{gb36-height-sum}.
-Lean sums over square-grid corners in
-\src{New/Spanning/MainTerm/Frequencies}{253}{sum_height_inv_cube_le}.
+In any coset of \(\mathcal O_E\), distinct points have distance at
+least one in the maximum of their embedding norms, by the integral
+norm of their difference. Disjoint polydisks of radius \(1/2\)
+give, by volume comparison, the bound
+\begin{equation}\label{eq:embedding-box-count}
+ \#\{y\in c+\mathcal O_E:|\Phi_v(y)|\le R_v\ \text{for all }v\}
+         \le \prod_v(1+2R_v)^2 \qquad(R_v\ge1).
+\end{equation}
+Write \(\max(1,|z|)^{-6}=\int_1^\infty6R^{-7}{\bf1}_{|z|\le R}\,dR\).
+Integrating \eqref{eq:embedding-box-count} with this weight in each
+variable costs \(\int_1^\infty6R^{-7}(1+2R)^2\,dR=59/5\) per place.
+For denominator \(\mathfrak b\), the lattice \(\mathfrak b^{-1}\)
+has \(\operatorname N\mathfrak b\) cosets of \(\mathcal O_E\).
+Summation gives \((59/5)^f\zeta_E(2)<32^f\), since
+\(\zeta_E(2)\le\zeta(2)^{2f}\) by the Euler product.
+\leanref{The same count will bound the tuples below. Lean sums over a
+square grid in \src{New/Spanning/MainTerm/Frequencies}{253}{sum_height_inv_cube_le}}
 
 Let \(J_T(y)\) be the generalized index
 \([\mathcal O_T:y\mathcal O_T]\), and let
@@ -9299,11 +9012,9 @@ denominator ideal give
  \qquad \operatorname N\mathfrak b(y)\le D_T(y).
  \label{gb36-local-indices}
 \end{equation}
-Indeed the generalized index is the product of
-\(\operatorname N\mathfrak p^{\operatorname{ord}_{\mathfrak p}y}\)
-over \(\mathfrak p\in T\); the omitted factors are at least one.
-The second assertion follows by restricting the denominator conditions
-to the places in \(T\).
+Indeed, outside \(T\) the valuations of \(y\) are nonnegative, so the
+omitted factors in its norm are at least one and its denominator is
+supported on \(T\).
 
 Suppose \(|c_v|^{-1}\le x_v\le B\) and \(B\ge1\). The elementary
 inequality
@@ -9321,36 +9032,18 @@ and \eqref{gb36-local-indices} imply
        \left(\prod_v x_v^K B^6\right)\mathcal H(y)^{-3}.
  \label{gb36-pointwise-frequency}
 \end{align}
-The powers \(|\Phi_v(y)|^K\) supplied by the product formula cancel
-the inverse powers in the archimedean factors. Therefore, for every
-finite set of nonzero \(T\)-integers, its sum in
-\eqref{gb36-pointwise-frequency} is at most
-\(\prod_v x_v^K(bB^2)^3\), by \eqref{gb36-height-sum} and \(32\le b^3\).
-
-Apply this with frequency coefficient \(c_v/s_{va}\), where
-\(|c_v|^{-1}\le|M_v|/M\). Since \(|M_v|\ge1\),
-\[
- |c_v/s_{va}|^{-1}\le x_v,
- \qquad x_v\le B:=b^{23(2\varrho+1)}.
-\]
-Moreover
-\[
- (bB^2)^3=b^{3+138(2\varrho+1)}\le b^{n^9}.
-\]
-The global frequency majorant contains the additional factors
-\(\Theta^f b^{2000n^9f}\) from the complex places and
-\(b^{n^9f}\) from the finite places. Its sum is consequently bounded by
-\begin{equation}
-             \varepsilon=b^{2002n^9f}\mathcal D.
- \label{gb36-frequency-budget}
+For the two applications the coefficient in
+\eqref{gb36-pointwise-frequency} is \(c_v/s_{va}\).
+For the Poisson sum \(c_v=2\pi i/\Phi_v(\delta_E)\), and for unequal
+entries \(c_v=M\). Both satisfy \(|c_v|^{-1}\le|M_v|/M\), hence
+\(|c_v/s_{va}|^{-1}\le x_v\le B=b^{23(2\varrho+1)}\).
+By \eqref{gb36-height-sum}, summing costs at most
+\((32B^6)^f\prod_v x_v^K\), with \(32B^6\le b^{n^9}\).
+Multiplying by the complex-place factor \(\Theta^f b^{2000n^9 f}\)
+and the finite-place factor \(b^{n^9 f}\) gives at either scale
+\begin{equation}\label{gb36-frequency-budget}
+                  \varepsilon=b^{2002n^9f}\mathcal D .
 \end{equation}
-This holds at both frequency scales in the sieve. For Poisson summation,
-\(c_v=2\pi i/\Phi_v(\delta_E)\) and
-\(|c_v|^{-1}=|M_v|/M\); for the unequal-last-entry terms,
-\(c_v=M\) and \(|c_v|^{-1}\le|M_v|/M\).
-The bound is uniform in the finite set of frequencies and in the stage.
-It sums the stated local decay majorants; it does not prove the local
-oscillatory estimates which supply those majorants.
 
 \paragraph{The weighted count of parameter tuples.}
 Let \(\mathcal A\subset E^\times\) be finite, with all its elements
@@ -9369,66 +9062,33 @@ Set \(R_0=b^{60n^2}\). The global parameter weight is the product, over
    \mathbf1_{\delta_j\in\mathcal O_T}
    J_T(\delta_j)^{n^6/2}.
 \]
-This is the weight \(H_i^{\rm glob}(p)\) used in the preceding
-recursion. Its support and size can both be bounded independently of
-the number of elements of \(\mathcal A\).
-
-First,
+Write \(R=R_0^2=b^{120n^2}\). Since \(c_{jv}^{-1}\le N^{j+1}\le R_0\),
+each \(\delta_j\) on the support lies in \(\mathcal O_E\) and satisfies
+\(|\Phi_v(\delta_j)|\le R\) at every complex place. By
+\eqref{gb36-local-indices},
 \[
- c_{jv}^{-1}\le N^{j+1}\le b^{60n^2}=R_0.
+ J_T(\delta_j)^{1/2}\prod_v\max(1,|c_{jv}\Phi_v(\delta_j)|^{-1})
+ \le\prod_v\max(|\Phi_v(\delta_j)|,c_{jv}^{-1})\le R^f .
 \]
-If the weight is nonzero, every \(\delta_j\) is integral at \(T\)
-and off \(T\), hence lies in \(\mathcal O_E\), and
-\[
-           |\Phi_v(\delta_j)|\le R_0^2=:R=b^{120n^2}.
-\]
-Using \eqref{gb36-local-indices}, one factor before its power \(n^6\)
-is bounded by
-\[
- J_T(\delta_j)^{1/2}
-    \prod_v\max(1,|c_{jv}\Phi_v(\delta_j)|^{-1})
- \le\prod_v\max(|\Phi_v(\delta_j)|,c_{jv}^{-1})
- \le R^f.
-\]
-Thus every tuple has weight at most \(b^{120n^8fi}\).
-
-Second, the map \(p\mapsto(\delta_0,\ldots,\delta_{i-1})\) is
-injective: recover \(p_0=\delta_0\) and
-\(p_j=\delta_j/\delta_{j-1}\). Distinct tuples of algebraic integers
-are separated by at least one in the maximum of their complex embedding
-norms, because some nonzero integral difference has an embedding of
-modulus at least one. Balls of radius \(1/2\) in this norm are
-disjoint and lie in the ball of radius \(R+1/2\). Volume comparison in
-real dimension \(2fi\) bounds the number of possible tuples by
-\((1+2R)^{2fi}\). Since \(1+2R\le bR\) and \(i\le n\),
-\begin{align}
- W_i:=\sum_{p\in\mathcal A^i}H_i^{\rm glob}(p)
- &\le b^{120n^8fi}(1+2R)^{2fi}\notag\\
- &\le b^{(120n^9+240n^3+2n)f}
- \le b^{130n^9f}.
- \label{gb36-head-sum}
-\end{align}
-The empty tuple satisfies the same estimate.
-
-Write \(V=\operatorname{vol}(\widehat{\mathcal O}_E)
-=(2/\operatorname{rd}_E)^f\). Since \(V\ge b^{-f}\) and
-\(s_{va}\le b^{46\varrho}\), the Poisson constants satisfy
-\[
- \prod_{a<i}c_a
- =\prod_{a<i}\frac{V}{\prod_v s_{va}^2}
- \ge b^{-i(1+92\varrho)f}\ge b^{-100n^2f}.
-\]
-Combining this with \eqref{gb36-head-sum} gives precisely
-\begin{equation}
- W_i^2\le b^{400n^9f}\prod_{a<i}c_a.
- \label{gb36-head-square}
+The \(\delta_j\) determine the tuple by successive division.
+Equation~\eqref{eq:embedding-box-count} therefore bounds the number of
+tuples by \((1+2R)^{2fi}\), and the preceding inequality bounds the
+weight of each by \(R^{fn^6 i}\). Since \(1+2R\le bR\) and \(i\le n\),
+\begin{equation}\label{gb36-head-sum}
+ W_i=\sum_{p\in\mathcal A^i}H_i^{\rm glob}(p)
+ \le R^{fn^6 i}(1+2R)^{2fi}\le b^{130n^9 f}.
 \end{equation}
-Indeed \(260n^9+100n^2\le400n^9\).
-Taking \(\Gamma=b^{400n^9f}\) and using
-\(2n\le k\le b\le b^{n^9f}\), the error in the sieve is
-\begin{equation}
- 2n\Gamma\varepsilon\le b^{2403n^9f}\mathcal D.
- \label{gb36-sieve-error}
+With \(V=\operatorname{vol}(\widehat{\mathcal O}_E)=(2/\operatorname{rd}_E)^f
+\ge b^{-f}\) and \(s_{va}\le b^{46\varrho}\),
+\(\prod_{a<i}c_a=\prod_{a<i}(V/\prod_v s_{va}^2)\ge b^{-100n^2 f}\).
+Since \(260n^9+100n^2\le400n^9\), this gives
+\begin{equation}\label{gb36-head-square}
+ W_i^2\le b^{400n^9 f}\prod_{a<i}c_a .
+\end{equation}
+Taking \(\Gamma=b^{400n^9 f}\) in the recursion and using
+\(2n\le b\), \eqref{gb36-frequency-budget} gives
+\begin{equation}\label{gb36-sieve-error}
+              2n\Gamma\varepsilon\le b^{2403n^9 f}\mathcal D .
 \end{equation}
 
 \paragraph{Comparison with the second-moment bound.}
@@ -9462,148 +9122,72 @@ The arithmetic normalization and the two size estimates needed here are
  \qquad d_{\mathrm B}\le b^{2kf},\qquad b^{11kf}I\le C.
  \label{gb36-fitted-inputs}
 \end{equation}
-The first is the prescribed mass estimate; the second is the Bessel-coordinate
-dimension estimate; the third is the prescribed main-to-identity moment
-separation. The following calculation uses exactly these assertions.
-
-We first prove the remaining scalar estimate
-\begin{equation}
-                  a_*w\mathcal D\le b^{n^9f}d_{\mathrm B}I\nu^2.
- \label{gb36-decay-cancellation}
+The three bounds in \eqref{gb36-fitted-inputs} are verified below. For
+the frequency term we also need
+\begin{equation}\label{gb36-decay-cancellation}
+       a_*w\mathcal D\le b^{n^9f}d_{\mathrm B}I\nu^2 .
 \end{equation}
-This follows from the definitions, not from the first inequality in
-\eqref{gb36-fitted-inputs}. To display the cancellation, put
-\(s=\sqrt{\operatorname{rd}_E}\ge1\),
-\(Q_0=Ms^2/(2\pi)\), \(x=Q_0^{2\varrho+1}/(MN)\), and
-\(D=\varrho(2k+2\varrho+1)\). The norm of the different gives
-\(\prod_v|M_v|=Q_0^f\); in particular \(Q_0\ge1\).
-In these terms the defining constants are
+Put \(s=\sqrt{\operatorname{rd}_E}\),
+\(Q_0=Ms^2/(2\pi)\) and \(D=\varrho(2k+2\varrho+1)\).
+The norm of the different gives \(\prod_v|M_v|=Q_0^f\), so \(Q_0\ge1\).
+The geometric mean of the \(x_v\) is \(\bar x=Q_0^{2\varrho+1}/(MN)\),
+and \(\mathcal D=(\Theta\bar x^{k-n^7})^f\).
+The scalar and covolume are
 \[
  a_*=R_{\mathrm B}h
-       \left[M^D\frac{\pi^k}{(k-1)!N^k}s(2/s^2)^k\right]^f,
- \qquad
+ \left[\frac{M^D\pi^k}{N^k(k-1)!}\,s(2/s^2)^k\right]^f,\qquad
  \nu=\frac1\Lambda
-       \left[\frac{M^D}{N^k}(s^2/2)^{\varrho(k+\varrho)}s^{\varrho}\right]^f.
+ \left[\frac{M^D}{N^k}(s^2/2)^{\varrho(k+\varrho)}s^\varrho\right]^f .
 \]
-Set \(c_*=R_{\mathrm B}h(d_{\mathrm B}/\Lambda)^2\). Then
-\(a_*w\mathcal D=c_*A^f\) and
-\(d_{\mathrm B}I\nu^2=c_*B^f\), where
-\begin{align*}
- A&=M^D\frac{\pi^k}{(k-1)!N^k}s(2/s^2)^k
-                   \frac{(2/s^2)^n}{c_G}\Theta x^{k-n^7},\\
- B&=\left[\frac{M^D}{N^k}(s^2/2)^{\varrho(k+\varrho)}s^{\varrho}\right]^2.
-\end{align*}
-The quotient formula
-\(\operatorname{vol}U(k)/\operatorname{vol}U(k-1)
-=2\pi^k/(k-1)!\), which is the sphere volume in the prescribed
-normalization, gives
-\(\Theta/c_G=(k-1)!\pi^{2\varrho k}/2\). Substitution yields the
-exact identity
+In \((a_*w\mathcal D)/(d_{\mathrm B}I\nu^2)\) the common factor
+\(R_{\mathrm B}h(d_{\mathrm B}/\Lambda)^2\) cancels.
+The sphere-volume identity
+\(\operatorname{vol}U(k)/\operatorname{vol}U(k-1)=2\pi^k/(k-1)!\)
+gives \(\Theta/c_G=(k-1)!\pi^{2\varrho k}/2\).
+Substituting \(\bar x\) and cancelling its \(k\)-th power gives
 \[
- \frac AB=
- (2/s^2)^{n+2\varrho^2}
- \frac{s^{1-2\varrho}}{2M^{\varrho(2\varrho+1)}}x^{-n^7}.
+ \left(\frac{a_*w\mathcal D}{d_{\mathrm B}I\nu^2}\right)^{1/f}
+ = (2/s^2)^{n+2\varrho^2}
+     \frac{s^{1-2\varrho}}{2M^{\varrho(2\varrho+1)}}\bar x^{-n^7}
+ \le b^{\,n+2\varrho^2+(23+60n)n^7}\le b^{n^9}.
 \]
-Here \(2/s^2\le b\), \(s^{1-2\varrho}\le1\), and
-\(x^{-1}\le MN\le b^{23+60n}\). Therefore
-\[
- \frac AB\le b^{n+2\varrho^2+(23+60n)n^7}\le b^{n^9}.
-\]
-The last elementary exponent comparison follows from
-\(n\ge100001\). Raising it to the power \(f\) proves
-\eqref{gb36-decay-cancellation}.
+Here \(s,M\ge1\), \(\bar x^{-1}\le MN\le b^{23+60n}\), and \(n\ge10^5\).
+This proves \eqref{gb36-decay-cancellation}.
 
 Let \(\ell\le f\) be the number of marked places and put
-\(Y=b^{-6k\ell}C\nu^2\). The mass term in the sieve is bounded using
-\eqref{gb36-fitted-inputs} by
+\(Y=b^{-6k\ell}C\nu^2\). The product of the local mass bounds is at
+most \((1+b^{-9})^2(1+b^{-6})Y\) after multiplication by \(a_*w\),
+by \eqref{gb36-fitted-inputs}, \(\prod_v e_v=e_{\mathrm B}\), and
+\((1+b^{-10})^f\le e^{b^{-9}/1000}\le1+b^{-9}\).
+By \eqref{gb36-decay-cancellation} and the other two bounds in
+\eqref{gb36-fitted-inputs}, the frequency error satisfies
 \[
- a_*w\left(\prod_v\frac{1+b^{-10}}{e_v}\right)
-          (1+b^{-6})b^{-6k\ell}
- \le(1+b^{-9})^2(1+b^{-6})Y.
-\]
-Indeed \(\prod_v e_v=e_{\mathrm B}\), and
-\((1+b^{-10})^f\le\exp(b^{-9}/1000)\le1+b^{-9}\).
-The error term satisfies
-\begin{align*}
  a_*w\,b^{2403n^9f}\mathcal D
- &\le b^{(2404n^9+2k)f}I\nu^2\\
- &\le b^{(2404n^9-9k)f}C\nu^2
- \le b^{-10}Y.
-\end{align*}
-For the last inequality it is enough that
-\(2404n^9f+2kf+10+6k\ell\le11kf\); this follows at once from
-\(\ell\le f\), \(f\ge1\), and \(k\ge512000n^9\).
-
-Finally, for \(u=b^{-1}\le1/1000\),
-\[
- (1+u^6)\bigl((1+u^9)^2(1+u^6)+u^{10}\bigr)\le1+u^4.
+ \le b^{(2404n^9+2k)f}I\nu^2
+ \le b^{(2404n^9-9k)f}C\nu^2\le b^{-10}Y ,
 \]
-For example, set \(t=u^4/100\). Each of \(u^6,u^9,u^{10}\) is at
-most \(t\), and the left side is at most
-\(1+t(5+7t+4t^2+t^3)\le1+17t\le1+u^4\).
-Multiplying by the outer Siegel factor \(1+b^{-6}\), and using
-\eqref{gb36-poisson-cancellation}, therefore gives the required upper bound
-\begin{align*}
- &(1+b^{-6})a_*\Bigl(\prod_{a<n}c_a\Bigr)
- \left\{\left(\prod_v\frac{1+b^{-10}}{e_v}\right)
-                (1+b^{-6})b^{-6k\ell}
-            +b^{2403n^9f}\mathcal D\right\}\\
- &\hspace{30mm}\le r_0^2(1+b^{-4})b^{-6k\ell}C\nu^2.
-\end{align*}
-
-The archimedean bounds in this estimate are
-\eqref{complex-all-wave36} and \eqref{complex-all-heads36}.
-It remains to verify the three inequalities in \eqref{gb36-fitted-inputs}
-for the data of Section~\ref{full:data}.
-
-{\raggedright\textit{Lean references.}
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/Frequencies.lean}{\texttt{Frequencies.lean}}
-proves the denominator and height estimates;
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/GlobalSieve.lean}{\texttt{GlobalSieve.lean}}
-contains \texttt{boundsDecay\_\allowbreak prod},
-\texttt{sum\_\allowbreak globalWeight\_\allowbreak le}, and
-\texttt{sq\_\allowbreak sum\_\allowbreak globalWeight\_\allowbreak le};
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean}{\texttt{EnergyEstimate.lean}}
-contains \texttt{prod\_\allowbreak poissonConst\_\allowbreak eq},
-\texttt{scaledSiegelConst\_\allowbreak mul\_\allowbreak decayConst\_\allowbreak le}, and
-\texttt{sieve\_\allowbreak constant\_\allowbreak le}.
-The prescribed inputs are established for the constructed data in
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean}{\texttt{FillingAdmissible.lean}};
-their scalar and representation-theoretic reconstruction follows below.\par}
-
-
-\paragraph{Three inequalities for the chosen datum.}
-We verify \eqref{gb36-fitted-inputs} for the field, source level,
-compact type and Haar measures of the preceding mass and covolume
-calculations. Here \(L=\log b\),
-and \(m=2\varrho+2=2n\) denotes the number of arithmetic lifts;
-thus \(r=k+m-1\). This local use of \(m\) differs from the
-abbreviation \(m=n-1\) in the preceding complex-place proof.
-This paragraph concerns dimensions
-and scalar normalizations; it does not use a bound for a measured
-Poincar\'e block.
-
-\textit{The mass normalization is already available.}
-The calculation in ``Cancellation with the unipotent covolume and the
-real fibre'' gave
+where \(k\ge512000n^9\).
+The outer Siegel factor is \(1+b^{-6}\). For \(z=b^{-1}\le10^{-3}\),
+\((1+z^6)[(1+z^9)^2(1+z^6)+z^{10}]\le(1+z^6)^4+(1+z^6)z^{10}
+\le1+17z^6\le1+z^4\).
+Using \eqref{gb36-poisson-cancellation}, the full bound is thus
 \[
- \frac{A_*V^n}{C e_B c_G^f(\nu L_*/d_B)^2}
- =\frac{F_*m_r}{Q_Nm_k}\frac{Q_N}{(N^k-1)^f}
- \le1+b^{-9}.
+ (1+b^{-6})a_*\Bigl(\prod_{a<n}c_a\Bigr)
+ \left[\left(\prod_v\frac{1+b^{-10}}{e_v}\right)(1+b^{-6})b^{-6k\ell}
+       +b^{2403n^9f}\mathcal D\right]
+ \le r_0^2(1+b^{-4})Y .
 \]
-In the notation of the numerical bound,
-\(a_*=A_*\), \(\Lambda=L_*\), \(d_{\mathrm B}=d_B\),
-\(e_{\mathrm B}=e_B\), and
-\(w=V^n(d_B/L_*)^2/c_G^f\). Multiplying by the positive denominator
-therefore gives, on this very datum,
-\begin{equation}
-                  a_*w\le(1+b^{-9})Ce_B\nu^2.
- \label{fit36-mass-interface}
+\leanref{\Slink{New/Spanning/MainTerm/GlobalSieve}{L607-L777}{Frequency errors and iteration},
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/MainTerm/EnergyEstimate.lean}{\nolinkurl{scaledSiegelConst_mul_decayConst_le} and \nolinkurl{sieve_constant_le}}}
+\paragraph{The three scalar bounds.}
+Put \(L=\log b\) and \(m=2\varrho+2=2n\), the number of arithmetic
+lifts, so \(r=k+m-1\). With \(\Lambda=L_*\), the definition of \(w\)
+identifies \eqref{eq:mass-normalization} with the first bound in
+\eqref{gb36-fitted-inputs}, namely
+\begin{equation}\label{fit36-mass-interface}
+                       a_*w\le(1+b^{-9})Ce_B\nu^2.
 \end{equation}
-The source is
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean}{\texttt{FillingAdmissible.lean}},
-declaration \texttt{scaledSiegelConst\_\allowbreak le}.
-
+\Slink{New/Spanning/Unfolding/FillingAdmissible}{L529-L587}{Scaled Siegel constant}.
 \textit{The number of compact coordinates.}
 At \(v\) the compact type is \(\operatorname{Sym}^{a_v}\mathbb C^k\),
 where \(a_v=\mathrm{columnCount}(v,1)\le a=xb\). Its dimension
@@ -9636,12 +9220,8 @@ is
        \frac{\prod_{0\le i<l}(\varsigma_{v,i}-\varsigma_{v,l})}{l!}.
  \label{fit36-degree-product}
 \end{equation}
-For \(l<k-1\), the differences in the full formula are \(l-i\),
-whose product is \(l!\); those factors have cancelled. Thus no
-additional compact dimension or volume factor is omitted in
-\eqref{fit36-degree-product}.
-
-In the last \(m\) rows, the differences between tail entries are
+For \(l<k-1\) the numerator is \(l!\) and cancels. In the last
+\(m\) rows the differences between tail entries are
 \((j-i)\Delta\) for \(1\le i<j\le m\). Their product at each place is
 \(\Delta^{\binom m2}\prod_{j=1}^{m-1}j!\).
 Each of the \(m(k-1)\) differences between a tail entry and an initial
@@ -9674,11 +9254,7 @@ exact identity
  \frac{d_B(N^k-1)^f m_k}{e_Bm_r u_M}.
  \label{fit36-ratio-identity}
 \end{equation}
-All factors are positive. This is
-\texttt{mainSecondMoment\_\allowbreak div\_\allowbreak identitySecondMoment\_\allowbreak eq}.
-
-Let \(R_E=\operatorname{rd}_E\). The genus-mass calculation already
-proved in the note gives
+For \(R_E=\operatorname{rd}_E\), the genus-mass formula gives
 \begin{equation}
  \log\frac{m_r}{m_k}
  =f\sum_{j=k}^{r-1}
@@ -9687,11 +9263,8 @@ proved in the note gives
  \quad |E_{\rm mass}|\le4f\,2^{-k}.
  \label{fit36-mass-error}
 \end{equation}
-Indeed its error at step \(j\) is
-\(\log L_{E^+}(j+1,\eta^{j+1})\), of modulus at most
-\(4f2^{-(j+1)}\); sum the geometric series. This uses the same
-standard lattice and Haar normalization as \eqref{fit36-ratio-identity}.
-
+The error at step \(j\) is \(\log L_{E^+}(j+1,\eta^{j+1})\),
+of modulus at most \(4f2^{-(j+1)}\), so its sum has the stated bound.
 Put
 \[
  G=\log\frac{MR_E}{2\pi},\qquad
@@ -9740,45 +9313,11 @@ The dyadic interval and the product in \eqref{fit36-degree-error}
 give the error in \eqref{fit36-quarter-error}.
 \src{New/Spanning/Unfolding/FillingAdmissible}{692}{mainSecondMoment_div_identitySecondMoment_mem_Icc}}
 
-Equations \eqref{fit36-mass-interface}, \eqref{fit36-dimension}, and
-\eqref{fit36-ratio-range} discharge the three scalar hypotheses in
-\eqref{gb36-fitted-inputs}. They use the compact type and formal degree
-of the specified representation and the earlier genus-mass and source
-lattice identities. They do not assert that an arbitrary chosen
-Poincar\'e map has those coordinates, or prove any local oscillatory,
-shortness, denominator, or height estimate for that map.
-
-{\raggedright\textit{Further Lean references.}
-The explicit weights, row parameter, and chosen level are in
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean}{\texttt{LevelAndTwists.lean}},
-declarations \texttt{targetParameter\_\allowbreak eq},
-\texttt{log\_\allowbreak liftWeight\_\allowbreak le}, and
-\texttt{log\_\allowbreak N\_\allowbreak mem\_\allowbreak Icc\_\allowbreak logLevelTarget}.
-The sphere-product comparison is in
-\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean}{\texttt{FrameMass.lean}},
-declarations \texttt{log\_\allowbreak prod\_\allowbreak unitSphereMass},
-\texttt{abs\_\allowbreak log\_\allowbreak prod\_\allowbreak unitSphereMass\_\allowbreak sub\_\allowbreak le}, and
-\texttt{prod\_\allowbreak frameMass\_\allowbreak mul\_\allowbreak le}.\par}
-
-There is a shorter summation once these normalized estimates are
-available. At a fixed stage \(i<\varrho\), let \(t,u\) range over the
-finite alphabet in \(E^\times\) and \(w_t\) be the sum of the actual
-nonnegative global weights of prefixes ending in \(t\). For \(t\ne u\)
-put \(y_{tu}=(t^{-1}-u^{-1})/M\) and form the matrix
-\(B_{tu}=\beta(((M/r_v)\Phi_v(y_{tu}))_v,(y_{tu})_T)\), with zero
-diagonal. Here \(r_v\) is the prescribed frame scale squared at \(i\) and
-\(\beta\ge0\) is the global frequency majorant. The inverses of the
-entries and of \(M\) are integral off \(T\). For fixed \(t\), the
-nonzero \(y_{tu}\) are distinct, and the same holds for fixed \(u\).
-The stated bound \(\sum_y\beta\le\varepsilon\) on finite sets of
-such frequencies at this scale therefore bounds each row and each
-column sum. Using \(2w_t w_u\le w_t^2+w_u^2\), the total absolute
-unequal-entry contribution is at most \(\varepsilon\sum_t w_t^2\).
-Equal last entries give precisely the original density sum.
-\Slink{New/Spanning/MainTerm/GlobalSieve}{L508-L521}{Admissible scales and frequency budget},
-\Slink{New/Spanning/MainTerm/GlobalSieve}{L649-L724}{reciprocal heads and the equal-entry sum},
-\Slink{New/Spanning/MainTerm/GlobalSieve}{L921-L929}{global head weights}.
-
+Together \eqref{fit36-mass-interface}, \eqref{fit36-dimension}
+and \eqref{fit36-ratio-range} prove \eqref{gb36-fitted-inputs}.
+\leanref{\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/Data/LevelAndTwists.lean}{\nolinkurl{log_N_mem_Icc_logLevelTarget}},
+\rangeref{New/Spanning/Unfolding/FrameMass}{L306-L352}{Sphere products},
+\src{New/Spanning/Unfolding/FillingAdmissible}{692}{mainSecondMoment_div_identitySecondMoment_mem_Icc}}
 \subsection{The period map and its matrix coefficients}
 \label{block36-identification}
 
@@ -10497,10 +10036,9 @@ complement contributes at most \(b^{-4}M_0\) when another place is
 available. For the full set of places the bound is \(C\).
 Thus \(\sum_s\beta(s)\le M_0\le(1+9b^{-4})C\) since \(b\ge1000\).
 Equation \eqref{target-dimension26-result} gives \(d_0\le |G|\deg_{\mathrm{Bess}}\operatorname{mass}_r\) on this datum. Combining it with this estimate gives the required second moment on the same \(L\):
-\[
-             d_0\,\mathbb E_{s\in G}\|L^*\rho(s)L\|_{\HS}^2
-                         \le(1+9b^{-4})v^2 .
-\]
+\begin{equation}\label{eq:target-second-moment}
+ d_0\,\mathbb E_{s\in G}\|L^*\rho(s)L\|_{\HS}^2\le (1+9b^{-4})v^2 .
+\end{equation}
 \Slink{New/Spanning/Unfolding/MomentBounds}{L437-L513}{Maximal stabilizer argument};
 \Slink{New/Spanning/SecondMoment/SpanningTheorem}{L266-L303}{dimension and moment}.
 
