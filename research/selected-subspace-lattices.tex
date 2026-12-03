@@ -1,0 +1,840 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Exterior powers on selected theta columns},
+ pdfsubject={A half-rank denominator bound and the remaining transport problem}}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\length}{length}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\exn}{\bigwedge\nolimits^n}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\main}{\mathcal A_{\mathrm{main}}}
+\newcommand{\glue}{\mathcal E_{\mathrm{glue}}}
+\newcommand{\source}{\textnormal{\cite{exposition}}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Exterior powers on selected theta columns\\
+\large A half-rank denominator bound and the remaining transport problem}
+\author{Research note accompanying the Dirichlet GRH exposition}
+\date{4 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The existing denominator operator for a single theta lift controls every
+exterior power on the full saturated lift lattice. The proof uses
+complementary minors: the denominator of an exterior inverse is bounded by
+one full determinant. Consequently, at selected rank $n\ge D/2$, the
+sum of the available single-lift denominator costs is $O(nfa\log b)$.
+We verify the lattice hypotheses from the exposition, give a precise
+product-formula criterion for the desired selected-column lower bound,
+and identify the additional compatibility and lattice-transport estimates
+needed for the actual theta tower. These results do not replace the
+completed determinant in the current proof. All new arguments below are
+written classical arguments; no additional Lean formalization is claimed.
+\end{abstract}
+
+\section{Scope, notation, and the half-rank choice}
+
+This note refers to the 664-page exposition at the fixed revision
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/tree/f7cf4eca97da032999658dad8c19f9abcbac21bb}{\texttt{f7cf4eca97da}}, dated
+3 December 2026 \source. Section and page references below refer to that
+revision. The main manuscript is not changed by this note.
+
+Write $D>0$ for the dimension of the good source space and $n$ for the
+number of independent selected columns. The scale parameters satisfy
+\begin{equation}\label{eq:scales-note}
+ L=\log b,\qquad a=xb,\qquad m^2\le4x,\qquad r\le2k.
+\end{equation}
+Implicit constants in the application depend only on the fixed
+progression modulus $Q$ and admissible prime $d$.
+The arithmetic main term from \source, \S6, is denoted here by
+\[
+ \main=mk\sum_\tau
+       \bigl(s_\infty(\kappa(\tau))-s_{\rm fin}(\kappa(\tau),\tau)\bigr).
+\]
+It must be distinguished from the \emph{local comparison budget}
+$\glue=fmbL^2$, also denoted $\mathcal A$ in the source's
+\S\S21.3 and 25.5. Neither a bound for $\glue$ nor an operator estimate
+involving it is a bound for $\main$.
+
+The desired replacement for the completed determinant is
+\begin{equation}\label{eq:target}
+ n(\main-CfaL)
+ \le c+2\delta-2n\sum_p h_p\log p,
+ \qquad \delta=O(nfaL).
+\end{equation}
+Here $c$ bounds the logarithms of the squared untwisted exterior norms,
+and $\delta$ is the determinant cost of making the same selected columns
+have lifted valuations at least $h_p$. It is not the auxiliary completion
+cost $Db$.
+
+Holtz's exterior-pairing comparison \cite[\S5, Proposition 5.1]{holtz}
+motivates keeping the selected columns throughout. The specific extra
+calculation in this note is the use of an integral full-image clearing
+operator to bound exterior powers at ranks comparable to $D$.
+
+\begin{proposition}[Enough columns at half rank]\label{prop:half-rank}
+Under the moment hypotheses of \source, Lemma 6.3, with
+$\epsilon\le1/24$, one can select translates whose span has dimension
+$n\ge D/2$ and whose total source dimension is at most
+\begin{equation}\label{eq:half-rank}
+ |T|v\le\left(2\log2+\frac{24}{23}\right)D.
+\end{equation}
+At the constructed scales, the selected short columns therefore admit
+the simultaneous finite-place clearing operations with
+\begin{equation}\label{eq:half-index}
+ \delta=O\bigl(nfa(1+\log x_1)\bigr)=o(nfaL).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In Lemma 6.3 take $\eta=1/2$ and $\mu=v/D$. Since
+$\sqrt{3\epsilon/\eta}=\sqrt{6\epsilon}\le1/2$, the number of
+translates is at most $\lceil2\log2/\mu\rceil$. The same lemma gives
+$v/D\le(1-\epsilon)^{-1}\le24/23$. Multiplying the ceiling bound by
+$v$ proves \eqref{eq:half-rank}. The span has codimension at most $D/2$.
+Choose independent columns from the integral spanning families of these
+translates.
+
+The paragraph preceding equation (11.12) of \source\ bounds one
+translate's logarithmic clearing index by
+$O(vfa(1+\log x_1))$. Apply its block operations to all chosen
+translates. They work at each embedding simultaneously for all allowed
+twists. Equation \eqref{eq:half-rank} and $D\le2n$ give the first
+bound in \eqref{eq:half-index}. The scale hierarchy used after (11.12)
+has $(1+\log x_1)\log x=o(L)$, which implies the second bound.
+\end{proof}
+
+Thus near-full rank is not needed to control the short-column index.
+Its present purpose is to make the completion cost small. We now show
+that half rank also suffices to absorb the known single-lift denominator
+costs, without claiming that these estimates already give
+\eqref{eq:target}.
+
+\section{An integral clearing operator controls exterior powers}
+
+Let $F$ be a discretely valued field, with valuation ring $R$ and
+uniformizer $\pi$. A free $R$-lattice $\LL$ of rank $D$ defines a sup
+norm on $F\LL$, and the induced sup norm on $\exn F\LL$ in the wedge
+basis. These norms are independent of the choice of integral basis:
+matrices in $\mathrm{GL}_D(R)$ and their inverses have operator norm at
+most one. We use any fixed absolute value with $0<|\pi|<1$.
+In inequalities for possibly vanishing determinants or exterior
+operators, $\log0$ means $-\infty$.
+
+\begin{theorem}[One determinant pays for an exterior inverse]
+\label{thm:exterior-inverse}
+Let $\Lambda\in\End_R(\LL)$ be invertible over $F$. For
+$1\le n\le D$,
+\begin{equation}\label{eq:exterior-inverse}
+ \norm{\exn\Lambda^{-1}}\le |\det\Lambda|^{-1}.
+\end{equation}
+If $C\in\End_F(F\LL)$ and $\Lambda C\in\End_R(\LL)$, then
+\begin{equation}\label{eq:clearing-exterior}
+ \norm{\exn C}\le |\det\Lambda|^{-1}.
+\end{equation}
+More precisely, for the Smith exponents
+$0\le s_1\le\cdots\le s_D$ of $\Lambda$,
+\begin{equation}\label{eq:smith-inverse}
+ \norm{\exn\Lambda^{-1}}
+ =|\pi|^{-(s_{D-n+1}+\cdots+s_D)}.
+\end{equation}
+If the eigenvalues of $\Lambda$, counted with multiplicity, have
+valuation at most $B$, with $v(\pi)=1$, then
+\begin{equation}\label{eq:half-exterior}
+ \log\norm{\exn C}\le DB\log|\pi|^{-1}
+ \le 2nB\log|\pi|^{-1}\qquad(n\ge D/2).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Every matrix entry of $\exn\Lambda^{-1}$ is an $n$-minor of
+$\Lambda^{-1}$. The complementary-minor identity is
+\[
+ \det((\Lambda^{-1})_{I,J})
+ =(-1)^{\sum I+\sum J}
+   \frac{\det(\Lambda_{J^c,I^c})}{\det\Lambda}.
+\]
+The numerator belongs to $R$. This identity follows, for example, by
+applying the perfect pairing
+$\bigwedge^nF^D\times\bigwedge^{D-n}F^D\to\bigwedge^DF^D$
+to $\Lambda$ and its inverse. The sup operator norm is the largest
+absolute value of a matrix entry, proving \eqref{eq:exterior-inverse}.
+Factoring $C=\Lambda^{-1}(\Lambda C)$ proves
+\eqref{eq:clearing-exterior}.
+
+For the exact formula, write the Smith decomposition as a product of
+two integral isometries and $\operatorname{diag}(\pi^{s_1},\ldots,
+\pi^{s_D})$. The inverse exterior diagonal entries are the inverse
+products over $n$ indices, proving \eqref{eq:smith-inverse}. Finally,
+$\sum_i s_i=v(\det\Lambda)$ equals the sum of the eigenvalue valuations
+and is at most $DB$. Integrality gives $s_i\ge0$, so the sum of the
+largest $n$ exponents is no larger than the total. This proves
+\eqref{eq:half-exterior}.
+\end{proof}
+
+The proof does not require an integral eigenbasis. In fact, even an
+integral semisimple operator need not have its Smith exponents bounded
+by the valuations of its individual eigenvalues; see
+Example~\ref{ex:sharp}. The factor $D$ is acceptable because the rank
+was chosen before this estimate.
+
+\begin{corollary}[Products on compatible full lattices]\label{cor:products}
+Suppose $C_j$ acts on one common lattice space and each $C_j$ has a
+clearing operator $\Lambda_j$ satisfying Theorem~\ref{thm:exterior-inverse}.
+Then
+\[
+ \log\norm{\exn(C_m\cdots C_1)}
+ \le \sum_{j=1}^m\log|\det\Lambda_j|^{-1}.
+\]
+No commutativity is required.
+\end{corollary}
+\begin{proof}
+Exterior powers preserve composition. Apply submultiplicativity to the
+full exterior operators and then \eqref{eq:clearing-exterior}.
+\end{proof}
+
+\begin{proposition}[Direct pairings of selected columns]\label{prop:pairing}
+Let $b:F\LL^-\times F\LL\to F$ be a bilinear pairing, and suppose
+the norm of its induced exterior pairing is at most $e^{\ell_n}$.
+Let $X^-$ and $X^+$ be lists of $n$ columns, put
+$Z=\Lambda C X^+$, and assume only that $\Lambda$ preserves $\LL$
+and is invertible. Then
+\begin{equation}\label{eq:test-pairing}
+ \log\left|\det b(X^-,CX^+)\right|
+ \le \ell_n+\log\norm{\exn X^-}+\log\norm{\exn Z}
+               +\log|\det\Lambda|^{-1}.
+\end{equation}
+If $b$, $X^-$, and $Z$ are integral, one may take $\ell_n=0$;
+the logarithm of the determinant is then at most
+$\log|\det\Lambda|^{-1}$.
+\end{proposition}
+\begin{proof}
+Write the determinant as
+\[
+ b^{\wedge n}\bigl(\exn X^-,
+       (\exn\Lambda^{-1})(\exn Z)\bigr).
+\]
+Use the norm of the exterior pairing and
+Theorem~\ref{thm:exterior-inverse}. For an integral pairing, every
+matrix entry of its exterior pairing is an integral minor, so its norm
+is at most one. Integral columns have wedge norm at most one.
+\end{proof}
+
+Only the displayed tested columns need to be cleared in this proposition;
+it does not require $\Lambda C$ to preserve the entire lattice.
+For a Hermitian pairing the first slot is placed in the conjugate
+lattice. The same twist must occur in both slots. If a scalar $g$ is
+needed to make $b$ integral, its exterior-pairing allowance is
+$\ell_n=n\log|g|^{-1}$ when $|g|\le1$; this cost must be retained.
+
+\section{Application to the existing single-lift operators}
+
+Fix a lift index $1\le j\le m$, a finite embedding $\iota$ above a
+rational prime $p$, and the simultaneously chosen allowed twist
+$\vartheta=\theta_\iota^j$. In the notation of \source, \S25.5, put
+\[
+ Z=\im u_\vartheta,\qquad
+ \LL_Z=Z\cap\LL_{\rm ambient},\qquad
+ C_{j,\vartheta}=P_ZT_\vartheta|_Z.
+\]
+The norm on $\LL_Z$ is the lattice norm in its own integral exterior
+basis. The gauge description in Lemma 24.40 identifies $\LL_Z$ with
+the saturated intersection of the integral coordinate lattice and $Z$.
+After choosing the finite matrices involved, the following local
+argument may be made over a finite extension of $\Q_p$. Saturated
+lattices there are free; extension back to $\overline{\Q}_p$ preserves
+the norm assertions. This avoids assuming finite generation over the
+whole nondiscrete valuation ring.
+
+\begin{proposition}[The actual full-image exterior bound]
+\label{prop:actual-bound}
+The clearing operator $\Lambda_\iota$ used in \source, \S25.5,
+satisfies
+\begin{equation}\label{eq:actual-integrality}
+ \Lambda_\iota\LL_Z\subseteq\LL_Z,
+ \qquad \Lambda_\iota C_{j,\vartheta}\LL_Z\subseteq\LL_Z.
+\end{equation}
+Consequently, for every $1\le n\le D$,
+\begin{equation}\label{eq:actual-finite}
+ \log\norm{\exn C_{j,\theta_\iota^j}}_p
+ \le\log|\iota(\det\Lambda_\iota)|_p^{-1}
+ \le Dr\beta_p.
+\end{equation}
+Here $|p|_p=p^{-1}$ and $\beta_p$ is the logarithmic local allowance
+in equation (25.23) of the source; it already includes $\log p$.
+At every archimedean realization,
+\begin{equation}\label{eq:actual-infinite}
+ \log\norm{\exn C_{j,1}}_\sigma\le C_{Q,d}n fmbL.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The module of denominator operators in \S25.2 clears $P_Zy$ for
+integral tested forms $y$ orthogonal to the false lifts. The false
+space is contained in $Z^\perp$: see the hypothesis and conclusion
+of Lemma 21.27 and Corollary 21.41. Thus every integral $z\in Z$
+is itself an eligible test. Since $P_Zz=z$, the tested-projection
+assertion gives $\Lambda_\iota z\in\LL_Z$. This proves the first
+inclusion in \eqref{eq:actual-integrality}.
+
+The comparison operator $T_\vartheta$ preserves integral forms and
+sends $Z$ to forms orthogonal to the false lifts, by (25.26) and
+its accompanying properties. Apply the same assertion to
+$T_\vartheta z$ to obtain the second inclusion. This also recovers
+the lattice-preservation statement used for
+$A_\iota=\Lambda_\iota P_ZT_\vartheta|_Z$ on p.~656.
+
+Theorem~\ref{thm:exterior-inverse} and the source's bound
+$|\iota\det\Lambda_\iota|_p\ge e^{-Dr\beta_p}$ prove
+\eqref{eq:actual-finite}. At infinity, the sharpened estimate after
+(25.27) gives $\norm{C_{j,1}}_\sigma\le e^{C_{Q,d}fmbL}$.
+The norm of its $n$th exterior power is the product of its $n$
+largest singular values, and is therefore at most the $n$th power
+of this bound. The tested contraction in (25.27), rather than
+commuting conjugation with an arbitrary orthogonal projection,
+justifies the bound at every $\sigma$.
+\end{proof}
+
+\begin{corollary}[The available costs have the required size]
+\label{cor:total-budget}
+For $n\ge D/2$, the sum of the bounds in
+\eqref{eq:actual-finite} over all lift indices and finite primes is
+$O(nfaL)$. The sum of the bounds in
+\eqref{eq:actual-infinite} over the lift indices is also $O(nfaL)$.
+\end{corollary}
+\begin{proof}
+The sharpened estimate after (25.23) is
+$\sum_p\beta_p\ll_{Q,d} fmbL/k$, uniform in the lift index.
+It follows that
+\[
+ \sum_{j=1}^m Dr\sum_p\beta_p
+ \ll D\frac rk f m^2bL
+ \ll DfaL\le2nfaL.
+\]
+For the archimedean bounds,
+$\sum_j C_{Q,d}n fmbL=C_{Q,d}nfm^2bL\le4C_{Q,d}nfaL$.
+All sums may be obtained as suprema over finite prime sets; the
+allowances are nonnegative and summable.
+\end{proof}
+
+This is a sum of bounds for operators on their respective single-lift
+spaces. It is not yet a bound for an operator on the actual terminal
+space. Corollary~\ref{cor:products} becomes applicable only after
+compatible maps and lattices have been supplied.
+
+There is also a useful distinction between two one-lift assertions.
+For an arbitrary injective source-column matrix $Y$, (25.26) gives
+the exact \emph{direct pairing} identity
+\begin{equation}\label{eq:one-lift-pairing}
+ \det\bigl(Y^*u_\vartheta^*T_\vartheta u_\vartheta Y\bigr)
+ =\rho_\vartheta^n\det(Y^*U_0Y).
+\end{equation}
+The determinant on the right is nonzero because $U_0>0$.
+This is not a formula for the ratio of ordinary Gram determinants on
+$Y$. Such a ratio would introduce the additional determinant of a
+compression onto the selected span, whose denominators are not
+controlled by Proposition~\ref{prop:actual-bound}.
+
+\section{An exact criterion for the selected-column lower bound}
+
+We state the missing global input in a form matching the height
+convention in \source, \S7. For a family of local scalars $q_\iota$,
+write $h((q_\iota))\le H$ if there are a single algebraic number
+$u\ne0$, a real $\alpha$, and numbers $\lambda_p\ge0$ such that
+\[
+ |\sigma u|\le e^\alpha,\qquad
+ |\iota(uq_\iota)|_p\le p^{\lambda_p},\qquad
+ \alpha+\sum_p\lambda_p\log p\le H.
+\]
+The last sum can be interpreted by finite partial sums. The algebraic
+multiplier is global; the local twists need not lie in one common
+number field. This height convention is the source's convention,
+not the nonnegative Weil height of one algebraic number.
+
+\begin{theorem}[A sufficient scalar-pairing criterion]
+\label{thm:certificate}
+Fix one list of $n$ selected source columns and its terminal matrices
+$X_\xi$. Suppose there are nonzero algebraic tested determinants
+$\Delta_\xi$ and nonzero scalars $\beta_\xi$, with $\beta_1=1$, such that
+\begin{equation}\label{eq:scalar-pairing}
+ \Delta_\xi=\beta_\xi^n\Delta_1,
+ \qquad \Delta_1\ne0.
+\end{equation}
+For the chosen local twists $\xi_\iota$, assume
+\begin{align}
+ h((\beta_{\xi_\iota}^{-1})_\iota)&\le-\main+E_\beta,
+       \label{eq:scalar-height}\\
+ \log|\sigma\Delta_1|&\le c+nK_\infty\quad\text{for every }\sigma,
+       \label{eq:certificate-infinity}\\
+ \log|\iota\Delta_{\xi_\iota}|_p
+       &\le (2e_p-2nh_p)\log p+\ell_p
+       \quad\text{for every }\iota\text{ above }p.
+       \label{eq:certificate-finite}
+\end{align}
+Here $e_p,\ell_p\ge0$, $\sum_pe_p\log p\le\delta$,
+$\sum_p\ell_p<\infty$, and $h_p$ has finite support. Then
+\begin{equation}\label{eq:certificate-result}
+ n\main\le c+2\delta-2n\sum_ph_p\log p
+                  +n(E_\beta+K_\infty)+\sum_p\ell_p.
+\end{equation}
+In particular, $E_\beta+K_\infty=O(faL)$ and
+$\sum_p\ell_p=O(nfaL)$ imply \eqref{eq:target}.
+\end{theorem}
+\begin{proof}
+Choose a multiplier $u$ and allowances $\alpha,\lambda_p$ for
+\eqref{eq:scalar-height}. Equation \eqref{eq:scalar-pairing} gives
+\[
+ \iota(u^n\Delta_1)
+ =\iota(u\beta_{\xi_\iota}^{-1})^n
+             \iota(\Delta_{\xi_\iota}).
+\]
+At infinity, \eqref{eq:certificate-infinity} bounds the logarithm of
+each conjugate of $u^n\Delta_1$ by $n\alpha+c+nK_\infty$.
+At a finite embedding, its logarithm is at most
+\[
+ n\lambda_p\log p+(2e_p-2nh_p)\log p+\ell_p.
+\]
+Fix a number field containing $u$ and $\Delta_1$, and extend its finite
+embeddings to the chosen algebraic closures. Apply its product formula
+to the single nonzero number $u^n\Delta_1$, averaging with the usual
+local-degree weights. No field containing all local twists is needed. Take a
+finite prime set containing its nonzero valuations and the support of
+$h_p$. Increasing this set adds only nonnegative allowances. Summing
+the bounds gives
+\[
+ 0\le c+nK_\infty+n(-\main+E_\beta)
+             +2\delta-2n\sum_ph_p\log p+\sum_p\ell_p,
+\]
+which is \eqref{eq:certificate-result}.
+\end{proof}
+
+\paragraph{How the column index enters.}
+If the available column operations at $\iota$ and at
+$\widehat\iota(z)=\iota(\bar z)$ have determinant valuations
+$j_\iota,j_{\widehat\iota}\le e_p$, they bound the two wedge norms
+by $p^{j_\iota-nh_p}$ and
+$p^{j_{\widehat\iota}-nh_p}$. Using the same allowed twist in
+both slots, and using that $\Lambda C$ preserves the full lattice
+(or that it clears these tested columns), the wedge of
+$Z=\Lambda C X$ inherits the same clearing bound as that of $X$.
+Proposition~\ref{prop:pairing} then yields
+\eqref{eq:certificate-finite} once the appropriate full-image
+operator and pairing cost are known. Fractional valuation bounds are
+handled by scaling by a rational valuation below $h_p$ and taking a
+limit. The estimate is on a direct pairing, with the two wedge norms
+retained.
+
+\paragraph{Consequences for the prime sum.}
+The existing short-column bound is
+\[
+ c=n\left(\main-mS+2\sum_pg_p\log p+C_1faL\right),
+ \qquad \sum_p(g_p-h_p)\log p=O(faL).
+\]
+Substituting it into \eqref{eq:certificate-result}, and then using
+Proposition~\ref{prop:half-rank}, would give
+\[
+ mS\le O(faL)+2\delta/n=O(faL).
+\]
+This deduction is conditional on the actual terminal determinants
+satisfying Theorem~\ref{thm:certificate}; it is not a new proof of the
+prime-sum inequality without completion.
+
+\section{Transport is an additional arithmetic estimate}
+
+The actual tower has the ordered Gram identity
+\begin{equation}\label{eq:actual-gram-note}
+ \Theta_\xi^*\Theta_\xi
+ =c(\xi)c_Q^m\mathcal R_{1,\xi}\mathcal R_{2,\xi^2}
+                                  \cdots\mathcal R_{m,\xi^m},
+\end{equation}
+proved in \source, Theorem 21.6, equation (21.7). Its operator product
+is on the fixed good source. By contrast, the auxiliary maps
+$u_\vartheta$ in \S25.5 have sources on the inner forms $W_j$.
+They are not a composable list of successive arrows of the tower.
+The full determinant comparison transports their Rallis determinants
+by the Hecke-module correspondence. This does not transport arbitrary
+exterior operator norms.
+
+\begin{lemma}[The cost of a lattice transport]\label{lem:transport}
+Let $J:E\longrightarrow E'$ be an isomorphism of normed spaces of
+dimension $D$, with their prescribed exterior norms. Define
+\begin{equation}\label{eq:tau}
+ \tau_n(J)=\log\norm{\exn J}+\log\norm{\exn J^{-1}}\ge0.
+\end{equation}
+For $C\in\End(E')$,
+\begin{equation}\label{eq:transport}
+ \log\norm{\exn(J^{-1}CJ)}
+ \le\log\norm{\exn C}+\tau_n(J).
+\end{equation}
+At a finite place, if $s_1\le\cdots\le s_D$ are the signed Smith
+exponents of $J$ between the two lattices, then
+\begin{equation}\label{eq:transport-smith}
+ \tau_n(J)=
+ \left(\sum_{i=D-n+1}^Ds_i-\sum_{i=1}^ns_i\right)\log|\pi|^{-1}.
+\end{equation}
+In particular $\tau_D(J)=0$, and $\tau_n(J)=\tau_{D-n}(J)$
+when $1\le n<D$.
+\end{lemma}
+\begin{proof}
+Functoriality and submultiplicativity give \eqref{eq:transport}.
+Applying them to $J^{-1}J=I$ gives the nonnegativity in
+\eqref{eq:tau}. Smith normal form shows that the log norm of
+$\exn J$ is $-(s_1+\cdots+s_n)\log|\pi|^{-1}$, and the inverse
+has log norm $(s_{D-n+1}+\cdots+s_D)\log|\pi|^{-1}$.
+This proves \eqref{eq:transport-smith}. Subtracting complementary
+sums proves the last two assertions. At full rank the two determinant
+lines are one-dimensional, so their norm factors cancel at every
+place, including infinity.
+\end{proof}
+
+The quantity $\tau_n(J)$ is unchanged by multiplying $J$ by a scalar.
+It measures relative lattice shape, rather than an overall scaling.
+The equality $\tau_D(J)=0$ explains why full determinants pass through
+an arbitrary module isomorphism without this loss. At smaller rank,
+one needs a bound for the transport or a direct terminal construction
+that avoids it.
+
+\begin{proposition}[The exact two-factor comparison]
+\label{prop:two-factor}
+On one fixed space suppose that invertible operators satisfy
+\[
+ R_{1,\xi}C_{1,\xi}=\rho_{1,\xi}U_1,
+ \qquad R_{2,\xi}C_{2,\xi}=\rho_{2,\xi}U_2,
+\]
+where $U_1,U_2$ are independent of $\xi$. Set
+\[
+ C_{12,\xi}=R_{2,\xi}^{-1}C_{1,\xi}R_{2,\xi}C_{2,\xi}.
+\]
+Then
+\begin{equation}\label{eq:two-factor}
+ (R_{1,\xi}R_{2,\xi})C_{12,\xi}
+ =\rho_{1,\xi}\rho_{2,\xi}U_1U_2.
+\end{equation}
+For prescribed local exterior norms,
+\begin{equation}\label{eq:two-factor-cost}
+ \log\norm{\exn C_{12,\xi}}
+ \le\log\norm{\exn C_{1,\xi}}
+    +\log\norm{\exn C_{2,\xi}}+\tau_n(R_{2,\xi}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Cancel the adjacent $R_{2,\xi}R_{2,\xi}^{-1}$ on the left of
+\eqref{eq:two-factor}. The expression becomes
+\[
+ (R_{1,\xi}C_{1,\xi})(R_{2,\xi}C_{2,\xi})
+ =\rho_{1,\xi}\rho_{2,\xi}U_1U_2,
+\]
+proving the identity.
+Apply Lemma~\ref{lem:transport} to the first three factors of
+$C_{12,\xi}$ and then submultiplicativity to prove the norm bound.
+\end{proof}
+
+This calculation makes the extra cost explicit even after the one-lift
+operators have reached a common space. The conjugation disappears if
+$C_{1,\xi}$ commutes with $R_{2,\xi}$; commutation of $R_{1,\xi}$ and
+$R_{2,\xi}$ alone does not imply this. Moreover, positivity of $U_1$
+and $U_2$ does not ensure nonvanishing on an arbitrary selected subspace:
+\[
+ U_1=\begin{pmatrix}4&0\\0&1\end{pmatrix},\qquad
+ U_2=\begin{pmatrix}1&1\\1&3/2\end{pmatrix},\qquad
+ y=\begin{pmatrix}1\\-2\end{pmatrix}
+ \quad\Longrightarrow\quad y^tU_1U_2y=0.
+\]
+Both $U_i$ are positive definite. Thus the algebraic two-factor formula
+still requires a bounded realization and a nondegenerate tested
+pairing before Theorem~\ref{thm:certificate} applies.
+
+The proof of the packet comparison in \source, \S10, identifies
+the spaces as complex modules for finite Hecke operators, with equal
+characteristic polynomials. It gives no quantitative integral-lattice
+comparison. The isometric base maps in the triangle proof identify
+successive opposites of $Y_0$; they are not these inner-form packet
+identifications. Example~\ref{ex:transport} shows why an integral
+transport estimate does not follow from the module statement alone.
+
+\paragraph{A precise remaining construction.}
+One sufficient route is to construct pairings on the actual terminal
+columns satisfying \eqref{eq:scalar-pairing}, with the scalar height
+in \eqref{eq:scalar-height}, and to realize their operators by
+the full-image operators of Proposition~\ref{prop:actual-bound}.
+Every intervening algebraic identification must then have a total
+exterior transport cost $O(nfaL)$, summed over the lift indices and
+places, together with any required pairing allowances. Internal
+conjugations such as the one in Proposition~\ref{prop:two-factor}
+must also be bounded or removed by a compatible geometric identity.
+Corollary~\ref{cor:total-budget} would pay for the already known
+single-lift terms. Theorem~\ref{thm:certificate} would finish the
+selected-column inequality.
+
+The source does not yet provide that terminal scalar-pairing identity
+or this transport budget. The fixed one-lift operators $U_0$ in
+\eqref{eq:one-lift-pairing} come from gluing Gram operators; a common
+commuting realization with all Rallis factors is not asserted.
+Even commutation of the Rallis factors alone would not make selected
+compressed determinants multiplicative. A direct construction on a
+common integral terminal space could avoid the transport formulation;
+the formulation above is sufficient, not claimed necessary.
+
+\section{Checks that rule out stronger unsupported assertions}
+
+\begin{example}[The full determinant cost can be sharp]\label{ex:sharp}
+Over $\Z_5$ let
+\[
+ \Lambda=\begin{pmatrix}1&2\\2&29\end{pmatrix},\qquad
+ \Lambda^{-1}=\frac1{25}\begin{pmatrix}29&-2\\-2&1\end{pmatrix}.
+\]
+The real matrix is symmetric positive definite. Its eigenvalues are
+$5(3\pm2\sqrt2)$, both of $5$-adic valuation one: the two factors
+$3\pm2\sqrt2$ are integral units, since their product is one.
+Its Smith exponents are $0,2$, because one entry is a unit and its
+determinant is $25$. Thus $\norm{\Lambda^{-1}}_5=25$, although
+each eigenvalue has valuation one. At $D=2,n=1$, the factor $D/n=2$
+in Theorem~\ref{thm:exterior-inverse} is attained.
+\end{example}
+
+\begin{example}[A selected orthogonal projection adds denominators]
+\label{ex:projection}
+Take $T=\operatorname{diag}(1,2)$ with the standard positive pairing,
+and $W=\Q(1,t)$. Its compression to $W$ is multiplication by
+\[
+ \frac{1+2t^2}{1+t^2}.
+\]
+For every $M\ge1$ one can choose an integer $t$ with
+$v_5(1+t^2)=M$. Indeed a root of $X^2+1$ modulo $5^M$ lifts
+uniquely modulo $5^{M+1}$, since its derivative is a unit; choose one
+of the other lifts. The numerator is then a unit modulo $5$, so the
+compressed scalar has absolute value $5^M$. Nevertheless $T$ is
+integral, $\det T=2$, and $\norm{\exn T}_5\le1$ in every exterior
+degree. The direct pairing on the integral vector $(1,t)$ is
+$1+2t^2$, which is integral. Dividing by its Gram norm introduces
+the uncontrolled denominator.
+\end{example}
+
+\begin{example}[Integral eigenvalues do not give an integral operator]
+With $t$ as in Example~\ref{ex:projection}, put
+\[
+ P=\frac1{1+t^2}\begin{pmatrix}1&t\\t&t^2\end{pmatrix},
+ \qquad \Lambda=I+P,\qquad C=I-\tfrac12P.
+\]
+Then $\Lambda C=I$, $\det\Lambda=2$, and both matrices are real
+symmetric positive definite. Their eigenvalues are $1,2$ and
+$1,1/2$, respectively. Yet
+\[
+ e_1^tCe_1=\frac{1+2t^2}{2(1+t^2)}
+\]
+has $5$-adic absolute value $5^M$. Here $\Lambda$ does not preserve
+$\Z_5^2$, so Theorem~\ref{thm:exterior-inverse} does not apply.
+This is why the first inclusion in \eqref{eq:actual-integrality}
+had to be proved, rather than inferred from diagonal eigenvalue data.
+\end{example}
+
+\begin{example}[Commuting positive operators do not give compressed
+determinant multiplicativity]
+Let $A=\operatorname{diag}(K,1)$, $B=\operatorname{diag}(1,K)$ with
+$K>0$, and let $q=(1,1)^t/\sqrt2$. Then
+\[
+ q^tABq=K,\qquad (q^tAq)(q^tBq)=\frac{(K+1)^2}{4}.
+\]
+The ratio is $4K/(K+1)^2$, which tends to zero as $K$ tends to
+infinity. Thus commutation and positivity do not even give a uniform
+positive lower comparison with the product of the two compressed
+determinants. This does not contradict multiplicativity of exterior
+\emph{operators} in Corollary~\ref{cor:products}.
+\end{example}
+
+\begin{example}[Hecke-module equivalence does not bound transport]
+\label{ex:transport}
+Let $p$ be odd, $M\ge1$, and put
+\[
+ H=\begin{pmatrix}0&0\\0&p^M\end{pmatrix},\quad
+ C=\begin{pmatrix}1&0\\0&2\end{pmatrix},\quad
+ J=\begin{pmatrix}1&p^{-M}\\0&1\end{pmatrix}.
+\]
+The lattices $\LL_0=\Z_p^2$ and $\LL_M=J\Z_p^2$ are both stable
+under the same integral commutative algebra $\Z_p[H]$, since
+\[
+ J^{-1}HJ=\begin{pmatrix}0&-1\\0&p^M\end{pmatrix}.
+\]
+The operator $C$ commutes with $H$, preserves $\LL_0$, and has
+unit determinant. But
+\[
+ J^{-1}CJ=\begin{pmatrix}1&-p^{-M}\\0&2\end{pmatrix},
+ \qquad \norm{C}_{\LL_M}=p^M.
+\]
+All traces and characteristic polynomials agree in the two realizations.
+The algebraic Hecke actions are isomorphic, and both Hecke lattices
+are integral, while the norm of the transported comparison operator
+is unbounded. This already occurs at half rank $n=1,D=2$.
+\end{example}
+
+\appendix
+\section{Moving subspaces: exact saturation terms}
+
+The moving-subspace volume identity has an arithmetic counterpart,
+but an identity does not itself bound its index terms. We record
+the exact local statement and a rational global version to make the
+missing quantity explicit.
+
+\begin{proposition}[Saturation in Smith coordinates]\label{prop:saturation}
+Let $A:F^D\to F^E$ be injective, $E\ge D$, and let the source and
+target have full $R$-lattices. For a rank-$n$ subspace $W$ set
+$\Gamma=W\cap\LL$ and $\Gamma'=AW\cap\LL'$. Define the signed
+integer $a_A(W)$ by
+\[
+ (\exn A)(\det\Gamma)=\pi^{a_A(W)}\det\Gamma'
+\]
+up to an integral unit. In Smith coordinates, with exponents
+$s_1\le\cdots\le s_D$ and a primitive Pluecker vector
+$w=\sum_{|I|=n}w_Ie_I$ for $\det\Gamma$,
+\begin{equation}\label{eq:saturation-min}
+ a_A(W)=\min_{|I|=n}\left(v(w_I)+\sum_{i\in I}s_i\right).
+\end{equation}
+Hence
+\[
+ \sum_{i=1}^ns_i\le a_A(W)\le\sum_{i=D-n+1}^Ds_i.
+\]
+If $A$ is integral, $a_A(W)=\length_R(\Gamma'/A\Gamma)\ge0$.
+If, in addition, an integral map $B$ satisfies $BA=\pi^bI$, then
+$a_A(W)\le nb$.
+\end{proposition}
+\begin{proof}
+A saturated submodule of a finite free module over a DVR is a direct
+summand. Thus its determinant generator is primitive. In Smith bases,
+$(\exn A)w$ has coordinates
+$\pi^{\sum_{i\in I}s_i}w_I$. The minimum of their valuations is
+the power one removes to obtain the primitive determinant generator
+of $AW$. This proves \eqref{eq:saturation-min}. All $w_I$ are
+integral and at least one is a unit, proving the two bounds.
+
+When $A$ is integral its determinant index equals the quotient length.
+The equation $BA=\pi^bI$ implies $s_i\le b$ for every Smith
+exponent, because the corresponding diagonal entry of $B$ in Smith
+bases must be $\pi^{b-s_i}$ and is integral. Summing the largest
+$n$ exponents proves the last assertion.
+\end{proof}
+
+In contrast, $\pi^bA$ integral gives only the lower bound
+$a_A(W)\ge-nb$. It gives no upper bound on a positive saturation
+index: $A=p^NI$ is already integral for arbitrarily large $N$.
+
+\begin{proposition}[A global determinant-line identity over $\Q$]
+\label{prop:global-saturation}
+Let $V_j$ be rational spaces with full integral lattices $\LL_j$
+and positive definite real metrics. Suppose $A_j:V_{j-1}\to V_j$
+is rational and injective on $W_{j-1}$, and put $W_j=A_jW_{j-1}$.
+Write $\Gamma_j=W_j\cap\LL_j$ and
+$H(W_j)=\log\operatorname{covol}(\Gamma_j)^2$, with covolume
+measured in $W_j$. Let $d_j>0$ be the squared volume expansion of
+$A_j|_{W_{j-1}}$. Then
+\begin{equation}\label{eq:global-saturation}
+ H(W_m)-H(W_0)
+ =\sum_{j=1}^m\log d_j
+   -2\sum_p\sum_{j=1}^m a_{j,p}\log p,
+\end{equation}
+where $a_{j,p}$ is the local signed saturation exponent. If every
+$A_j$ is integral, $\sum_ja_{j,p}$ is the length of
+$\Gamma_{m,p}/(A_m\cdots A_1)\Gamma_{0,p}$.
+\end{proposition}
+\begin{proof}
+Choose integral bases $B_j$ of $\Gamma_j$ and write
+$A_jB_{j-1}=B_jM_j$, with $M_j\in\mathrm{GL}_n(\Q)$. Squared
+volume gives
+\[
+ d_j=|\det M_j|^2
+       \frac{\operatorname{covol}(\Gamma_j)^2}
+            {\operatorname{covol}(\Gamma_{j-1})^2}.
+\]
+The local determinant index is $a_{j,p}=v_p(\det M_j)$, and the
+rational product formula gives
+$\log|\det M_j|=\sum_pa_{j,p}\log p$. Take logarithms and sum.
+All intermediate covolumes cancel. For integral maps the indices
+multiply, or equivalently the quotient lengths add in their short
+exact sequences, proving the final assertion.
+\end{proof}
+
+Over a number field $K$, use the normalized adelic determinant-line
+height
+\[
+ H(W)=\frac{2}{[K:\Q]}\left(
+   \sum_{v\mid\infty}n_v\log\norm{w}_v+
+   \sum_{\mathfrak p}\log\norm{w}_{\mathfrak p}\right),
+ \qquad 0\ne w\in\det W,
+\]
+where $n_v$ is one or two and
+$|\pi_{\mathfrak p}|_{\mathfrak p}=(N\mathfrak p)^{-1}$.
+The product formula makes this independent of $w$. The same proof
+uses the degree-weighted sum at infinity and replaces each
+$a_{j,p}\log p$ by $a_{j,\mathfrak p}\log N\mathfrak p$, dividing
+by the field degree. Local determinant lattices avoid any need for
+a global integral basis.
+The identity shows exactly which index remains after telescoping;
+it does not supply the uniform bound for that index.
+
+\section{Verified inputs and open obligations}
+
+\begin{center}
+\begin{tabular}{p{0.46\linewidth}p{0.45\linewidth}}
+\toprule
+Statement & Status and location \\
+\midrule
+Half-rank columns with $O(n)$ total source dimension and
+$\delta=o(nfaL)$ & Proposition~\ref{prop:half-rank}; source Lemma 6.3 and
+the one-translate calculation preceding (11.12). \\[4pt]
+Full-image exterior inverse and direct pairing bounds &
+Theorem~\ref{thm:exterior-inverse} and Proposition~\ref{prop:pairing},
+proved here. \\[4pt]
+Both lattice-preservation hypotheses for the actual single-lift
+operator & Proposition~\ref{prop:actual-bound}; source \S25.2,
+Lemma 21.27, Corollary 21.41, and \S25.5. \\[4pt]
+Sum of the known one-lift costs is $O(nfaL)$ &
+Corollary~\ref{cor:total-budget}; source (25.23) and the sharper
+bounds following (25.27). \\[4pt]
+Scalar-pairing identity on the actual terminal selected columns &
+Open for this replacement argument. The one-lift identity (25.26)
+and full Gram factorization (21.7) do not by themselves provide it. \\[4pt]
+Bounded exterior transport between the lattices used by that identity &
+Open for the proposed operator-transport route; a direct terminal
+construction could replace this requirement. \\[4pt]
+Deletion of the completion argument &
+Not justified. The existing proof and 664-page manuscript are retained. \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The next finite task is to construct the scalar tested pairing for two
+\emph{actual} consecutive tower arrows on their prescribed lattices,
+and to prove its local norm bound. A two-step identity using unrelated
+auxiliary single lifts would not address the obligation. A successful
+construction with an error uniform in the step could then be iterated
+and tested against Theorem~\ref{thm:certificate}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{exposition}
+Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis
+for Dirichlet $L$-functions: a detailed exposition}, 3 December 2026,
+664 pp., revision
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/tree/f7cf4eca97da032999658dad8c19f9abcbac21bb}{\texttt{f7cf4eca97da032999658dad8c19f9abcbac21bb}}.
+\bibitem{holtz}
+Olga Holtz, \emph{The Riemann Hypothesis for humans},
+\href{https://arxiv.org/abs/2612.03144v1}{arXiv:2612.03144v1},
+2 December 2026, especially \S5.
+\end{thebibliography}
+\end{document}

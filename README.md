@@ -19,6 +19,14 @@ The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting
 
 The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. Applying it to the theta tower requires additional pairing and finite-place estimates on the same subspace. This is a research target; the proof continues to use the completed determinant.
 
+### Research note: exterior powers on selected columns
+
+[Read the research note (PDF, 11 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+
+The note proves that an integral clearing operator on a full lift image bounds every exterior power using one determinant denominator. It verifies the required lattice preservation for the exposition's single-lift operators. Selecting at least half the source dimension makes the sum of their known costs $O(nfa\log b)$.
+
+It also gives the exact two-factor comparison, including its additional conjugation cost, and a product-formula criterion for the desired lower bound on the selected columns. The remaining work is to construct a compatible, nondegenerate pairing for the actual terminal theta columns and control the integral transports and conjugations used in that construction. Counterexamples explain why characteristic polynomials, integral eigenvalues, and arbitrary selected projections do not supply those bounds. This note does not remove the completion argument or change the 664-page manuscript.
+
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
 ![Short theta lifts, independent translates and a determinant lower bound give the determinant comparison. Two cutoffs turn it into a prime-sum bound. Quadratic twist separation and the Mellin argument then exclude zeros to the right of the critical line.](figures/figure-1.png)
