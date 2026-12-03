@@ -61,7 +61,7 @@ for Dirichlet \(L\)-functions\\[0.45em]
 {\large\normalfont A detailed exposition}}
 \author{Yutian Li\\
   {\small\href{mailto:yutianlee@gmail.com}{\nolinkurl{yutianlee@gmail.com}}}}
-\date{\small 29 November 2026}
+\date{\small 3 December 2026}
 \makeatletter
 \def\ps@grh{\def\@oddhead{\normalfont\footnotesize\itshape\leftmark\hfil}
   \let\@evenhead\@oddhead\def\@oddfoot{\hfil\normalfont\thepage\hfil}
@@ -169,6 +169,11 @@ at its abscissa of convergence, by Landau's theorem. The residue
 formula there has the wrong sign for a nonnegative integral.
 Proposition~\ref{prop:analytic-criterion} shows that the same argument
 allows gaps between cutoffs and a smaller set of primes \(d\).
+Corollary~\ref{cor:fourth-power-grh} gives a further sufficient
+condition using a signed average at fourth powers. Following
+Holtz~\cite{holtz2026}, Lemma~\ref{lem:fourth-power-mean} passes
+from this discrete average to the signed mean in
+Proposition~\ref{prop:analytic-criterion}.
 
 \subsection*{How a determinant bounds the prime sum}
 Fix \(d\). In each interval \([16^k,16^{k+1}]\) one can select a fourth
@@ -293,8 +298,9 @@ estimates. The remaining parts prove the dimension estimate by period
 and trace calculations (Part~\ref{part:periods}), bound the index
 of the integral Hecke eigenspaces (Part~\ref{part:galois}), prove
 local divisibility (Part~\ref{part:localtheta}), and estimate the
-completed determinant (Part~\ref{part:height}). Each proof identifies
-the corresponding Lean source \cite{lean}. The heading \emph{Lean,
+completed determinant (Part~\ref{part:height}). Each proof records
+the related Lean source and indicates departures from the formal
+argument \cite{lean}. The heading \emph{Lean,
 formal context} gives the formal result to which the argument contributes.
 Appendix~\ref{full:formal} records the source revisions and classical inputs.
 
@@ -603,7 +609,9 @@ and \mathsrc{Mathlib/NumberTheory/LSeries/DirichletContinuation}{283}{completedL
 
 A single prime must work for every character modulo \(Q\), even when
 the rectangle meets the real axis. A second moment suffices for the
-full progression. The sharper count below also applies to sparse sets of primes.
+full progression used in the proof of Theorem~\ref{thm:grh}.
+The sharper count below is retained for the sparse sets of primes in
+Proposition~\ref{prop:analytic-criterion}.
 
 \begin{proposition}\label{prop:twist}
 Let \(Q\ge1\), \((a_0,Q)=1\), \(1/2<\beta<1\), and \(T_0\ge0\).
@@ -790,6 +798,121 @@ Lemma~\ref{lem:analytic-boundary} to \(\bar\chi\) for the other half of the stri
 Here convexity and the exceptional-prime count weaken both hypotheses.
 The real-axis test is \src{Lib/Analytic/Landau}{217}{IsPolar.landau}}
 \end{proof}
+
+\subsection{Signed sampling on fourth powers}
+
+Holtz~\cite[Theorem~1.1 and Lemma~2.1]{holtz2026} gives a criterion
+for the Riemann hypothesis using a signed average at fourth powers.
+The following interpolation argument places that hypothesis within
+Proposition~\ref{prop:analytic-criterion}, at the fixed modulus
+\(Q=18480q\) needed for Dirichlet characters.
+
+\begin{lemma}[Signed fourth-power interpolation]\label{lem:fourth-power-mean}
+Fix \(Q,d\), write \(R=R_{d,Q}\), and set
+\[
+ f(t)=4t^3R(t^4),\qquad
+ B_N=\sum_{j=1}^N f(j),\qquad B_0=0.
+\]
+For every integer \(N\ge2\) and every \(0\le r\le1\),
+\begin{align}\label{eq:fourth-power-mean}
+ \int_1^{(N+r)^4}R(y)\,dy
+ ={}&\frac{(1-r)^2}{2}B_{N-1}
+   +\left(\frac12+r-r^2\right)B_N
+   +\frac{r^2}{2}B_{N+1}\notag\\
+ &-\frac{f(1)}2+O_{Q,d}(N^2).
+\end{align}
+Consequently, if for every \(\varepsilon>0\) one has
+\(B_N\le C_{Q,d,\varepsilon}N^{2+\varepsilon}\) for all sufficiently
+large integers \(N\), then
+\[
+ P(Y)=\frac1Y\int_1^Y R(y)\,dy
+ \le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon/4}
+ \qquad(Y\ \text{sufficiently large}).
+\]
+\end{lemma}
+\begin{proof}
+The function \(R\) is locally absolutely continuous. In the variation
+estimates below, derivatives denote their right-continuous
+representatives, and \(\operatorname{Var}_I\) denotes total variation
+on the interval \(I\). Since \(A_Q\) is nondecreasing and
+\(A_Q(y)=O_{Q,d}(y)\), the formula
+\[
+ R'(y)=A_Q(y)y^{-2}-\mu_Qy^{-1}
+\]
+gives
+\[
+ \sup_{Y\le y\le16Y}|R'(y)|
+ +\operatorname{Var}_{[Y,16Y]}R'=O_{Q,d}(Y^{-1}).
+\]
+Indeed, the increase of \(A_Q\) is \(O_{Q,d}(Y)\), while the
+supremum and variation of \(y^{-2}\) are \(O(Y^{-2})\).
+Also \(R=O_{Q,d}(1)\) by Lemma~\ref{lem:tail}, and its variation
+on this interval is \(O_{Q,d}(1)\). Therefore
+\[
+ f'(t)=12t^2R(t^4)+16t^6R'(t^4),\qquad
+ \operatorname{Var}_{[J,2J]}f'=O_{Q,d}(J^2).
+\]
+Let \(L\) be the piecewise linear interpolant through \((j,f(j))\)
+for positive integers \(j\). On each unit interval its slope is
+the mean of \(f'\). Subtracting the chord therefore bounds the
+integral of \(|f-L|\) by the variation of \(f'\) there. Summing
+over dyadic intervals, including the last partial interval, gives
+\[
+ \int_1^{N+r}(f-L)\,dt=O_{Q,d}(N^2).
+\]
+The integral of \(L\) through \(N\) is
+\((B_N+B_{N-1})/2-f(1)/2\). Its integral from \(N\) to \(N+r\) is
+\(rf(N)+r^2(f(N+1)-f(N))/2\).
+Substituting \(f(N)=B_N-B_{N-1}\), and then \(y=t^4\), proves
+\eqref{eq:fourth-power-mean}. The three coefficients of the partial
+sums are nonnegative and sum to one. Their upper bounds thus give
+an upper bound \(O_{Q,d,\varepsilon}(N^{2+\varepsilon})\) for the
+integral. Take \(N=\lfloor Y^{1/4}\rfloor\) and
+\(r=Y^{1/4}-N\), and divide by \(Y\).
+\proofcode{, comparison}{This interpolation proof is an additional
+classical argument. The cited formal criterion uses pointwise bounds;
+see \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}}
+\end{proof}
+
+\begin{corollary}[A fourth-power criterion for Dirichlet zeros]
+\label{cor:fourth-power-grh}
+Let \(q\ge1\), put \(Q=18480q\), and let \(\mathcal G\) be a set of
+primes \(d\equiv Q/2-1\pmod Q\) whose exponent \(\delta\) in
+Proposition~\ref{prop:analytic-criterion} is one. Suppose that, for each
+\(d\in\mathcal G\) and each \(\varepsilon>0\),
+\begin{equation}\label{eq:fourth-power-criterion}
+ \sum_{j=1}^N4j^3R_{d,Q}(j^4)
+ \le C_{Q,d,\varepsilon}N^{2+\varepsilon}
+\end{equation}
+for all sufficiently large integers \(N\). The constant and starting
+scale may depend on \(Q,d,\varepsilon\).
+Then every \(L(s,\chi)\), \(\chi\bmod q\), has no zero in
+\(\Re s>1/2\), and every zero in the open critical strip has real
+part \(1/2\).
+\end{corollary}
+\begin{proof}
+For a real \(\sigma>1/2\), choose
+\(0<\varepsilon<4(\sigma-1/2)\). Lemma~\ref{lem:fourth-power-mean}
+gives
+\[
+ \max(P(Y),0)Y^{-\sigma}
+ \ll_{Q,d,\varepsilon}Y^{-\sigma-1/2+\varepsilon/4},
+\]
+which is integrable at infinity. Its integral on each compact
+interval is finite since \(R\) is continuous.
+Proposition~\ref{prop:analytic-criterion} with \(\delta=1\)
+proves the assertion.
+\proofcode{, comparison}{The sampled hypothesis implies the signed
+mean condition proved above. The corresponding pointwise formal
+criterion is
+\src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}}
+\end{proof}
+
+The same interpolation gives the conclusion of
+Proposition~\ref{prop:analytic-criterion} for its other values of
+\(\delta\). The pointwise estimate \eqref{eq:introbound} implies
+\eqref{eq:fourth-power-criterion} by summation, whereas the latter
+allows cancellation between scales.
 
 % Local spacing for the closely spaced displays and source notes in Part II.
 \begingroup
@@ -1767,6 +1890,36 @@ block index to every selected translate at the cutoff in
 using \src{New/Reduction/PrimeSums}{295}{mainAmount_nonneg}}
 \end{proof}
 
+\paragraph{Comparison on a selected subspace.}
+Let \(W=\operatorname{span}\{y_1,\ldots,y_n\}\subseteq V\).
+The bound \(c\) in \eqref{eq:c} and the index \(\delta\) in
+\eqref{eq:index} concern these same columns. The quotient in
+\eqref{eq:chain}, however, is the determinant quotient on the whole
+space \(V\). Proposition~\ref{prop:lower} completes the selected
+family to a basis, and \eqref{eq:rank} controls the resulting cost.
+
+The comparison in \cite[Proposition~5.1]{holtz2026} identifies a
+possible alternative. To replace the completion step, it would
+suffice to prove, uniformly on the constructed scales,
+\[
+ n(\mathcal A-CfaL)
+ \le c+2\delta-2n\sum_p h_p\log p,
+ \qquad \delta/n=O_{Q,d}(faL),
+\]
+for this same family, with \(C\) depending only on \(Q,d\).
+Substituting \eqref{eq:c} and using \eqref{short37-error-sum}
+would then give
+\[
+ mS\le C'faL+2\sum_p(g_p-h_p)\log p+2\delta/n
+      =O_{Q,d}(faL).
+\]
+At one lift the form identity \eqref{lift37-comparison-input}
+can be restricted to selected source columns. An alternative to
+completion would require a compatible pairing and the indicated
+lower estimate on \(W\) through the full theta tower.
+These additional estimates are not asserted here; the proof above
+uses the completed determinant.
+
 \subsection{The one-sided estimate at every scale}
 
 \begin{proposition}[The one-sided estimate]\label{prop:rbound}
@@ -1855,9 +2008,9 @@ integrated form, Proposition~\ref{prop:analytic-criterion}, applies at fixed \(q
 \mathsrc{Mathlib/NumberTheory/LSeries/DirichletContinuation}{181}{LFunctionTrivChar_residue_one}}
 \end{proof}
 
-\begin{proposition}[A signed mean and a prime sum on a fixed window]\label{prop:alternative-prime-estimates}
-For a fixed prime \(d\) in Proposition~\ref{prop:analytic-criterion}, either
-of the following estimates, for every \(\varepsilon>0\), implies its
+\begin{proposition}[Signed means and a prime sum on a fixed window]\label{prop:alternative-prime-estimates}
+For a fixed prime \(d\) in Proposition~\ref{prop:analytic-criterion}, each
+of the following three estimates, for every \(\varepsilon>0\), implies its
 hypothesis on \(P\). For the first, take an integer \(x_0\) large enough
 for Proposition~\ref{prop:scales}. For each \(N\) divide
 \([x_0,N]\cap\mathbb Z\) into dyadic intervals and then into the
@@ -1868,7 +2021,18 @@ piece use its common data for the signed sum. It suffices that
              \le C_{Q,d,\varepsilon} N^{1/2+\varepsilon}
  \qquad (N\ \text{a sufficiently large integer}).
 \]
-For the second estimate fix \(\lambda>1\) and put
+For the second estimate take an integer \(j_0\) such that
+\(j_0^4\) is large enough for Proposition~\ref{prop:scales}.
+For each \(j\ge j_0\), choose its data at \(x=j^4\) with
+\(\lvert R_Q(x_1)-(A/B)R_1(x_1)\rvert\le x^{-2}\),
+and keep these choices fixed as \(T\) varies. It suffices that
+\begin{equation}\label{eq:arithmetic-fourth-mean}
+ \sum_{j_0\le j\le T}
+ 4j^3\frac{S_{j^4}}{a_{j^4}B_{j^4}}
+ \le C_{Q,d,\varepsilon}T^{2+\varepsilon}
+ \qquad(T\ \text{a sufficiently large integer}).
+\end{equation}
+For the third estimate fix \(\lambda>1\) and put
 \[
  k_y(n)=
  \begin{cases}
@@ -1894,7 +2058,18 @@ On \((n-1,n]\), monotonicity of \(R(y)+\mu_Q\log y\) gives
 by Lemma~\ref{lem:tail}. The first hypothesis therefore gives
 \(P(Y)\le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon}\).
 
-For the second, let \(Tf(y)=f(\lambda y)\). The operator
+For the second, the fibre identity and the prescribed error at
+\(x=j^4\) give
+\[
+ \sum_{j_0\le j\le T}4j^3
+ \left(R_Q(j^4)-\frac{S_{j^4}}{a_{j^4}B_{j^4}}\right)
+ =O_{Q,d}(1),
+\]
+since \(\sum_{j\ge j_0}j^3(j^4)^{-2}<\infty\).
+Adding the finitely many initial terms and applying
+Lemma~\ref{lem:fourth-power-mean} proves the condition on \(P\).
+
+For the third, let \(Tf(y)=f(\lambda y)\). The operator
 \((T-1)(T-\lambda^{-1})\) sends \((1/n-1/y)_+\) to \(k_y(n)\) and
 \(\mu_Q\log y+c_{d,Q}\) to \(\mu_Q(1-\lambda^{-1})\log\lambda\).
 Including the discarded prime powers costs \(O_{d,Q,\lambda}(y^{-2/3})\),
@@ -1904,13 +2079,15 @@ by Lemma~\ref{lem:tail}. Thus \(D(y)=R(y)-R(\lambda y)\) satisfies
 Iteration from a fixed interval \([Y_0,\lambda Y_0]\) gives
 \(D(y)\le C'y^{-\alpha}\), since \(\lambda^{\alpha-1}<1\).
 Now \(R(\lambda^j y)\to0\) by Lemma~\ref{lem:tail}. Telescoping gives
-\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). In both cases the
+\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). In all three cases the
 positive part of the mean has the required Mellin integral.
 \leanproof{The pointwise argument is
 \src{New/Reduction/OneSidedBound}{200}{eventually_primeRemainder_le_rpow}
 and \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}.
-The first alternative takes a mean before applying Landau's theorem, and
-the second uses two dilations to eliminate the centering constant}
+The first two alternatives take a signed mean before applying Landau's
+theorem; the fourth-power interpolation is proved in
+Lemma~\ref{lem:fourth-power-mean}. The third uses two dilations
+to eliminate the centering constant}
 \end{proof}
 \par\endgroup
 
@@ -44833,7 +45010,7 @@ at most \(N^{mfb}\); the original integral branching map
 does not increase the transported gauge.  This proves the
 displayed valuation without a new scalar or normalization.
 
-Finally the earlier coordinate-congruence proof gives
+The coordinate-congruence argument gives
 \(\mathcal A_0\subseteq\mathcal A_\vee\) and
 \(\operatorname{ColengthDvd}
 (\mathcal A_\vee,\mathcal A_L,N^{d_{\rm tot}})\).
@@ -56464,6 +56641,7 @@ whole family.
 
 \begin{checkpointproposition}[The square law with a common finite-character scalar]
 \label{auxturn20-square}
+\leavevmode\par\noindent
 Write $\mathrm{untwistedLiftChar}(s)$ for the splitting character
 of the untwisted $s$-th lift. For $i,j<m$, put
 \begin{equation}
@@ -59651,8 +59829,8 @@ In the earlier account, an upper estimate for a character sum on
 arbitrarily large intervals is converted into zero exclusion by separating
 poles of its transform. This belongs to the line of work of Landau and
 Tur\'an on oscillations of prime-counting remainders \cite{widder,turan}.
-In Parts~\ref{part:criterion} and~\ref{part:arithmetic} the estimate holds
-at every sufficiently large cutoff. The quadratic twist is what permits
+The main proof in Parts~\ref{part:criterion} and~\ref{part:arithmetic}
+uses an estimate at every sufficiently large cutoff. The quadratic twist is what permits
 the shorter residue argument. The shared numerical feature is the choice
 \(m\asymp\sqrt{x}\). In the interval calculation the competing errors
 have sizes \(x/m\) and \(m\). In \eqref{eq:rb} the gain is the explicit
@@ -59676,6 +59854,9 @@ a Lean citation at the end of that proof. A citation marked
 argument or the formal conclusion in which the calculation is used.
 Several intermediate lemmas in the prose break up a single formal
 argument and have no separately named Lean counterpart. Each link points to the cited lines in a fixed revision of the source.
+The fourth-power interpolation in Lemma~\ref{lem:fourth-power-mean}
+is an additional classical argument inspired by \cite{holtz2026};
+its source note identifies the formal criterion to which it leads.
 The readable Lean project \cite{lean} contains the background results in
 \nolinkurl{grh/src/Lib/} and the proof in \nolinkurl{grh/src/New/}.
 Its main statements and their proofs are collected in
@@ -59972,6 +60153,10 @@ Corollaries~1 and~3.
 congruence ideals and Selmer groups, \emph{J. Inst. Math. Jussieu}
 \textbf{19} (2020), 1521--1572.
 \href{https://doi.org/10.1017/S1474748018000476}{DOI}.
+
+\bibitem[Hol26]{holtz2026} O. Holtz,
+The Riemann Hypothesis for humans, preprint, 2026.
+\href{https://arxiv.org/abs/2612.03144v1}{arXiv:2612.03144v1}.
 
 \bibitem[HL00]{honoldlandjev} T. Honold and I. Landjev,
 Linear codes over finite chain rings, \emph{Electron. J. Combin.}
