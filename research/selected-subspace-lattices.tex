@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
 \hypersetup{pdftitle={Exterior powers on selected theta columns},
- pdfsubject={A half-rank denominator bound and the remaining transport problem}}
+ pdfsubject={Nondegenerate short columns and the remaining transport problem}}
 \usepackage{microtype}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,6 +20,7 @@
 \DeclareMathOperator{\End}{End}
 \DeclareMathOperator{\length}{length}
 \DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\C}{\mathbb C}
@@ -33,23 +34,28 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \title{Exterior powers on selected theta columns\\
-\large A half-rank denominator bound and the remaining transport problem}
+\large Nondegenerate short columns and the remaining transport problem}
 \author{Research note accompanying the Dirichlet GRH exposition}
 \date{4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-The existing denominator operator for a single theta lift controls every
-exterior power on the full saturated lift lattice. The proof uses
-complementary minors: the denominator of an exterior inverse is bounded by
-one full determinant. Consequently, at selected rank $n\ge D/2$, the
-sum of the available single-lift denominator costs is $O(nfa\log b)$.
-We verify the lattice hypotheses from the exposition, give a precise
-product-formula criterion for the desired selected-column lower bound,
-and identify the additional compatibility and lattice-transport estimates
-needed for the actual theta tower. These results do not replace the
-completed determinant in the current proof. All new arguments below are
-written classical arguments; no additional Lean formalization is claimed.
+A short-column span of dimension at least $3D/4$ contains a list of
+at least $D/2$ columns on which any fixed invertible source pairing
+is nondegenerate. Each new column is one original column or the sum
+of two, so the squared exterior-norm allowance increases by at most
+$2n\log2$ and the existing clearing-index estimate remains
+$o(nfa\log b)$. The single-lift denominator operators control exterior
+powers with total cost $O(nfa\log b)$, using one full determinant
+denominator per operator. A further local estimate replaces a general
+conjugation cost by the negative Smith exponents of a cleared
+commutator. We also compute the exact comparison for two actual
+consecutive theta arrows and bound the ordinary Petersson distortion
+of their first-return Rallis operators. The terminal scalar-pairing
+identity and its arithmetic bounds remain to be established; these
+results do not replace the completed determinant in the current proof.
+All new arguments are written classical arguments; no additional
+Lean formalization is claimed.
 \end{abstract}
 
 \section{Scope, notation, and the half-rank choice}
@@ -128,6 +134,192 @@ Its present purpose is to make the completion cost small. We now show
 that half rank also suffices to absorb the known single-lift denominator
 costs, without claiming that these estimates already give
 \eqref{eq:target}.
+
+\section{Nondegenerate pairings from short integral sums}
+
+An arbitrary half-dimensional span can be degenerate for an invertible
+pairing, even when its matrix is a product of positive definite
+operators. We can resolve this selection issue at a constant cost:
+first retain a span of dimension at least $3D/4$, then select single
+columns and pairwise sums. No projection onto a selected span is used.
+
+\begin{theorem}[A nondegenerate restriction using pairwise sums]
+\label{thm:pairwise-sums}
+Let $B\in M_s(\C)$ have rank $n>0$, and let
+\[
+ \mathcal E_s=\{e_i:1\le i\le s\}
+       \cup\{e_i+e_j:1\le i<j\le s\}.
+\]
+There is a matrix $C\in M_{s\times n}(\Z)$, with every column in
+$\mathcal E_s$, such that
+\begin{equation}\label{eq:nondegenerate-sums}
+ \det(C^tBC)\ne0.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First we show that $P(C)=\det(C^tBC)$ is a nonzero polynomial over
+$\C$. Put $K=\ker B$ and $K'=\ker B^t$, both of dimension $s-n$.
+These two subspaces have a common complement. To see this explicitly,
+write
+\[
+ K=A\oplus K_0,\qquad K'=A\oplus K'_0,\qquad A=K\cap K',
+\]
+choose bases $k_1,\ldots,k_t$ and $k'_1,\ldots,k'_t$ of the two
+complements, and choose a complement $R_0$ to $K+K'$ in $\C^s$.
+Then
+\[
+ W=\operatorname{span}\{k_i+k'_i:1\le i\le t\}\oplus R_0
+\]
+has dimension $n$ and meets both $K$ and $K'$ trivially.
+Thus $\C^s=W\oplus K=W\oplus K'$.
+
+Let $C_0$ be a basis matrix for $W$. If $C_0^tBC_0z=0$, then
+$BC_0z$ is annihilated by $W$ under the ordinary bilinear coordinate
+pairing. It is also annihilated by $K'=\ker B^t$. Since
+$W+K'=\C^s$, it is zero. Now $C_0z\in W\cap K=0$, and hence
+$z=0$. This proves $P(C_0)\ne0$.
+
+For each column variable $c_j$ of $C$, the polynomial $P$ is
+homogeneous of degree two in $c_j$: scaling that column scales both
+the corresponding row and column of $C^tBC$. A homogeneous quadratic
+polynomial is determined by its values on $\mathcal E_s$. Indeed, if
+\[
+ q(x)=\sum_i a_ix_i^2+\sum_{i<j}b_{ij}x_ix_j,
+\]
+then $a_i=q(e_i)$ and
+$b_{ij}=q(e_i+e_j)-q(e_i)-q(e_j)$. These identities also hold when
+the coefficients belong to a polynomial ring in other variables.
+Consequently, some evaluation $c_1\in\mathcal E_s$ leaves a nonzero
+polynomial in the remaining columns. Repeat for every column.
+The resulting real integral matrix $C$ satisfies
+\eqref{eq:nondegenerate-sums}.
+\end{proof}
+
+The rank in this statement is $n=\rank B$. It cannot be replaced
+by an arbitrary smaller rank: a nonzero skew-symmetric $2$ by $2$
+matrix has rank two but $c^tBc=0$ for every single column $c$.
+
+\begin{corollary}[An invertible source pairing at half rank]
+\label{cor:nondegenerate-selection}
+Let $V$ be a complex Hermitian space of dimension $D$, let
+$U\in\mathrm{GL}(V)$, and let $Y_0=(y_1,\ldots,y_s)$ be an
+independent list with $s\ge3D/4$. There is an independent list
+$Y=Y_0C$ of
+\begin{equation}\label{eq:nondegenerate-rank}
+ n=\rank(Y_0^*UY_0)\ge2s-D\ge D/2
+\end{equation}
+columns, each an original column or the sum of two, for which
+$\det(Y^*UY)\ne0$.
+\end{corollary}
+\begin{proof}
+Both $Y_0^*$ and $UY_0$ have rank $s$, so
+$\rank(Y_0^*UY_0)\ge2s-D$: the kernel of $Y_0^*$ has dimension
+$D-s$. Apply Theorem~\ref{thm:pairwise-sums} to
+$B=Y_0^*UY_0$. Its final matrix $C$ is real integral, hence
+\[
+ (Y_0C)^*U(Y_0C)=C^tBC.
+\]
+Nonvanishing also proves independence of the new columns.
+The polynomial argument uses a transpose; its final real coefficients
+justify the Hermitian identity without assuming that $B$ is real.
+\end{proof}
+
+\begin{lemma}[Clearing integral combinations of different translates]
+\label{lem:sum-clearing}
+Let $R$ be a valuation ring, not necessarily discrete, and let
+$M_g\subseteq X_g$ be $R$-modules for finitely many $g$.
+Suppose every finite list in $X_g$ can be carried into $M_g$ by
+an integral square column matrix with determinant valuation at most
+$b_g$. Every list of $n$ columns in $\bigoplus_gX_g$ can then be
+carried into $\bigoplus_gM_g$ by one integral $n$ by $n$ column
+matrix with determinant valuation at most $\sum_g b_g$.
+\end{lemma}
+\begin{proof}
+Process the components one at a time. Apply the hypothesis to the
+current list in the $g$-component and multiply all components by the
+resulting matrix. Components already in their respective $M_g$
+remain there, since the matrix is integral. At the end every
+component is in its required module, and determinant valuations
+add under the successive column operations. No basis or finite
+generation of the modules is needed.
+\end{proof}
+
+\begin{proposition}[The quantitative cost of nondegenerate selection]
+\label{prop:selection-budget}
+Fix an invertible source operator $U$.
+Under the source's moment hypotheses with $\epsilon\le1/48$, choose
+the translates with $\eta=1/4$. Their short columns span a space
+of dimension $s\ge3D/4$, and
+\begin{equation}\label{eq:three-quarter-count}
+ |T|v\le\left(2\log4+\frac{48}{47}\right)D
+       \le2\left(2\log4+\frac{48}{47}\right)n,
+\end{equation}
+where $n$ is the rank in Corollary~\ref{cor:nondegenerate-selection}.
+If every original terminal column satisfies
+$\|\Theta_1y_i\|_\sigma^2\le e^F$ at every embedding, the selected
+list satisfies
+\begin{equation}\label{eq:sum-arch-budget}
+ \log\|\exn(\Theta_1Y)\|_\sigma^2\le nF+2n\log2.
+\end{equation}
+The same list admits simultaneous clearing for all allowed local
+twists, with
+\begin{equation}\label{eq:sum-index-budget}
+ \delta\ll_{Q,d} nfa(1+\log x_1)=o(nfaL).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In Lemma 6.3 of \source,
+$\sqrt{3\epsilon/\eta}=\sqrt{12\epsilon}\le1/2$, so
+$|T|\le\lceil2\log4/\mu\rceil$, with $\mu=v/D$.
+Also $\mu\le(1-\epsilon)^{-1}\le48/47$.
+Multiplication by $v$ gives the first inequality in
+\eqref{eq:three-quarter-count}; \eqref{eq:nondegenerate-rank} gives
+the second. Choose an independent sublist spanning these short
+columns, then apply Corollary~\ref{cor:nondegenerate-selection}.
+The triangle inequality gives
+$\|\Theta_1(y_i+y_j)\|_\sigma\le2e^{F/2}$, and Hadamard's
+inequality proves \eqref{eq:sum-arch-budget}. The coefficients $0,1$
+are fixed by every embedding.
+
+For each translate use the integral source module and its submodule
+whose lifted values have valuation at least $h_p$. The finite-family
+assertion preceding (11.12) of \source\ applies to every list of
+preimages; its integral row operations may equivalently be transposed
+to column operations. Each new selected column has integral
+preimages in the direct sum of the original translate modules.
+Apply Lemma~\ref{lem:sum-clearing} to their components, separately
+at each finite embedding. Each component assertion holds for all
+twists allowed at that prime, so the final operation does too.
+An integral sum of lifted values of valuation at least $h_p$
+has valuation at least $h_p$.
+
+The logarithmic index cost of one translate is
+$O(vfa(1+\log x_1))$. Sum this over the translates and use
+\eqref{eq:three-quarter-count}. The same scale hierarchy as in
+Proposition~\ref{prop:half-rank} gives \eqref{eq:sum-index-budget}.
+This reapplies the clearing theorem to the new list; it does not
+restrict an old clearing matrix to a selected sublist.
+\end{proof}
+
+\paragraph{How this removes the selection obligation.}
+Suppose a construction gives terminal operators $P_\xi$ and a fixed
+invertible source form $U$ with
+\begin{equation}\label{eq:full-source-pairing}
+ \Theta_\xi^*P_\xi\Theta_\xi=\beta_\xi U,\qquad \beta_1=1.
+\end{equation}
+If $U$ and the original short family are fixed before the averaging
+endpoint varies, choose $Y$ as above once at each scale. It is then
+independent of the twist, finite embedding, and averaging endpoint.
+The list may depend on the fixed $U$; no single list is asserted
+to work for all invertible source forms. Then
+\[
+ \Delta_\xi=\det(Y^*\Theta_\xi^*P_\xi\Theta_\xi Y)
+            =\beta_\xi^n\det(Y^*UY),\qquad \Delta_1\ne0.
+\]
+Thus an invertible fixed source form suffices for nondegeneracy.
+No special positivity argument on the selected span is needed.
+The operator identity \eqref{eq:full-source-pairing}, its algebraicity,
+and its local norm bounds are still separate requirements.
 
 \section{An integral clearing operator controls exterior powers}
 
@@ -442,15 +634,16 @@ limit. The estimate is on a direct pairing, with the two wedge norms
 retained.
 
 \paragraph{Consequences for the prime sum.}
-The existing short-column bound is
+For the nondegenerate list of
+Proposition~\ref{prop:selection-budget}, the short-column bound is
 \[
- c=n\left(\main-mS+2\sum_pg_p\log p+C_1faL\right),
+ c=n\left(\main-mS+2\sum_pg_p\log p+C_1faL\right)+2n\log2,
  \qquad \sum_p(g_p-h_p)\log p=O(faL).
 \]
 Substituting it into \eqref{eq:certificate-result}, and then using
-Proposition~\ref{prop:half-rank}, would give
+Proposition~\ref{prop:selection-budget}, would give
 \[
- mS\le O(faL)+2\delta/n=O(faL).
+ mS\le O(faL)+2\delta/n+2\log2=O(faL).
 \]
 This deduction is conditional on the actual terminal determinants
 satisfying Theorem~\ref{thm:certificate}; it is not a new proof of the
@@ -558,8 +751,109 @@ and $U_2$ does not ensure nonvanishing on an arbitrary selected subspace:
  \quad\Longrightarrow\quad y^tU_1U_2y=0.
 \]
 Both $U_i$ are positive definite. Thus the algebraic two-factor formula
-still requires a bounded realization and a nondegenerate tested
-pairing before Theorem~\ref{thm:certificate} applies.
+does not work on every arbitrarily fixed selected list.
+Corollary~\ref{cor:nondegenerate-selection} repairs this issue:
+$U_1U_2$ is invertible, so a $3D/4$ short span supplies a nondegenerate
+list at rank at least $D/2$, with the costs already proved above.
+The bounded realization is still required.
+
+\begin{proposition}[A cleared-commutator bound]
+\label{prop:cleared-commutator}
+On a rank-$D$ lattice over a discrete valuation ring, suppose
+$\Lambda$ and $\Lambda C$ are integral and $\det\Lambda\ne0$.
+Let $J$ be invertible over the local field, and set
+\[
+ E=\Lambda J^{-1}[C,J]
+   =\Lambda(J^{-1}CJ-C),\qquad [C,J]=CJ-JC.
+\]
+If $E$ has rank $s$, let $e_1\le\cdots\le e_s$ be its finite
+signed Smith exponents. For $1\le n\le D$, define
+\begin{equation}\label{eq:kappa-error}
+ \kappa_n(E)=
+ \left(\sum_{i=1}^{\min(n,s)}\max(0,-e_i)\right)\log|\pi|^{-1}.
+\end{equation}
+The empty sum is zero. Then
+\begin{equation}\label{eq:cleared-commutator}
+ \log\|\exn(J^{-1}CJ)\|
+ \le\log|\det\Lambda|^{-1}+\kappa_n(E).
+\end{equation}
+Equivalently,
+\[
+ \kappa_n(E)=\max_{0\le k\le n}\log\|\textstyle\bigwedge^k E\|,
+\]
+with $\bigwedge^0 E=1$ and $\log0=-\infty$.
+In particular, an integral $E$ costs zero. If $\pi^{b_0}E$ is integral
+for an integer $b_0\ge0$, its extra cost is at most
+$b_0\min(n,\rank E)\log|\pi|^{-1}$.
+\end{proposition}
+\begin{proof}
+For an integral matrix $A$ we first prove
+\begin{equation}\label{eq:integral-plus-error}
+ \log\|\exn(A+E)\|\le\kappa_n(E).
+\end{equation}
+Integral invertible row and column operations reduce $E$ to
+$\operatorname{diag}(\pi^{e_1},\ldots,\pi^{e_s},0,\ldots,0)$.
+For a nonintegral $E$, first multiply by a power of $\pi$, take
+Smith form, and undo that scalar. The integral row and column
+operations are exterior isometries and leave the transformed $A$
+integral; the preliminary scalar only shifts the Smith exponents.
+
+Expand an $n$-minor of $A+E$ by the diagonal entries chosen from
+$E$. Every term is a product of an integral complementary minor
+of $A$ and $\prod_{i\in T}\pi^{e_i}$, for a subset $T$ of at most
+$n$ indices. Its valuation is at least
+$\sum_{i=1}^{\min(n,s)}\min(0,e_i)$.
+The ultrametric inequality bounds the minor by $e^{\kappa_n(E)}$,
+which proves \eqref{eq:integral-plus-error}.
+
+Now $\Lambda(J^{-1}CJ)=\Lambda C+E$. Apply
+\eqref{eq:integral-plus-error} and
+Theorem~\ref{thm:exterior-inverse} to the factorization
+$J^{-1}CJ=\Lambda^{-1}(\Lambda C+E)$.
+For $k\le s$, Smith form gives
+$\log\|\bigwedge^kE\|=-(e_1+\cdots+e_k)\log|\pi|^{-1}$.
+The maximum over $0\le k\le n$ retains just the negative exponents
+among the first $\min(n,s)$ entries, proving the equivalent formula.
+Finally $\pi^{b_0}E$ integral implies $e_i\ge-b_0$.
+\end{proof}
+
+\begin{corollary}[The two-factor commutator cost]
+\label{cor:commutator-cost}
+At a finite place, in the common-lattice setting of
+Proposition~\ref{prop:two-factor},
+suppose $\Lambda_i,\Lambda_iC_{i,\xi}$ are integral and
+$\det\Lambda_i\ne0$. Put
+$E_{12,\xi}=\Lambda_1R_{2,\xi}^{-1}[C_{1,\xi},R_{2,\xi}]$.
+Then
+\begin{equation}\label{eq:two-commutator}
+ \log\|\exn C_{12,\xi}\|
+ \le\sum_{i=1}^2\log|\det\Lambda_i|^{-1}
+                         +\kappa_n(E_{12,\xi}).
+\end{equation}
+\end{corollary}
+\begin{proof}
+Apply Proposition~\ref{prop:cleared-commutator} to the conjugated
+first factor, Theorem~\ref{thm:exterior-inverse} to the second,
+and submultiplicativity.
+\end{proof}
+
+Thus internal conjugation need not be controlled by the whole
+$\tau_n(R_{2,\xi})$. It suffices to bound the negative Smith
+contribution of its cleared commutator. This quantity, like
+conjugation itself, is unchanged by a nonzero scalar rescaling
+of $R_{2,\xi}$. For the product-formula argument, a sufficient
+finite-place target is
+\begin{equation}\label{eq:commutator-target}
+ \kappa_n(E_{12,\xi_\iota})\le\varepsilon_p
+ \quad(\iota\mid p),\qquad
+ \varepsilon_p\ge0,\qquad
+ \sum_p\varepsilon_p=O(nfaL),
+\end{equation}
+uniformly for the chosen allowed twists and all required embeddings.
+This bound concerns operators already on one prescribed lattice;
+it does not provide the identifications that put them there.
+At full rank similarity preserves the determinant exactly, so this
+upper bound need not be sharp there.
 
 The proof of the packet comparison in \source, \S10, identifies
 the spaces as complex modules for finite Hecke operators, with equal
@@ -579,6 +873,9 @@ exterior transport cost $O(nfaL)$, summed over the lift indices and
 places, together with any required pairing allowances. Internal
 conjugations such as the one in Proposition~\ref{prop:two-factor}
 must also be bounded or removed by a compatible geometric identity.
+The cleared-commutator criterion \eqref{eq:commutator-target}
+is a sufficient, potentially smaller, replacement for their full
+transport costs.
 Corollary~\ref{cor:total-budget} would pay for the already known
 single-lift terms. Theorem~\ref{thm:certificate} would finish the
 selected-column inequality.
@@ -587,12 +884,233 @@ The source does not yet provide that terminal scalar-pairing identity
 or this transport budget. The fixed one-lift operators $U_0$ in
 \eqref{eq:one-lift-pairing} come from gluing Gram operators; a common
 commuting realization with all Rallis factors is not asserted.
+In the construction of $u^\circ$ in \source, \S21.3, the common
+map is expressed using products $y(g)\mathcal F_i(g)$ with fixed
+carrier forms $\mathcal F_i$. Theta equivariance alone does not
+make this frame operator Hecke equivariant: for
+$Hf(g)=\sum_a c_a f(gh_a)$ and multiplication $M_{\mathcal F}$,
+\[
+ [H,M_{\mathcal F}]f(g)
+  =\sum_a c_a\bigl(\mathcal F(gh_a)-\mathcal F(g)\bigr)f(gh_a).
+\]
+Level invariance of a carrier does not force these differences to
+vanish. An invariant identity for the entire carrier family might
+do so, but the stated spanning and injectivity assertions do not
+supply one.
 Even commutation of the Rallis factors alone would not make selected
 compressed determinants multiplicative. A direct construction on a
 common integral terminal space could avoid the transport formulation;
 the formulation above is sufficient, not claimed necessary.
 
+\section{Two actual consecutive arrows and their first returns}
+\label{sec:actual-two}
+
+The first two arrows of an actual row have ranks
+$r\to6r\to11r$. The auxiliary single lifts used in \S25 of the
+source all have ranks $r\to6r$, with different rank-$r$ inner forms
+as sources. The following calculation retains the actual second
+arrow and its descent.
+
+\begin{proposition}[The exact descent and insertion defect]
+\label{prop:actual-defect}
+Use the unweighted maps and the isometries $j_i$ of \source,
+\S\S12 and 21.1, at one fixed twist. Set
+\[
+ A=a_{0,0}j_0,\quad B=a_{0,1},\quad A'=a_{1,0}j_1,\quad
+ D_1=d_{0,1},\quad P=BA,\quad G=A^*A.
+\]
+With $N_i=|\mathrm{GL}_{r+it}(R_\xi)|$ and the square constants
+$\beta_{0,0},\kappa_{0,0}$ of the source, put
+\[
+ \lambda=\frac{N_0\overline{\beta_{0,0}}}{N_2},
+ \qquad \kappa=\kappa_{0,0}.
+\]
+Then
+\begin{equation}\label{eq:actual-two-descent}
+ D_1P=\lambda A'G,\qquad P=\kappa D_1^*A'.
+\end{equation}
+For any terminal test operator $T$ and any operator $E'$ on the
+target of $A'$, define $F'=D_1T-E'D_1$. One has
+\begin{equation}\label{eq:actual-insertion-defect}
+ P^*TP=\overline\kappa\lambda(A'^*E'A')G
+                     +\overline\kappa A'^*F'P.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first adjoint identity in \S12 gives
+$d_{0,0}A=j_1G$. The first square in \S21.1 is
+\[
+ N_0a_{1,0}d_{0,0}
+   =\frac{N_2}{\overline{\beta_{0,0}}}D_1B.
+\]
+Multiplying by $A$ proves the first identity in
+\eqref{eq:actual-two-descent}.
+With the convention that the inner product is conjugate-linear
+in its first slot, the second square and first adjoint identity give
+\[
+ \langle x,Py\rangle
+ =\langle d_{0,0}B^*x,j_1y\rangle
+ =\kappa\langle D_1x,A'y\rangle.
+\]
+Thus $P=\kappa D_1^*A'$ and $P^*=\overline\kappa A'^*D_1$.
+Insert $D_1T=E'D_1+F'$ and use the first identity to obtain
+\eqref{eq:actual-insertion-defect}.
+\end{proof}
+
+These are identities of the given complex automorphic operators.
+The source's weighted two-arrow map is $N_0N_1P$, so the tested
+Gram identities acquire the known factor $(N_0N_1)^2$ under
+that convention.
+Even if $F'=0$ and an actual single-lift comparison gives
+$A'^*E'A'=\rho U$ with $U$ fixed, the expression in
+\eqref{eq:actual-insertion-defect} still contains $UG_\xi$.
+To obtain a fixed source form one needs an additional correction
+such as $G_\xi C_\xi=\rho_0U_0$, together with its realization and
+bounds on the actual spaces.
+
+A positive version of the same identity is
+\begin{equation}\label{eq:actual-positive-carrier}
+ P^*D_1^*E'D_1P=|\lambda|^2G(A'^*E'A')G.
+\end{equation}
+If $A'^*E'A'=\rho U$ and $G C=\rho_0U_0$, with
+$\rho>0$ and $\rho_0\ne0$, then
+\[
+ C^*P^*D_1^*E'D_1PC
+       =|\lambda|^2\rho|\rho_0|^2U_0^*UU_0.
+\]
+This follows by substituting $D_1P=\lambda A'G$ and using $G^*=G$.
+It is nondegenerate when $U>0$ and $U_0$ is invertible.
+However, it tests the columns $P_\xi C_\xi Y$; these are not the
+original fixed-source columns $P_\xi Y$. Applying it to
+Theorem~\ref{thm:certificate} therefore requires a terminal
+realization of the correction with the prescribed arithmetic and
+archimedean bounds. The identity alone does not provide one.
+
+\paragraph{Convergence is not the obstruction identified here.}
+Failure of the sufficient inequality $2a<b$ at the second arrow
+does not imply failure of the convergent-range condition $b-w>a$,
+where $w$ is the global Witt index. In the pinned sign convention
+\cite{leanparameters}, all added blocks have positive sign; the
+negative directions lie in the base block of rank $r$.
+Up to taking the opposite form, each target therefore has an
+archimedean signature with one index at most $r$, so $w\le r$.
+For the actual second arrow, $a=6r,b=11r$ and
+$b-w\ge10r>6r$. The same argument applies to the rank-$5r$
+increments later in the main triangle. This verifies the stated
+rank condition; it does not estimate the arithmetic matrices of the
+descent or its quotient integral. In particular, the displayed
+finite-data recursion for $d_{0,1}$ in \S21.1 is not by itself a
+lattice-preservation theorem for that automorphic operator.
+
+\begin{proposition}[The ordinary Petersson first-return cost]
+\label{prop:rallis-small}
+Let $\mathcal R_{j,\xi}$ be any normalized first-arrow Rallis
+operator in the source's neighbor-series construction, with ranks
+$r\to6r$, measured in its ordinary Petersson metric. With
+$[E:\Q]=2f$, put
+\[
+ S_0=\frac{64f}{3}\,16^{-r}.
+\]
+If $S_0<1$, then
+\begin{equation}\label{eq:rallis-near-one}
+ \|\mathcal R_{j,\xi}-I\|_{\rm Pet}
+       \le\varepsilon:=\frac{S_0}{1-S_0}.
+\end{equation}
+If $\varepsilon<1$, its restriction to a $D$-dimensional invariant
+good space satisfies
+\begin{equation}\label{eq:rallis-tau}
+ \tau_{\infty,n}(\mathcal R_{j,\xi})
+ \le\min(n,D-n)\log\frac{1+\varepsilon}{1-\varepsilon}.
+\end{equation}
+At the constructed scales $f\le x^{13}$ and $r\ge x^5$, for
+sufficiently large $x$ this gives
+\[
+ \tau_{\infty,n}(\mathcal R_{j,\xi})
+           \le6\min(n,D-n)2^{-r}.
+\]
+The estimate is uniform in the allowed twist phases and in the
+omitted finite places.
+\end{proposition}
+\begin{proof}
+The neighbor count in \source, \S12, gives a step weight
+\[
+ s_w=\frac{q_w^r-1}{q_w-1}\,u_wq_w^{-3r},
+ \qquad u_w\in\{1,\sqrt{q_w}\},\qquad q_w\ge4.
+\]
+Therefore
+\[
+ s_w\le\frac43q_w^{-2r-1/2}
+       \le\frac{32}{3}\,16^{-r}q_w^{-2}.
+\]
+There are at most $2f$ places over each rational prime, and
+$q_w\ge p_w$. Also
+$\sum_p p^{-2}\le\sum_{n\ge2}n^{-2}<1$, for example by comparison
+with $\sum_{n\ge2}(n(n-1))^{-1}=1$. Hence
+$S:=\sum_ws_w\le S_0$.
+The word count in the same construction bounds the sum of the
+absolute coefficients outside the identity coset by
+$S/(1-S)$. Each right translation is unitary in the Petersson
+Hilbert space, so this coefficient bound also bounds the operator
+norm of $\mathcal R_{j,\xi}-I$. Omitting places only decreases $S$.
+
+If $\varepsilon<1$, all singular values lie in
+$[1-\varepsilon,1+\varepsilon]$. The formula for $\tau_{\infty,n}$
+is the sum of the largest $n$ logarithmic singular values minus
+the sum of the smallest $n$. Cancel their overlapping terms when
+$2n>D$ to obtain \eqref{eq:rallis-tau}.
+At the constructed scales $S_0\le2^{-r}$ eventually, so
+$\varepsilon\le2^{1-r}$. For $\varepsilon\le1/2$,
+$\log((1+\varepsilon)/(1-\varepsilon))\le3\varepsilon$.
+This proves the last bound.
+\end{proof}
+
+The first return $K_i$ of \S12 is a nonzero scalar times this
+normalized Rallis operator in the isometric base coordinates.
+Its $\tau_{\infty,n}$ is therefore the same. Summing the proved
+bound over $m$ first returns costs at most $6mn2^{-r}$ in those
+ordinary Petersson realizations.
+
+\paragraph{Why this is not an adelic transport estimate.}
+The coefficient-series proof controls the ordinary Hilbert-space
+operators. It does not pass an arbitrary coefficient-field
+automorphism through an infinite convergent series. The finite
+Hecke closure argument in \S21.1 takes the image of a
+\emph{complex} Hecke algebra in finite-dimensional endomorphism
+spaces. Its limiting representative need not have algebraic
+coefficients; this argument supplies neither denominator bounds
+nor compatibility of normalized Rallis operators at all embeddings.
+A projective compatibility statement of the form
+$(\mathcal R_{j,\xi})^\sigma=c_{\sigma,j,\xi}
+\mathcal R_{j,\xi^\sigma}$ on the prescribed conjugate metric
+spaces would permit use of scalar invariance of $\tau$.
+That is additional input. Examples~\ref{ex:arch-finite} and
+\ref{ex:conjugate-growth} explain why ordinary closeness alone
+settles neither the finite-place nor the all-embedding obligation.
+
 \section{Checks that rule out stronger unsupported assertions}
+
+\begin{example}[The $3D/4$ starting threshold is sharp]
+\label{ex:rank-sharp}
+Let
+\[
+ A=\begin{pmatrix}1&1\\1&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&-1\\-1&2\end{pmatrix},\qquad
+ AB=\begin{pmatrix}0&1\\-1&3\end{pmatrix}.
+\]
+Both factors are real symmetric positive definite with determinant
+one, but the restriction of $AB$ to the first coordinate is zero.
+For integers $D/2\le s\le D$, put $q=2s-D$ and $t=D-s$.
+Take
+$U_1=I_q\oplus A^{\oplus t}$ and
+$U_2=I_q\oplus B^{\oplus t}$, and let $W$ contain the identity
+summand and the first coordinate of every two-dimensional block.
+Then $\dim W=s$, and the restriction of $U_1U_2$ has matrix
+$I_q\oplus0_t$, of rank exactly $2s-D$.
+Thus an initial span of dimension less than $3D/4$ cannot guarantee
+a rank-$D/2$ nondegenerate restriction from dimension and
+invertibility alone, even for products of two positive definite
+operators.
+\end{example}
 
 \begin{example}[The full determinant cost can be sharp]\label{ex:sharp}
 Over $\Z_5$ let
@@ -682,6 +1200,56 @@ All traces and characteristic polynomials agree in the two realizations.
 The algebraic Hecke actions are isomorphic, and both Hecke lattices
 are integral, while the norm of the transported comparison operator
 is unbounded. This already occurs at half rank $n=1,D=2$.
+\end{example}
+
+\begin{example}[Archimedean proximity does not bound finite conjugation]
+\label{ex:arch-finite}
+For a rational prime $p$ and $M\ge1$, put $t=p^{-M}$ and
+\[
+ R=\begin{pmatrix}1&t\\t&1+t^2\end{pmatrix},\qquad
+ C=\begin{pmatrix}1&0\\0&2\end{pmatrix}.
+\]
+The rational matrix $R$ is positive definite and has determinant
+one. Its real Euclidean operator norm satisfies
+$\|R-I\|\le t+t^2\to0$; every coefficient embedding is the same.
+Nevertheless,
+\[
+ R^{-1}CR=
+ \begin{pmatrix}1-t^2&-t-t^3\\t&2+t^2\end{pmatrix},
+ \qquad \|R^{-1}CR\|_p=p^{3M}.
+\]
+The upper-right entry has valuation $-3M$ and all other entries
+have valuation at least $-2M$. The Smith exponents of $R$ are
+$-2M,2M$, since its least entry valuation is $-2M$ and its
+determinant has valuation zero. Thus $\tau_1(R)=4M\log p$.
+For $\Lambda=I$, the cleared commutator is
+\[
+ E=R^{-1}[C,R]=
+ \begin{pmatrix}-t^2&-t-t^3\\t&t^2\end{pmatrix}.
+\]
+Its determinant is $t^2$, so its Smith exponents are $-3M,M$.
+Consequently $\kappa_1(E)=3M\log p$, exactly the logarithmic
+norm of the conjugated operator. This proves that
+Proposition~\ref{prop:cleared-commutator} can improve the full
+transport bound and be attained. It also shows why the ordinary
+near-identity estimate in Proposition~\ref{prop:rallis-small}
+does not supply a finite-place bound.
+\end{example}
+
+\begin{example}[One complex realization does not control the others]
+\label{ex:conjugate-growth}
+Let $\alpha=3-2\sqrt2$ and
+$R_N=\operatorname{diag}(1+\alpha^N,1)$ for $N\ge1$.
+This algebraic matrix is positive definite at both real embeddings.
+At the displayed embedding, $\|R_N-I\|=\alpha^N\to0$.
+At the other embedding,
+\[
+ \tau_{\infty,1}(R_N^\sigma)
+       =\log\bigl(1+(3+2\sqrt2)^N\bigr)\longrightarrow\infty.
+\]
+Algebraicity and positivity of all real conjugates therefore do
+not upgrade an ordinary Petersson estimate to an estimate at every
+embedding.
 \end{example}
 
 \appendix
@@ -789,41 +1357,59 @@ it does not supply the uniform bound for that index.
 
 \section{Verified inputs and open obligations}
 
-\begin{center}
-\begin{tabular}{p{0.46\linewidth}p{0.45\linewidth}}
-\toprule
-Statement & Status and location \\
-\midrule
-Half-rank columns with $O(n)$ total source dimension and
-$\delta=o(nfaL)$ & Proposition~\ref{prop:half-rank}; source Lemma 6.3 and
-the one-translate calculation preceding (11.12). \\[4pt]
-Full-image exterior inverse and direct pairing bounds &
-Theorem~\ref{thm:exterior-inverse} and Proposition~\ref{prop:pairing},
-proved here. \\[4pt]
-Both lattice-preservation hypotheses for the actual single-lift
-operator & Proposition~\ref{prop:actual-bound}; source \S25.2,
-Lemma 21.27, Corollary 21.41, and \S25.5. \\[4pt]
-Sum of the known one-lift costs is $O(nfaL)$ &
-Corollary~\ref{cor:total-budget}; source (25.23) and the sharper
-bounds following (25.27). \\[4pt]
-Scalar-pairing identity on the actual terminal selected columns &
-Open for this replacement argument. The one-lift identity (25.26)
-and full Gram factorization (21.7) do not by themselves provide it. \\[4pt]
-Bounded exterior transport between the lattices used by that identity &
-Open for the proposed operator-transport route; a direct terminal
-construction could replace this requirement. \\[4pt]
-Deletion of the completion argument &
-Not justified. The existing proof and 664-page manuscript are retained. \\
-\bottomrule
-\end{tabular}
-\end{center}
+\paragraph{Established in this note.}
+\begin{enumerate}
+\item A $3D/4$ short span yields a nondegenerate list of rank
+$n\ge D/2$ for every fixed invertible source pairing. Pairwise sums
+suffice, with extra allowance $2n\log2$, $O(n)$ total translate-source
+dimension, and $\delta=o(nfaL)$
+(Theorem~\ref{thm:pairwise-sums} and
+Proposition~\ref{prop:selection-budget}).
+\item An integral clearing operator bounds every exterior inverse
+using one determinant; both lattice hypotheses hold for the
+single-lift operators in \S25 of the source. Their known costs sum
+to $O(nfaL)$
+(Theorem~\ref{thm:exterior-inverse},
+Proposition~\ref{prop:actual-bound}, and
+Corollary~\ref{cor:total-budget}).
+\item A cleared commutator replaces the blanket cost of an internal
+conjugation by its negative Smith contribution
+(Proposition~\ref{prop:cleared-commutator}).
+\item Two actual consecutive arrows satisfy
+\eqref{eq:actual-two-descent} and the exact insertion-defect formula
+\eqref{eq:actual-insertion-defect}. The associated first-arrow
+returns $K_i$, obtained from ranks $r\to6r$, have the exponentially
+small ordinary Petersson distortion bound of
+Proposition~\ref{prop:rallis-small}.
+\item The product-formula criterion states the complete required
+scalar and local inequalities, with the two column-index
+contributions retained (Theorem~\ref{thm:certificate}).
+\end{enumerate}
 
-The next finite task is to construct the scalar tested pairing for two
-\emph{actual} consecutive tower arrows on their prescribed lattices,
-and to prove its local norm bound. A two-step identity using unrelated
-auxiliary single lifts would not address the obligation. A successful
-construction with an error uniform in the step could then be iterated
-and tested against Theorem~\ref{thm:certificate}.
+\paragraph{Remaining for a replacement of completion.}
+One must realize an identity such as \eqref{eq:full-source-pairing}
+on the prescribed actual terminal columns, with an invertible fixed
+source form and the required scalar height. The actual two-arrow
+calculation now locates the residual return and the insertion defect
+explicitly. A compatible construction must cancel or account for
+both. Algebraic identifications and terminal tests must then have
+total finite and all-embedding costs $O(nfaL)$; the internal finite
+cost may be established through \eqref{eq:commutator-target}.
+The auxiliary single-lift comparison does not yet provide these
+actual-space operators or their lattice identifications.
+
+A concrete next task is to construct comparison insertions on the
+two actual arrow spaces and account for the insertion defect.
+If this construction produces an internal conjugation by the actual
+first return $K$, one can then seek a bound for
+$\Lambda K^{-1}[C,K]$ on the prescribed common algebraic lattice.
+This bound is independent of the scalar normalization of $K$.
+If a direct terminal construction avoids that conjugation, its own
+exterior pairing costs must be estimated instead. Once the scalar identity
+and these bounds are available, the nondegenerate selection and
+product formula proved here apply without a new selection argument.
+Until then, deleting the completion argument is not justified.
+The 664-page manuscript and its proof are retained.
 
 \begin{thebibliography}{9}
 \raggedright
@@ -836,5 +1422,12 @@ for Dirichlet $L$-functions: a detailed exposition}, 3 December 2026,
 Olga Holtz, \emph{The Riemann Hypothesis for humans},
 \href{https://arxiv.org/abs/2612.03144v1}{arXiv:2612.03144v1},
 2 December 2026, especially \S5.
+\bibitem{leanparameters}
+Luke Sernau, \emph{Lean exposition of the GRH argument},
+revision \texttt{72fead102f66}, file
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Parameters.lean}{\texttt{New/UpperBound/Objects/Parameters.lean}},
+definition \texttt{gridSigns} and lemmas
+\texttt{negCount\_gridSigns\_eq\_sum}, \texttt{negCount\_gridSigns},
+lines 85--92 and 178--196 in that revision.
 \end{thebibliography}
 \end{document}

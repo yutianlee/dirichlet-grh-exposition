@@ -21,11 +21,15 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 11 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 18 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
-The note proves that an integral clearing operator on a full lift image bounds every exterior power using one determinant denominator. It verifies the required lattice preservation for the exposition's single-lift operators. Selecting at least half the source dimension makes the sum of their known costs $O(nfa\log b)$.
+The note proves that a short-column span of dimension at least $3D/4$ supplies a nondegenerate restriction of any fixed invertible source pairing at rank $n\ge D/2$. Each selected column is one original column or the sum of two. This costs only $2n\log 2$ in the squared exterior-norm bound and preserves the clearing-index estimate $o(nfa\log b)$.
 
-It also gives the exact two-factor comparison, including its additional conjugation cost, and a product-formula criterion for the desired lower bound on the selected columns. The remaining work is to construct a compatible, nondegenerate pairing for the actual terminal theta columns and control the integral transports and conjugations used in that construction. Counterexamples explain why characteristic polynomials, integral eigenvalues, and arbitrary selected projections do not supply those bounds. This note does not remove the completion argument or change the 664-page manuscript.
+An integral clearing operator on a full lift image bounds every exterior power using one determinant denominator; the note verifies the lattice hypotheses for the exposition's single-lift operators. At half rank their known costs sum to $O(nfa\log b)$. A new local estimate bounds the extra conjugation cost by the negative Smith exponents of a cleared commutator.
+
+The note also computes the exact descent and insertion defect for two actual consecutive theta arrows, and proves an exponentially small distortion bound for the ordinary Petersson first-return operators. Counterexamples show why this ordinary complex estimate supplies neither finite-place denominator control nor a bound at every coefficient embedding.
+
+The remaining work is to construct a scalar-pairing identity with a fixed invertible source form on the actual terminal columns and prove its finite-place and all-embedding norm bounds. Once that identity exists, nondegeneracy of the selected list is supplied by the pairwise-sum theorem. The product-formula criterion states the required bounds explicitly. This note does not remove the completion argument or change the 664-page manuscript.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
