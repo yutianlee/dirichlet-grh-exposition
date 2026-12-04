@@ -21,15 +21,24 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 18 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 30 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
-The note proves that a short-column span of dimension at least $3D/4$ supplies a nondegenerate restriction of any fixed invertible source pairing at rank $n\ge D/2$. Each selected column is one original column or the sum of two. This costs only $2n\log 2$ in the squared exterior-norm bound and preserves the clearing-index estimate $o(nfa\log b)$.
+The note now constructs a comparison on the actual terminal theta image:
 
-An integral clearing operator on a full lift image bounds every exterior power using one determinant denominator; the note verifies the lattice hypotheses for the exposition's single-lift operators. At half rank their known costs sum to $O(nfa\log b)$. A new local estimate bounds the extra conjugation cost by the negative Smith exponents of a cleared commutator.
+$$
+\Theta_\xi^*E_\xi\Theta_\xi
+=\beta_\xi\Theta_1^*\Theta_1,\qquad E_1=I,\qquad
+h((\beta_{\theta_\iota}^{-1})_\iota)
+\le-\mathcal A_{\rm main}+O(fa\log b).
+$$
 
-The note also computes the exact descent and insertion defect for two actual consecutive theta arrows, and proves an exponentially small distortion bound for the ordinary Petersson first-return operators. Counterexamples show why this ordinary complex estimate supplies neither finite-place denominator control nor a bound at every coefficient embedding.
+The fixed source form is positive, so any independent short list of rank $n\ge D/2$ is nondegenerate. Its clearing-index cost remains $o(nfa\log b)$, and the untwisted identity contributes no operator cost at any coefficient embedding. Relative gluing maps give algebraic eigenvalues without assuming that the true lift images are algebraic subspaces. Split Hecke transfer, recovery of omitted places through the existing Galois representations, and finite spectral interpolation then give an algebraic extension of $E_\xi$ to the full terminal space.
 
-The remaining work is to construct a scalar-pairing identity with a fixed invertible source form on the actual terminal columns and prove its finite-place and all-embedding norm bounds. Once that identity exists, nondegeneracy of the selected list is supplied by the pairwise-sum theorem. The product-formula criterion states the required bounds explicitly. This note does not remove the completion argument or change the 664-page manuscript.
+The remaining requirement is a uniform finite-place bound for the tested determinants, with total extra cost $O(nfa\log b)$. The note separates a sufficient operator bound into relative eigenvalue denominators and the lattice cost of splitting good Hecke eigenspaces. A full determinant witness leaves complementary minors at partial rank; examples show why the existing untwisted norm bound does not control them. Algebraicity alone does not establish the needed estimate.
+
+Other results include the one-determinant exterior bound for the existing single-lift clearing operators; a pairwise-sum selection theorem for general invertible source forms; exact two-arrow insertion formulas; cleared-commutator and cleared-left-inverse criteria; and exponentially small ordinary exterior distortion for the full theta tower. These supply alternative tools for the remaining finite estimate.
+
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are now proved. The finite estimate remains open in this note, so the 664-page manuscript continues to use its completed determinant and is unchanged by this research update. The new arguments are written classical proofs; no additional Lean formalization is claimed.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 

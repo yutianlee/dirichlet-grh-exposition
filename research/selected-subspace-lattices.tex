@@ -7,7 +7,7 @@
 \usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
 \hypersetup{pdftitle={Exterior powers on selected theta columns},
- pdfsubject={Nondegenerate short columns and the remaining transport problem}}
+ pdfsubject={Relative theta comparisons and the remaining finite denominator estimate}}
 \usepackage{microtype}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{proposition}[theorem]{Proposition}
@@ -34,26 +34,30 @@
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \title{Exterior powers on selected theta columns\\
-\large Nondegenerate short columns and the remaining transport problem}
+\large Relative comparisons and the remaining finite denominator estimate}
 \author{Research note accompanying the Dirichlet GRH exposition}
 \date{4 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A short-column span of dimension at least $3D/4$ contains a list of
-at least $D/2$ columns on which any fixed invertible source pairing
-is nondegenerate. Each new column is one original column or the sum
-of two, so the squared exterior-norm allowance increases by at most
-$2n\log2$ and the existing clearing-index estimate remains
-$o(nfa\log b)$. The single-lift denominator operators control exterior
-powers with total cost $O(nfa\log b)$, using one full determinant
-denominator per operator. A further local estimate replaces a general
-conjugation cost by the negative Smith exponents of a cleared
-commutator. We also compute the exact comparison for two actual
-consecutive theta arrows and bound the ordinary Petersson distortion
-of their first-return Rallis operators. The terminal scalar-pairing
-identity and its arithmetic bounds remain to be established; these
-results do not replace the completed determinant in the current proof.
+Relative Rallis returns give operators on the actual terminal
+theta image whose pullbacks are a scalar times the fixed positive
+form $\Theta_1^*\Theta_1$. The untwisted operator is the identity,
+and the inverse scalar has family height
+$-\mathcal A_{\rm main}+O(fa\log b)$. We construct algebraic ambient
+extensions using the common gluing map and finite Hecke interpolation;
+no rationality of the true lift images is required. Any independent
+half-rank short list is consequently nondegenerate, with clearing
+index $o(nfa\log b)$ and no extra untwisted operator cost.
+The missing step is a uniform finite-place estimate for these
+relative operators, or for their tested determinants.
+We isolate its spectral congruence cost and prove several sufficient
+local transport criteria. For general invertible fixed forms, a
+separate pairwise-sum argument selects a nondegenerate half-rank
+list from a $3D/4$ short span. The known single-lift exterior costs
+sum to $O(nfa\log b)$, and the ordinary full theta tower has
+exponentially small exterior distortion. None of these results
+yet replaces the completed determinant in the current proof.
 All new arguments are written classical arguments; no additional
 Lean formalization is claimed.
 \end{abstract}
@@ -563,8 +567,9 @@ not the nonnegative Weil height of one algebraic number.
 \begin{theorem}[A sufficient scalar-pairing criterion]
 \label{thm:certificate}
 Fix one list of $n$ selected source columns and its terminal matrices
-$X_\xi$. Suppose there are nonzero algebraic tested determinants
-$\Delta_\xi$ and nonzero scalars $\beta_\xi$, with $\beta_1=1$, such that
+$X_\xi$. Suppose there are nonzero complex tested determinants
+$\Delta_\xi$ and nonzero scalars $\beta_\xi$, with $\beta_1=1$
+and $\Delta_1$ algebraic, such that
 \begin{equation}\label{eq:scalar-pairing}
  \Delta_\xi=\beta_\xi^n\Delta_1,
  \qquad \Delta_1\ne0.
@@ -616,6 +621,14 @@ the bounds gives
 \]
 which is \eqref{eq:certificate-result}.
 \end{proof}
+
+\noindent
+Only the fixed determinant $\Delta_1$ must be algebraic.
+The local determinants and scalars may be evaluated by the
+isomorphisms $\C\to\overline{\Q}_p$ of the source's height convention.
+In fact \eqref{eq:certificate-infinity} itself forces algebraicity
+of $\Delta_1$, since a transcendental number has an unbounded
+$\operatorname{Aut}(\C)$-orbit.
 
 \paragraph{How the column index enters.}
 If the available column operations at $\iota$ and at
@@ -880,8 +893,9 @@ Corollary~\ref{cor:total-budget} would pay for the already known
 single-lift terms. Theorem~\ref{thm:certificate} would finish the
 selected-column inequality.
 
-The source does not yet provide that terminal scalar-pairing identity
-or this transport budget. The fixed one-lift operators $U_0$ in
+Section~\ref{sec:complex-terminal} constructs the terminal identity
+over $\C$ and proves its scalar-height bound. Its arithmetic
+transport budget remains separate. The fixed one-lift operators $U_0$ in
 \eqref{eq:one-lift-pairing} come from gluing Gram operators; a common
 commuting realization with all Rallis factors is not asserted.
 In the construction of $u^\circ$ in \source, \S21.3, the common
@@ -1087,6 +1101,892 @@ That is additional input. Examples~\ref{ex:arch-finite} and
 \ref{ex:conjugate-growth} explain why ordinary closeness alone
 settles neither the finite-place nor the all-embedding obligation.
 
+\section{A terminal comparison in the ordinary complex realization}
+\label{sec:complex-terminal}
+
+We now construct a scalar comparison on the image of the actual
+full tower. The construction uses unitary Hecke intertwiners, whose
+existence is a complex Hilbert-space statement. Its scalar height
+and its ordinary untwisted operator bound have the required size.
+Compatibility with the arithmetic lattices and all coefficient
+embeddings remains a separate assertion.
+
+\begin{lemma}[Unitary Hecke intertwiners]\label{lem:unitary-hecke}
+Let two finite-dimensional Hermitian spaces carry isomorphic
+$*$-representations of a complex $*$-algebra. They admit a unitary
+intertwiner.
+\end{lemma}
+\begin{proof}
+Let $J_0$ be an invertible intertwiner. Intertwining an element and
+its adjoint shows that $K=J_0^*J_0>0$ commutes with the first
+representation. Its inverse positive square root therefore also
+commutes, and $J=J_0K^{-1/2}$ is an intertwiner with $J^*J=I$.
+\end{proof}
+
+Apply this lemma to the finite Hecke modules in \source, \S10.
+Finite Hecke convolution has the same $*$-operation in the
+Petersson metrics on the inner forms. Thus we may choose, once
+for each $j$, a unitary intertwiner
+\[
+ J_j:V=\operatorname{goodForms}(Y_0)
+       \longrightarrow S_j=\operatorname{goodForms}(W_j).
+\]
+It intertwines all the relevant Rallis series: finite Hecke
+partial sums intertwine, and absolute convergence passes the
+identity to the limit. These choices are independent of the twist.
+The polar construction does not yet control their arithmetic
+matrices.
+
+For the remainder of this section abbreviate
+$R_{j,\xi}=\mathcal R_{j,\xi^j}$ and
+$u_{j,\xi}=u_{\xi^j}:S_j\to Z_{j,\xi}=\im u_{\xi^j}$.
+All image metrics are induced from the prescribed target metrics.
+Put
+\[
+ B_{j,\xi}=u_{j,\xi}J_j:V\longrightarrow Z_{j,\xi},
+ \qquad
+ C^{\rm im}_{j,\xi}=P_{Z_{j,\xi}}T_{j,\xi}|_{Z_{j,\xi}}.
+\]
+The single-lift Gram identity of \source, Proposition 21.3, is
+\begin{equation}\label{eq:transported-single-gram}
+ B_{j,\xi}^*B_{j,\xi}=A_jc_QR_{j,\xi},
+\end{equation}
+where $A_j\ne0$ is independent of $\xi$ and $c_Q>0$ is the
+common finite factor at the twist modulus. The gluing comparison
+has scalar $\rho_{j,\xi}=\rho_{\xi^j}$ and fixed positive form
+$U_{0,j}$ on $S_j$.
+
+\begin{lemma}[Commuting Rallis factors and the chain scalar]
+\label{lem:chain-scalar-positive}
+The operators $R_{j,\xi}$ on $V$ commute with one another,
+including those for different allowed twists. The scalar in
+\eqref{eq:actual-gram-note} satisfies
+\begin{equation}\label{eq:chain-positive-ratio}
+ \frac{c(\xi)}{c(1)}
+  =q_\xi^{e/2}\prod_{i<j}F_{ij}(\xi)>0,
+\end{equation}
+in the notation of \source, Theorems 21.6--21.7.
+\end{lemma}
+\begin{proof}
+At a split place, finite double-coset truncations of the local
+Rallis operators belong to the commutative spherical Hecke algebra
+of $(\mathrm{GL}_r(F_v),\mathrm{GL}_r(\OO_v))$.
+This is the split Satake commutativity used in the source's lemma
+on joint eigenspaces in \S24.
+At a nonsplit place, the determinant of a unitary element is a
+norm-one unit: if $z\bar z=1$, then $2v(z)=0$.
+The off-level splitting characters are unramified and hence
+trivial on these units. The source's vacuum coefficient formula
+in \S12 therefore gives the same local Rallis factor for every
+first arrow, whose ranks are always $r\to6r$. The variable twist
+modulus is coprime to its conjugate. A nonsplit prime is fixed
+by conjugation, so cannot divide that modulus. Hence twists do
+not alter these nonsplit factors. Such factors commute.
+Operators at different places commute. Absolute convergence
+allows passage from finite place and double-coset truncations to
+the full operators, proving the assertion on $V$.
+
+By \eqref{eq:transported-single-gram}, the commuting operators
+$A_jR_{j,\xi}=c_Q^{-1}B_{j,\xi}^*B_{j,\xi}$ are positive definite.
+Their product is positive definite. The full Gram identity reads
+\[
+ \Theta_\xi^*\Theta_\xi
+  =\frac{c(\xi)c_Q^m}{\prod_j A_j}
+                     \prod_j(A_jR_{j,\xi}).
+\]
+Both operators being compared are positive definite, so
+$c(\xi)/\prod_j A_j>0$. Its quotient by the corresponding scalar
+at $\xi=1$ is positive. The absolute-value formula of Theorem 21.6
+now gives \eqref{eq:chain-positive-ratio}.
+\end{proof}
+
+This lemma asserts commutation of the Rallis factors. It makes
+no commutation assertion for the comparison operators or the
+fixed gluing forms $U_{0,j}$.
+
+\begin{theorem}[A complex comparison on the actual terminal image]
+\label{thm:complex-terminal}
+There are operators $H_\xi$ on
+$Z_\xi=\im\Theta_\xi$ and a fixed invertible operator $U$ on $V$
+such that
+\begin{equation}\label{eq:complex-terminal}
+ \Theta_\xi^*H_\xi\Theta_\xi=\beta_\xi U,\qquad
+ \beta_\xi=\frac{c(\xi)}{c(1)}\prod_{j=1}^m\rho_{j,\xi},
+ \qquad \beta_1=1.
+\end{equation}
+For the simultaneously selected local twists,
+\begin{equation}\label{eq:terminal-scalar-height}
+ h((\beta_{\theta_\iota}^{-1})_\iota)
+                 \le-\main+O_{Q,d}(faL).
+\end{equation}
+At the ordinary untwisted complex realization,
+\begin{equation}\label{eq:terminal-ordinary-bound}
+ \log\|\exn H_1\|
+ \le C_{Q,d}nfaL+12m\min(n,D-n)2^{-r}.
+\end{equation}
+The identity is an identity of complex operators; the theorem
+does not assert an algebraic model or the finite-place and
+all-embedding bounds for $H_\xi$.
+\end{theorem}
+\begin{proof}
+Pull the image comparison to the common source:
+\[
+ C_{j,\xi}=B_{j,\xi}^{-1}C^{\rm im}_{j,\xi}B_{j,\xi},
+ \qquad U_j=J_j^*U_{0,j}J_j>0.
+\]
+Since $B_{j,\xi}^*P_{Z_{j,\xi}}=B_{j,\xi}^*$, the gluing
+identity and \eqref{eq:transported-single-gram} give
+\begin{equation}\label{eq:common-source-comparison}
+ R_{j,\xi}C_{j,\xi}
+       =\frac{\rho_{j,\xi}}{A_jc_Q}U_j.
+\end{equation}
+Define
+\[
+ C_\xi^{(1)}=C_{1,\xi},\qquad
+ C_\xi^{(j)}
+  =R_{j,\xi}^{-1}C_\xi^{(j-1)}R_{j,\xi}C_{j,\xi}
+       \quad(2\le j\le m).
+\]
+Adjacent cancellation and induction prove
+\begin{equation}\label{eq:assembled-comparison}
+ (R_{1,\xi}\cdots R_{m,\xi})C_\xi^{(m)}
+    =\frac{\prod_j\rho_{j,\xi}}{c_Q^m\prod_j A_j}
+                                    U_1\cdots U_m.
+\end{equation}
+This induction does not require any factors to commute.
+On the actual terminal image set
+\[
+ H_\xi=\Theta_\xi C_\xi^{(m)}\Theta_\xi^{-1},
+ \qquad U=\frac{c(1)}{\prod_j A_j}U_1\cdots U_m.
+\]
+The full Gram identity and \eqref{eq:assembled-comparison} prove
+\eqref{eq:complex-terminal}. Every factor defining $U$ is
+invertible and independent of $\xi$.
+
+For the height, write
+$\mathcal D=\main/(mk)$. The sharpened main-pair estimate
+preceding equation (25.32) of \source\ is
+$-\mathcal D+O(fmbL/k)$ per main pair. The Hecke product has
+$k/2$ main pairs and $5m$ ramified pairs and is then squared.
+The same height witnesses therefore give
+\[
+ h((\rho_{j,\theta_\iota}^{-1})_\iota)
+       \le-k\mathcal D+O(fmbL).
+\]
+Here $\rho_{j,\theta_\iota}$ means the $j$th comparison at
+$\theta_\iota^j$, as specified above. The ramified contribution
+$10mC_{\rm crit}$ is absorbed in the error.
+Theorem 21.7 of the source bounds the inverse height of the
+positive scalar in \eqref{eq:chain-positive-ratio} by $b$.
+Multiplying these witnesses over $j$ gives
+\[
+ h((\beta_{\theta_\iota}^{-1})_\iota)
+       \le-\main+O(fm^2bL)+b
+       =-\main+O(faL),
+\]
+using $m^2\le4x$ and $a=xb$. No phase-height assertion is
+needed, by Lemma~\ref{lem:chain-scalar-positive}.
+
+For the norm bound, an injective map $P$ onto its induced
+Hermitian image satisfies
+\begin{equation}\label{eq:gram-distortion}
+ \tau_n(P)=\tfrac12\tau_n(P^*P).
+\end{equation}
+Indeed the singular values of $P^*P$ are the squares of those
+of $P$. Exterior submultiplicativity for an operator and its
+inverse also gives $\tau_n(AB)\le\tau_n(A)+\tau_n(B)$.
+Thus
+\begin{equation}\label{eq:actual-tower-distortion}
+ \tau_n(B_{j,\xi})=\tfrac12\tau_n(R_{j,\xi}),\qquad
+ \tau_n(\Theta_\xi)\le\tfrac12\sum_j\tau_n(R_{j,\xi}).
+\end{equation}
+Transporting each $C^{\rm im}_{j,\xi}$, applying the recurrence,
+and transporting once more by $\Theta_\xi$ yields
+\begin{align}
+ \log\|\exn H_\xi\|
+ &\le\sum_j\log\|\exn C^{\rm im}_{j,\xi}\|
+       +2\sum_j\tau_n(R_{j,\xi})-\tau_n(R_{1,\xi}).
+       \label{eq:ordinary-terminal-sum}
+\end{align}
+At $\xi=1$, Corollary~\ref{cor:total-budget} bounds the first
+sum by $O(nfaL)$. Proposition~\ref{prop:rallis-small} bounds
+the remaining terms by $12m\min(n,D-n)2^{-r}$.
+This proves \eqref{eq:terminal-ordinary-bound}.
+\end{proof}
+
+In particular, \eqref{eq:actual-tower-distortion} gives the new
+ordinary estimate for the actual full tower itself:
+\begin{equation}\label{eq:tower-near-isometry}
+ \tau_{\infty,n}(\Theta_\xi)
+                 \le3m\min(n,D-n)2^{-r}.
+\end{equation}
+The finite scalar converting the terminal Petersson metric to
+the class-sum metric does not change this distortion.
+For twisted $H_\xi$, \eqref{eq:ordinary-terminal-sum} is valid,
+but the source only supplies the concrete archimedean gluing
+bound at $\xi=1$.
+
+Apply Corollary~\ref{cor:nondegenerate-selection} to the fixed $U$
+in Theorem~\ref{thm:complex-terminal}. It produces one short list,
+chosen independently of the twist, with
+\[
+ \det(Y^*\Theta_\xi^*H_\xi\Theta_\xi Y)
+      =\beta_\xi^n\det(Y^*UY),\qquad \det(Y^*UY)\ne0.
+\]
+Thus the complex scalar identity, nondegeneracy, scalar height,
+and ordinary untwisted norm are now established together.
+To use the product formula, one must still justify the required
+arithmetic realization and bounds at the other embeddings.
+
+\paragraph{The exact remaining transport allowance.}
+Suppose the same maps are realized on the prescribed local
+lattices, using one common source lattice and the saturated
+auxiliary and terminal image lattices. At a finite embedding
+$\iota$ define
+\begin{equation}\label{eq:terminal-transport-budget}
+ \mathfrak T_{n,\iota}(\xi)
+  =\tau_{n,\iota}(\Theta_\xi)
+   +\sum_{j=1}^m\tau_{n,\iota}(B_{j,\xi})
+   +\sum_{j=2}^m\tau_{n,\iota}(R_{j,\xi}).
+\end{equation}
+The very same composition proof, now using the known local
+image-operator bounds, gives
+\begin{equation}\label{eq:terminal-local-bound}
+ \log\|\exn H_{\theta_\iota}\|_\iota
+       \le\sum_{j=1}^m Dr\beta_p+
+                   \mathfrak T_{n,\iota}(\theta_\iota)
+       \quad(\iota\mid p).
+\end{equation}
+Consequently a sufficient remaining estimate is
+\[
+ \mathfrak T_{n,\iota}(\theta_\iota)\le t_p,\qquad
+ t_p\ge0,\qquad \sum_p t_p=O(nfaL),
+\]
+together with the corresponding untwisted transport bound at
+every coefficient embedding and the terminal pairing allowance.
+The internal conjugations in \eqref{eq:terminal-transport-budget}
+may instead be charged by the smaller cleared-commutator bounds.
+These are sufficient operator estimates; a direct estimate on
+the tested columns could use cancellation and require less.
+
+\begin{proposition}[Transport from an integral cleared left inverse]
+\label{prop:cleared-left-inverse}
+Let $R$ be a discrete valuation ring with fraction field $F$.
+Let $\LL$ have rank $D$, let $\mathcal M$ be a free lattice,
+and suppose $P:\LL\to\mathcal M$ is integral and injective.
+Put $Z=P(F\LL)$ and $\LL_Z=Z\cap\mathcal M$.
+Suppose an integral map $B:\mathcal M\to\LL$ satisfies
+$BP=\Lambda$ with $\det\Lambda\ne0$.
+For $k=\min(n,D-n)$,
+\begin{equation}\label{eq:left-inverse-transport}
+ \tau_n(P:\LL\to\LL_Z)
+ \le\log\|\textstyle\bigwedge^k\Lambda^{-1}\|
+ \le\log|\det\Lambda|^{-1}.
+\end{equation}
+Consequently every source operator $C$ satisfies
+\[
+ \log\|\exn(PCP^{-1})\|_{\LL_Z}
+ \le\log\|\exn C\|_{\LL}
+             +\log\|\textstyle\bigwedge^k\Lambda^{-1}\|.
+\]
+The determinant has the exact index interpretation
+\begin{equation}\label{eq:return-index}
+ v(\det\Lambda)
+ =\length_R(\LL_Z/P\LL)+\length_R(\LL/B\LL_Z).
+\end{equation}
+\end{proposition}
+\begin{proof}
+On $Z$, one has $P^{-1}=\Lambda^{-1}B$. Both $P$ and
+$B|_Z$ are integral for the indicated lattices. Thus
+$\|\bigwedge^kP\|\le1$ and
+$\|\bigwedge^kP^{-1}\|\le\|\bigwedge^k\Lambda^{-1}\|$.
+Use $\tau_n(P)=\tau_k(P)$ and
+Theorem~\ref{thm:exterior-inverse} to obtain
+\eqref{eq:left-inverse-transport}. For $k=0$ use
+$\bigwedge^0\Lambda^{-1}=1$, giving $\tau_D(P)=0$.
+The conjugation estimate follows from Lemma~\ref{lem:transport}.
+
+The restriction $B|_Z$ is injective, since $BP$ is invertible.
+Its image gives the exact sequence
+\[
+ 0\longrightarrow \LL_Z/P\LL
+ \xrightarrow{\,B\,}\LL/\Lambda\LL
+ \longrightarrow\LL/B\LL_Z\longrightarrow0.
+\]
+Taking lengths proves \eqref{eq:return-index}.
+\end{proof}
+
+If $\Lambda=\pi^{b_0}I$, the extra transport in
+\eqref{eq:left-inverse-transport} is at most
+$b_0\min(n,D-n)\log|\pi|^{-1}$.
+For the actual two-arrow maps of Proposition~\ref{prop:actual-defect},
+the candidate return is
+\[
+ B_{\rm ret}=A'^*D_1,\qquad
+ B_{\rm ret}P=\lambda G'G,\qquad G'=A'^*A'.
+\]
+It gives the exact inverse on the image
+\[
+ P^{-1}|_{\im P}
+      =\lambda^{-1}G^{-1}(G')^{-1}A'^*D_1.
+\]
+To apply Proposition~\ref{prop:cleared-left-inverse}, one would
+have to supply controlled integral realizations of these maps and
+the return determinant. Clearing the projection onto $\im P$
+does not itself do this; see Example~\ref{ex:orthogonal-transport}.
+
+\paragraph{Why the unitary construction is not yet arithmetic.}
+The source packet comparison is an isomorphism of complex
+Hecke modules. Its polar normalization uses the Petersson
+metrics, and this proof gives neither algebraic matrices nor
+uniform control of their finite or conjugate norms.
+Choosing different unitary identifications independently at each
+embedding would change the fixed form $U$ and would not establish
+the required bounds for one determinant.
+
+The gluing construction itself uses a definite rank-$6r$ target:
+its point forms, finite class sums, and integral Weyl coordinates
+appear explicitly in \source, \S21.3. The actual first target
+$S_{0,1}$ has negative index $\lfloor(m-1)/2\rfloor=m/2-1>0$
+by \cite{leanparameters}, and is indefinite on the constructed
+scales. Thus equality of ranks does not instantiate that gluing
+theorem on an actual intermediate arrow. The unitary transport
+above supplies a complex comparison without such an
+instantiation; its arithmetic compatibility must still be proved.
+
+\begin{lemma}[Polar normalization over a CM field]
+\label{lem:cm-polar}
+Suppose two Hermitian spaces and their adjoint-stable Hecke
+actions are defined over a CM field $K$, and every conjugate
+Hermitian metric is positive definite. If their complex Hecke
+modules are isomorphic, then over a finite CM extension they
+admit an intertwiner that is unitary at every embedding.
+\end{lemma}
+\begin{proof}
+Intertwining is a finite system of linear equations over $K$.
+An invertible complex solution makes the determinant a nonzero
+polynomial on its solution space. Since $K$ is infinite, there
+is an invertible solution $J_0$ over $K$.
+The operator $A=J_0^*J_0$ is self-adjoint, commutes with Hecke,
+and is positive at every embedding.
+Its characteristic polynomial has coefficients in the maximal
+real subfield $K^+$. Every conjugate of each of its roots is
+positive real, since it is an eigenvalue of a conjugate positive
+Hermitian operator. Its splitting field and the square roots of
+its eigenvalues therefore lie in a finite totally real extension
+of $K^+$. Its compositum with $K$ is CM.
+
+In that extension, spectral interpolation gives a self-adjoint
+square root $S$ of $A$ commuting with Hecke: sum the spectral
+projectors multiplied by chosen real square roots of the distinct
+positive eigenvalues. Then $J=J_0S^{-1}$ satisfies $J^*J=I$.
+Complex conjugation commutes with every embedding of a CM field,
+so this identity makes every conjugate of $J$ unitary.
+The conjugates of the chosen square roots need not all be positive;
+their reality and the identity $S^2=A$ suffice.
+\end{proof}
+
+This lemma gives a possible sufficient arithmetic hypothesis for
+the unitary choices. It has not been instantiated for the
+Petersson source models used above. Alternatively, applying it
+to the definite image models would require those particular
+images and their intertwining actions to be defined over a CM
+field. The source's tested-contraction theorem does not assert
+that rationality: it applies to specified vectors orthogonal to
+false lifts and does not identify an arbitrary lift image with
+the entire target spectral subspace. Even CM unitary transport
+would still need a finite-place estimate.
+
+\section{Relative returns and an algebraic terminal comparison}
+\label{sec:relative-terminal}
+
+There is a stronger normalization of the preceding construction.
+Comparing a lift with its untwisted version replaces the product of
+fixed gluing forms by the positive form $\Theta_1^*\Theta_1$.
+The resulting terminal operator is the identity at the trivial
+twist. We first prove the relative identity over $\C$, and then
+realize its operators by algebraic matrices on the full definite
+terminal space. The latter argument does not require an algebraic
+basis of the true lift image.
+
+\begin{theorem}[A positive fixed form and identity at the trivial twist]
+\label{thm:relative-terminal}
+Put
+\begin{equation}\label{eq:relative-returns}
+ M_{j,\xi}=\frac{c_Q}{\rho_{j,\xi}}R_{j,1}^{-1}R_{j,\xi},
+ \qquad M_\xi=\prod_{j=1}^mM_{j,\xi}.
+\end{equation}
+These are commuting positive definite operators on the common
+source. On $Z_\xi=\im\Theta_\xi$ set
+\begin{equation}\label{eq:relative-terminal-operator}
+ E_\xi=\Theta_\xi M_\xi^{-1}\Theta_\xi^{-1}.
+\end{equation}
+Then $E_\xi$ is positive definite for the ordinary induced metric,
+$E_1=I$, and
+\begin{equation}\label{eq:relative-pullback}
+ \Theta_\xi^*E_\xi\Theta_\xi
+       =\beta_\xi\Theta_1^*\Theta_1,\qquad
+ \beta_\xi=\frac{c(\xi)}{c(1)}\prod_j\rho_{j,\xi}>0.
+\end{equation}
+The family of inverse scalars satisfies
+\eqref{eq:terminal-scalar-height}. For every independent list $Y$
+of $n$ source columns,
+\begin{equation}\label{eq:relative-tested-determinant}
+ \Delta_\xi:=\det\bigl((\Theta_\xi Y)^*E_\xi(\Theta_\xi Y)\bigr)
+       =\beta_\xi^n\Delta_1,\qquad
+ \Delta_1=\|\exn(\Theta_1Y)\|^2>0 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The commuting positive operators $A_jR_{j,\xi}$ and $A_jR_{j,1}$
+have positive quotient $R_{j,1}^{-1}R_{j,\xi}$. Multiplication by
+$c_Q/\rho_{j,\xi}>0$ preserves positivity. Their commutation,
+including across twists, is Lemma~\ref{lem:chain-scalar-positive}.
+At the trivial twist $c_Q=\rho_{j,1}=1$, so $M_1=I$.
+Write $G_\xi^{\rm term}=\Theta_\xi^*\Theta_\xi$. The full Gram
+identity gives, with the factors commuting,
+\[
+ G_\xi^{\rm term}M_\xi^{-1}
+  =c(\xi)c_Q^m\prod_jR_{j,\xi}\,
+       c_Q^{-m}\Bigl(\prod_j\rho_{j,\xi}\Bigr)
+                          \prod_j(R_{j,\xi}^{-1}R_{j,1})
+  =\beta_\xi G_1^{\rm term}.
+\]
+This proves \eqref{eq:relative-pullback}. Its right side is
+positive definite, which also proves positivity of $E_\xi$ on
+the terminal image. The height was proved in
+Theorem~\ref{thm:complex-terminal}. Restrict the identity to $Y$
+and take determinants. Injectivity of $\Theta_1$ proves the
+strict positivity in \eqref{eq:relative-tested-determinant}.
+\end{proof}
+
+In particular, Proposition~\ref{prop:half-rank} now supplies an
+eligible list with $n\ge D/2$. Pairwise sums and the stronger
+$3D/4$ starting threshold are unnecessary for this relative
+comparison. The theorem about pairwise sums remains useful for
+the more general invertible forms of
+Section~\ref{sec:complex-terminal}.
+
+\subsection{Algebraic relative maps without rationality of the image}
+
+Fix one lift index and suppress $j$. Let $\mathcal H$ be the common
+finite tuple space in the gluing construction, with its prescribed
+Gram metric. The common adjoint identity is
+\[
+ c_\xi G_\xi^*u_\xi=v,\qquad v=u^\circ,\qquad
+ \rho_\xi=|c_1/c_\xi|^2 .
+\]
+Here $v$ is injective and independent of $\xi$.
+Write $W^\circ=\im v$; no rationality assertion about this
+subspace will be used.
+
+\begin{lemma}[Algebraicity of the finite gluing matrices]
+\label{lem:gluing-algebraic}
+For each fixed allowed twist, $G_\xi$ has algebraic entries in
+the finite class-coordinate models. If
+\[
+ W_\xi=\im e_{0,\xi}\cap\ker H_w(X_{*,\xi})
+\]
+is the full spectral subspace used for false lifts, then its
+ordinary orthogonal projector $P_{W_\xi}$ is algebraic. Consequently
+\[
+ A_\xi=P_{W_\xi}G_\xi,\qquad B_\xi=A_\xi^*A_\xi
+\]
+and the Moore--Penrose inverse $B_\xi^+$ are algebraic ambient
+matrices.
+\end{lemma}
+\begin{proof}
+Choose a rational prime $p$ not dividing the fixed twist modulus.
+Choose once the class representatives integral above $p$, as in
+the proof of the source's integrality lemma in \S21.3. The coordinate
+bases and their changes are algebraic. That lemma says that each
+entry of $G_\xi$ is integral under every coefficient embedding at
+$p$ in these same models, in particular under every extension
+of any fixed embedding of the algebraic coordinate field.
+
+An element of $\C$ transcendental over $\overline{\Q}$ cannot
+have this property. After fixing the embedding of the algebraic
+coordinate field, it can be sent to an element of
+$\overline{\Q}_p$ transcendental over the embedded $\overline{\Q}$
+and of arbitrarily large $p$-adic absolute value;
+extend transcendence bases and then algebraic closures to obtain
+the required field isomorphism. This contradicts integrality.
+Thus all entries of $G_\xi$ are algebraic. Changing back from
+the chosen algebraic coordinates preserves the conclusion.
+
+The finite-type idempotent, Hecke matrix, and prescribed Frobenius
+root defining $W_\xi$ are algebraic. A basis of $W_\xi$ can therefore
+be chosen algebraically. The formula for the orthogonal projection
+using this basis and its invertible Gram matrix is algebraic.
+Adjoints in the prescribed algebraic Gram metrics are algebraic.
+
+Finally $B_\xi$ is self-adjoint and nonnegative. If
+$\det(tI-B_\xi)=t^a p(t)$ with $p(0)\ne0$, choose a polynomial
+$r(t)$ over $\overline{\Q}$ with
+$tr(t)\equiv1\pmod{p(t)}$ and $r(0)=0$; the two conditions are
+compatible since $t$ and $p$ are coprime.
+The spectral theorem gives $B_\xi^+=r(B_\xi)$.
+\end{proof}
+
+\begin{proposition}[An algebraic ambient relative intertwiner]
+\label{prop:relative-intertwiner}
+The algebraic ambient map
+\begin{equation}\label{eq:ambient-relative-map}
+ J_\xi^{\rm rel}=A_\xi B_\xi^+A_1^*
+\end{equation}
+satisfies
+\[
+ J_\xi^{\rm rel}u_1=(c_\xi/c_1)u_\xi,\qquad
+ (J_\xi^{\rm rel})^*Z_\xi\subseteq Z_1.
+\]
+In particular $(J_\xi^{\rm rel})^*J_\xi^{\rm rel}$ preserves $Z_1$
+and
+\begin{equation}\label{eq:relative-gram-realization}
+ u_1^{-1}\bigl((J_\xi^{\rm rel})^*J_\xi^{\rm rel}|_{Z_1}\bigr)u_1
+ =\rho_\xi^{-1}(u_1^*u_1)^{-1}(u_\xi^*u_\xi)
+ =\frac{c_Q}{\rho_\xi}R_1^{-1}R_\xi .
+\end{equation}
+The last identity is on the auxiliary source, and transfers to
+the common source by its complex Hecke-module identification.
+Every eigenvalue of $M_{j,\xi}$ is therefore algebraic.
+\end{proposition}
+\begin{proof}
+The false-lift orthogonality assertion in \source, Corollary 21.41,
+says that $G_\xi W^\circ$ is orthogonal to $W_\xi\cap Z_\xi^\perp$.
+As $Z_\xi\subset W_\xi$, projection gives
+$A_\xi W^\circ\subseteq Z_\xi$. Moreover
+\[
+ A_\xi^*u_\xi=G_\xi^*u_\xi=c_\xi^{-1}v,
+\]
+so $A_\xi^*|_{Z_\xi}$ is an isomorphism onto $W^\circ$.
+Its adjoint is $A_\xi|_{W^\circ}$, which is therefore an
+isomorphism onto $Z_\xi$. Hence $W^\circ$ reduces the self-adjoint
+operator $B_\xi$, and its restriction there is positive and
+invertible. On $W^\circ$, $B_\xi^+$ is that inverse.
+It follows that $A_\xi B_\xi^+A_\xi^*$ is the identity on $Z_\xi$.
+Since
+$A_1^*u_1=v/c_1=(c_\xi/c_1)A_\xi^*u_\xi$, equation
+\eqref{eq:ambient-relative-map} has the asserted action on $u_1$.
+Its adjoint is $A_1B_\xi^+A_\xi^*$ and maps $Z_\xi$ into $Z_1$.
+
+Pairing the first identity with itself gives
+$u_1^*(J_\xi^{\rm rel})^*J_\xi^{\rm rel}u_1
+=\rho_\xi^{-1}u_\xi^*u_\xi$. The single-lift Gram identities
+give \eqref{eq:relative-gram-realization}; the fixed scalar $A_j$
+cancels. Eigenvalues of a restriction to any invariant complex
+subspace are eigenvalues of the full matrix. The full matrix here
+is algebraic, so those eigenvalues are algebraic, even though
+$Z_1$ has not been shown to be an algebraic subspace.
+\end{proof}
+
+Only the restrictions $A_\xi|_{W^\circ}$ and
+$A_\xi^*|_{Z_\xi}$ are isomorphisms. The full rank of $A_\xi$
+may exceed $D$. Thus a bound charged to the entire nonzero
+determinant of $B_\xi$ could introduce a much larger dimension.
+The preceding proof is an existence and algebraicity argument,
+not a height estimate for its pseudoinverse.
+
+The reverse map is also explicit and algebraic:
+\[
+ K_\xi^{\rm rel}=A_1B_1^+A_\xi^*,\qquad
+ K_\xi^{\rm rel}u_\xi=(c_1/c_\xi)u_1.
+\]
+The same restriction argument shows that it is the inverse of
+$J_\xi^{\rm rel}$ between $Z_1$ and $Z_\xi$, and that its adjoint
+maps $Z_1$ into $Z_\xi$. Hence
+$K_\xi^{\rm rel}(K_\xi^{\rm rel})^*|_{Z_1}$
+realizes $M_{j,\xi}^{-1}$ under $u_1$.
+The inverse in this formula is the fixed untwisted $B_1^+$.
+The formula locates a possible denominator to clear, but does
+not bound it.
+
+One can restrict the degree of the inverse polynomial to $D$.
+Let $p^\circ(t)$ be the characteristic polynomial of
+$B_1|_{W^\circ}$. Its roots are algebraic eigenvalues of the
+ambient $B_1$, so its coefficients are algebraic even when
+$W^\circ$ is not known to be algebraic. The polynomial
+\[
+ h^\circ(t)=-\frac{p^\circ(t)-p^\circ(0)}
+                         {t\,p^\circ(0)}
+\]
+has degree at most $D-1$ and acts as $B_1^{-1}$ on $W^\circ$.
+Thus $A_1h^\circ(B_1)A_\xi^*$ has the same required reverse
+action. If $\kappa=g_*h_j^2$, then
+$C^{\rm im}_{j,1}=\kappa A_1A_1^*|_{Z_1}$, and
+\[
+ p^\circ(0)=(-1)^D\kappa^{-D}\det C^{\rm im}_{j,1}.
+\]
+The known bound on the conjugates of this last determinant
+has logarithmic cost $O(DfmbL)$. This removes the need to
+pay for the full ambient rank in this inverse polynomial.
+Its numerator and the spectral projector still need finite
+denominator estimates.
+
+\subsection{Finite Hecke realization on the actual terminal space}
+
+\begin{lemma}[Recovery after omitting finitely many split places]
+\label{lem:split-recovery}
+Two source joint split Hecke characters that agree outside a
+finite set of places agree at every split spherical place of
+the source.
+\end{lemma}
+\begin{proof}
+Transport the source characters to the definite inner form
+$W_m$ using \source, \S10. Theorem 17.102 of the source
+attaches to each character a continuous semisimple Galois
+representation of $G_E$ at every coefficient prime, with its
+split spherical characteristic polynomials.
+
+Frobenius elements above the split places of $F$, after any
+finite exclusion, are dense for class functions on $G_E$.
+Indeed, pass to a finite Galois extension of $F$ containing $E$.
+Each element of the subgroup fixing $E$ is represented by a
+Frobenius conjugacy class at an $F$-place splitting in $E$,
+by Chebotarev. Both choices of place of $E$ occur among the
+split data. Applying this to finite quotients proves the
+claimed density.
+
+The two Galois traces agree on that dense set, hence everywhere.
+Semisimplicity and the characteristic-zero character theorem give
+isomorphic representations. At any specified split spherical
+place $w$, choose the coefficient prime away from its residue
+characteristic. The matching unramified characteristic
+polynomials then give equality at $w$, including an initially
+omitted place. Their coefficients are precisely the normalized
+spherical Hecke eigenvalues.
+\end{proof}
+
+\begin{theorem}[An algebraic ambient terminal operator]
+\label{thm:algebraic-terminal}
+For each fixed allowed twist, the operator $E_\xi$ in
+\eqref{eq:relative-terminal-operator} extends to an algebraic
+endomorphism $\mathcal E_\xi$ of the full definite terminal
+class-coordinate space. It may be chosen to be a finite polynomial
+in split spherical Hecke operators away from the levels and the
+twist modulus, and to satisfy $\mathcal E_1=I$ on the entire
+ambient space. Its restriction to the true image is positive
+definite in the ordinary metric.
+\end{theorem}
+\begin{proof}
+The nonsplit local factors of $R_{j,\xi}$ are independent of
+$j$ and $\xi$. More explicitly, write
+$R_{j,\xi}=N S_{j,\xi}$, where $N$ is the common nonsplit
+factor and $S_{j,\xi}$ is the split factor.
+The factorization and injectivity for disjoint place sets in
+\source, \S12, make both factors invertible on the fixed source.
+Thus $R_{j,1}^{-1}R_{j,\xi}=S_{j,1}^{-1}S_{j,\xi}$.
+The remaining factors belong to the operator-norm closure of the
+commutative split spherical Hecke algebra on the source. Its image
+is finite dimensional and thus closed; inverses of invertible
+elements also belong to that image by Cayley--Hamilton.
+Absolute convergence of the local and global Rallis products
+justifies the cancellation. Thus $M_\xi$ acts by a scalar on
+each source joint split Hecke character. Its scalar is a product
+of the algebraic eigenvalues in
+Proposition~\ref{prop:relative-intertwiner}, and is positive.
+
+Iterate the source's split theta transfer, Theorem 24.4, along
+the actual arrows. At each eligible split place, the terminal
+Hecke polynomial has the form
+\begin{equation}\label{eq:terminal-polynomial-recovery}
+ P_{{\rm term},w}(U)
+       =F_{\xi,w}(U)P_{{\rm source},w}(\alpha_{\xi,w}U),
+ \qquad F_{\xi,w}(0)=1,\quad\alpha_{\xi,w}\ne0 .
+\end{equation}
+The fixed factors and scaling are determined by the splitting
+characters and ranks. Cancellation in the polynomial ring
+recovers the source polynomial, even if some of its roots
+coincide with roots of $F_{\xi,w}$. If two source characters
+have the same terminal character at all eligible places,
+they consequently agree outside the finite excluded set.
+Lemma~\ref{lem:split-recovery} recovers the omitted split places.
+Their scalars for $M_\xi$ are therefore the same.
+
+The full definite terminal space has algebraic Hecke matrices.
+The indicated Hecke operators are commuting normal operators,
+so they have an orthogonal joint eigenspace decomposition.
+A finite collection of them separates its finitely many distinct
+joint characters. Choose an integer linear combination $T$
+of this collection with distinct eigenvalues $t_\chi$ on those
+characters. Its spectral projectors are the algebraic polynomials
+\[
+ \Pi_\chi=\prod_{\psi\ne\chi}
+               \frac{T-t_\psi I}{t_\chi-t_\psi}.
+\]
+Assign to a terminal character meeting $Z_\xi$ the scalar
+$m_{\xi,\chi}^{-1}$, where $m_{\xi,\chi}$ is the well-defined
+scalar of $M_\xi$ on its source. Assign $1$ to the other
+characters. The sum of these scalars times $\Pi_\chi$ is the
+required $\mathcal E_\xi$. Its restriction is
+$\Theta_\xi M_\xi^{-1}\Theta_\xi^{-1}$.
+At $\xi=1$ every assigned scalar is $1$, so the same construction
+gives the ambient identity.
+\end{proof}
+
+This proof uses the Galois representations already present in the
+exposition, solely to recover the finitely many omitted split
+Hecke values. It does not require a quantitative separating set,
+an additional restriction on the chosen twist, or a rational
+structure on the true terminal image. It also gives no bound
+for the denominators $t_\chi-t_\psi$ of the projectors.
+
+\paragraph{What this settles in the product-formula criterion.}
+Choose the half-rank short list from
+Proposition~\ref{prop:half-rank}, and use
+\eqref{eq:relative-tested-determinant}. The untwisted determinant
+is the original positive Gram determinant. The source's short-column
+bound at every automorphism of $\C$ implies algebraicity of the
+coordinates of the untwisted exterior product: a transcendental
+coordinate has an unbounded automorphism orbit.
+The terminal Weyl Gram metric is rational. Apply Cauchy--Schwarz
+to the exterior products at $\sigma$ and
+$\sigma^\natural(z)=\overline{\sigma(\bar z)}$, as in the source's
+Lemma 7.2, to obtain
+\[
+ \Delta_1\in\overline{\Q}^{\,\times},\qquad
+ \log|\sigma\Delta_1|\le c
+ \quad\hbox{for every }\sigma .
+\]
+Thus $K_\infty=0$ in Theorem~\ref{thm:certificate}, with no
+transport estimate at the other archimedean embeddings.
+The scalar height is already
+$-\main+O(faL)$, and the column index is $o(nfaL)$.
+The remaining obligation is a uniform finite estimate
+\begin{equation}\label{eq:relative-finite-target}
+ \log|\iota\Delta_{\theta_\iota}|_p
+ \le(2e_p-2nh_p)\log p+\ell_p,\qquad
+ \ell_p\ge0,\quad \sum_p\ell_p=O(nfaL).
+\end{equation}
+Algebraic Hecke interpolation proves the existence of the operator
+in this determinant, but does not prove this estimate.
+In the terminal gauges of \source, \S7.3, the class stabilizers are
+trivial and the Weyl pairing is integral. Hence a bound
+$\log\|\exn E_{\theta_\iota}\|_\iota\le\ell_p$ on the saturated
+image lattice implies \eqref{eq:relative-finite-target}, using
+the same twist and the two column operations at $\iota$ and
+$\widehat\iota$.
+
+A common algebraic multiplier can also be useful. It suffices
+to find one $\gamma\ne0$ with
+$\log|\sigma\gamma|\le b_\gamma=O(nfaL)$ for every $\sigma$ and
+\[
+ \log|\iota\gamma|_p+
+       \log\|\exn E_{\theta_\iota}\|_\iota\le\ell_p,\qquad
+ \sum_p\ell_p=O(nfaL).
+\]
+Apply Theorem~\ref{thm:certificate} to $\gamma\Delta_\xi$.
+The scalar ratios are unchanged and the extra archimedean
+allowance is $b_\gamma$. This variant does not require an
+$n$th root of $\gamma$ or a rescaling of the operator itself.
+
+For completeness, every fixed twisted exterior product in this
+application is also algebraic. Choose one $p$ prime to its
+modulus. The simultaneous column-clearing operations give
+$\|\iota\exn(\Theta_\xi Y)\|_p\le p^{e_p-nh_p}$ at every
+embedding above $p$. The same transcendence-orbit argument as in
+Lemma~\ref{lem:gluing-algebraic} forces its coordinates to be
+algebraic. Theorem~\ref{thm:algebraic-terminal} then makes
+$\Delta_\xi$ algebraic, and
+$\beta_\xi^n=\Delta_\xi/\Delta_1$ makes $\beta_\xi$ algebraic.
+The proof of the product-formula criterion needs only the
+untwisted algebraicity assertion.
+
+\subsection{The finite estimate still contains a congruence cost}
+
+The following local calculation isolates the cost of a joint
+eigenspace decomposition. It is useful for the new relative
+operator because its action on each eigenspace is scalar.
+
+\begin{proposition}[Exterior cost of spectral splitting]
+\label{prop:spectral-splitting}
+Let $R$ be a DVR with uniformizer $\pi$ and fraction field $F$,
+let $Z=\bigoplus_\chi Z_\chi$ have dimension $D$, and let $\LL$
+be a full lattice in $Z$. Suppose $E|_{Z_\chi}=\lambda_\chi I$.
+Put
+\[
+ \LL^\oplus=\bigoplus_\chi(\LL\cap Z_\chi),\qquad
+ I:\LL^\oplus\hookrightarrow\LL .
+\]
+List the numbers $\log|\lambda_\chi|$, each with multiplicity
+$\dim Z_\chi$, in decreasing order $a_1\ge\cdots\ge a_D$.
+Then
+\begin{equation}\label{eq:spectral-splitting-bound}
+ \log\|\exn E\|_{\LL}
+ \le\sum_{\nu=1}^n a_\nu+\tau_n(I)
+ \le\sum_{\nu=1}^n\max(a_\nu,0)
+       +\length_R(\LL/\LL^\oplus)\log|\pi|^{-1}.
+\end{equation}
+At $n=D$ the transport term $\tau_D(I)$ is zero.
+\end{proposition}
+\begin{proof}
+On $\LL^\oplus$, choose a basis in each eigenspace.
+The matrix is diagonal and its exterior norm is
+$\exp(\sum_{\nu\le n}a_\nu)$. Transport to $\LL$ using
+Lemma~\ref{lem:transport}. The inclusion has nonnegative
+Smith exponents, whose sum is the displayed quotient length.
+The formula for $\tau_n$ bounds it by that sum; for $n=D$
+the largest and smallest sums coincide.
+\end{proof}
+
+In the application, $\lambda_\chi=m_{\xi,\chi}^{-1}$, and
+$\LL$ is the saturated true-image lattice in the prescribed
+terminal coordinates. Thus one sufficient form of
+\eqref{eq:relative-finite-target} is a summable
+$O(nfaL)$ bound for the positive eigenvalue contribution and
+the spectral splitting cost in \eqref{eq:spectral-splitting-bound}.
+The splitting cost measures congruences between distinct good
+Hecke systems inside the true image. The source's projection
+denominator theorem separates the true image from false and
+other ambient systems; it does not state this internal splitting
+estimate. A direct estimate of the determinant on its tested
+columns could be weaker than the displayed operator estimate.
+
+\begin{lemma}[What a full determinant witness leaves at partial rank]
+\label{lem:complementary-witness}
+On one prescribed local lattice of rank $D$, let $C_1$ be
+invertible and let $C_\xi$ be any endomorphism. Put
+$d_1=\det C_1$ and $H_\xi=C_\xi C_1^{-1}$. Then
+\begin{equation}\label{eq:complementary-witness}
+ |d_1|\,\|\exn H_\xi\|
+ \le \|\exn C_\xi\|\,
+                   \|\textstyle\bigwedge^{D-n}C_1\|.
+\end{equation}
+If $\Lambda_\nu$ and $\Lambda_\nu C_\nu$ are integral, with
+$b_\nu=\log|\det\Lambda_\nu|^{-1}$, the right side is at most
+$e^{b_\xi+b_1}$. At $n=D$ the factor involving $C_1$ equals $1$.
+\end{lemma}
+\begin{proof}
+The complementary-minor formula, in an integral basis, gives
+the exact identity
+\[
+ |d_1|\,\|\exn C_1^{-1}\|
+                  =\|\textstyle\bigwedge^{D-n}C_1\|.
+\]
+Exterior submultiplicativity proves
+\eqref{eq:complementary-witness}, and
+Theorem~\ref{thm:exterior-inverse} gives the stated bound from
+the two clearing operators. The multiplier $d_1$ occurs once;
+it is not raised to the $n$th power.
+\end{proof}
+
+After transport to the common source, the single-lift comparisons
+satisfy
+\[
+ C_{j,\xi}C_{j,1}^{-1}
+       =\frac{\rho_{j,\xi}}{c_Q}R_{j,\xi}^{-1}R_{j,1}
+       =M_{j,\xi}^{-1}.
+\]
+Thus \eqref{eq:complementary-witness} identifies what the existing
+full-determinant witness would leave in a partial exterior argument.
+The available finite bound clears $C_{j,\theta_\iota}$ for the
+selected twist. The source gives no corresponding summable bound
+for the complementary minors of $C_{j,1}$ on a compatible common
+lattice. Neither its all-embedding upper norm nor the existing
+bound for $\det C_{j,1}$ supplies that missing estimate.
+Example~\ref{ex:complementary-witness} gives a failure with
+identity full determinant, bounded ordinary norms, and an
+integral ambient untwisted comparison.
+
 \section{Checks that rule out stronger unsupported assertions}
 
 \begin{example}[The $3D/4$ starting threshold is sharp]
@@ -1252,6 +2152,102 @@ not upgrade an ordinary Petersson estimate to an estimate at every
 embedding.
 \end{example}
 
+\begin{example}[Exact isometry does not control terminal lattice transport]
+\label{ex:orthogonal-transport}
+Choose an integer $t$ with $v_5(1+t^2)=M\ge1$, as in
+Example~\ref{ex:projection}, and put
+\[
+ J=\frac1{1+t^2}
+       \begin{pmatrix}1-t^2&2t\\-2t&1-t^2\end{pmatrix}.
+\]
+Then $J^tJ=I$ and $\det J=1$.
+Consider the finite-dimensional model
+\[
+ A=A'=I,\quad B=P=J,\quad D_1=J^t,\quad
+ G=I,\quad \lambda=\kappa=1.
+\]
+It satisfies both identities \eqref{eq:actual-two-descent}, and
+$P^*P=I$. Every coefficient is rational, so these are exact
+isometries at every archimedean coefficient embedding.
+
+Both numerator entries $1-t^2$ and $2t$ are $5$-adic units.
+Thus the Smith exponents of $J$ are $-M,M$, and
+$\tau_{5,1}(J)=2M\log5$.
+Take the integral source comparison $C=\operatorname{diag}(1,2)$,
+with clearing operator $I$. Write
+$a=(1-t^2)/(1+t^2)$ and $b=2t/(1+t^2)$. Its terminal realization is
+\[
+ H=JCJ^{-1}
+   =\begin{pmatrix}a^2+2b^2&ab\\ab&b^2+2a^2\end{pmatrix}.
+\]
+The off-diagonal entry
+$ab=2t(1-t^2)/(1+t^2)^2$ has valuation $-2M$, and no entry has
+smaller valuation. Consequently
+\[
+ \|H\|_5=5^{2M},\qquad \|H\|_\infty=2.
+\]
+The image of $P$ is the entire plane, so its image projection is
+the identity and requires no denominator clearing.
+
+This model shows that the complex return identities, exact
+isometry, and the image-projection denominator bounds alone do
+not imply the required finite terminal operator bound. It is not
+a counterexample to an arithmetic theorem about the actual theta
+maps. Nor does it exclude a direct tested-pairing estimate using
+cancellation: here $P^*HP=C$ still holds exactly.
+\end{example}
+
+\begin{example}[The determinant witness leaves complementary denominators]
+\label{ex:complementary-witness}
+Fix a prime $p$ and an integer $N\ge1$, and put $t_N=1-p^{-N}$ and
+\[
+ C_1=\operatorname{diag}(t_N,t_N^{-1}),\qquad C_\xi=I,\qquad
+ H=C_\xi C_1^{-1},\qquad \gamma=\det C_1=1.
+\]
+All matrices are rational, $C_1$ is positive definite,
+$\|C_1\|_\infty,\|H\|_\infty\le2$, and both $C_1$ and $H$
+tend to the identity as $N\to\infty$. The twisted comparison
+$C_\xi$ is integral with identity clearing operator.
+At full rank $\gamma\det H=1$. At rank one, however,
+\[
+ H=\operatorname{diag}(t_N^{-1},t_N),\qquad
+ \|\gamma H\|_p=\|H\|_p=p^N.
+\]
+Thus even the identity full-determinant witness and uniformly
+bounded norms at every archimedean embedding do not bound the
+partial exterior operator.
+
+The same complementary denominator can occur for a compression
+of an integral ambient operator of norm two. Choose an integer
+$a\ge2$ with $v_5(a^2+1)=N$, put $c=a^2/(a^2+1)$, and let
+\[
+ \begin{split}
+ Z_1&=\operatorname{span}\{(a,1,0,0),
+                         (0,0,\sqrt{a^2-1},1)\},\\
+ T_1&=\operatorname{diag}(1,0,1,2).
+ \end{split}
+\]
+Such $a$ exist by Hensel lifting a root of $X^2+1$ at $5$,
+and can be made arbitrarily large within the chosen residue
+class. The displayed vectors form a basis of the saturated
+image lattice at each finite place: their disjoint blocks
+each have a coordinate $1$, and all other coordinates are
+algebraic integers. The ordinary compression is
+\[
+ P_{Z_1}T_1|_{Z_1}
+       =\operatorname{diag}(c,c^{-1}).
+\]
+Indeed the squared length of the second block is $a^2$, while
+its $T_1$-pairing is $a^2+1$. With $C_\xi=I$ and this compressed
+$C_1$, the full determinant is again $1$, while
+$\|C_1^{-1}\|_5=5^N$.
+Thus integrality of the ambient untwisted $T_1$ does not
+control the complementary minors of its compression.
+These examples concern the operator estimates and determinant
+witnesses in Lemma~\ref{lem:complementary-witness}; they do not
+exclude additional cancellation in the actual tested pairing.
+\end{example}
+
 \appendix
 \section{Moving subspaces: exact saturation terms}
 
@@ -1359,6 +2355,23 @@ it does not supply the uniform bound for that index.
 
 \paragraph{Established in this note.}
 \begin{enumerate}
+\item Relative returns give the actual terminal identity
+\[
+ \Theta_\xi^*E_\xi\Theta_\xi
+       =\beta_\xi\Theta_1^*\Theta_1,\qquad E_1=I,
+ \qquad h((\beta_{\theta_\iota}^{-1})_\iota)
+                     \le-\main+O(faL).
+\]
+The fixed form is positive. Any independent half-rank short
+list is nondegenerate, has index $o(nfaL)$, and has no extra
+untwisted operator cost at any coefficient embedding
+(Theorem~\ref{thm:relative-terminal}).
+\item The common gluing adjoint gives an algebraic ambient
+relative map, even without algebraicity of the true image.
+Split Hecke transfer and recovery of the finitely many omitted
+places give an algebraic terminal extension by finite Hecke
+interpolation (Proposition~\ref{prop:relative-intertwiner} and
+Theorem~\ref{thm:algebraic-terminal}).
 \item A $3D/4$ short span yields a nondegenerate list of rank
 $n\ge D/2$ for every fixed invertible source pairing. Pairwise sums
 suffice, with extra allowance $2n\log2$, $O(n)$ total translate-source
@@ -1380,37 +2393,48 @@ conjugation by its negative Smith contribution
 \eqref{eq:actual-insertion-defect}. The associated first-arrow
 returns $K_i$, obtained from ranks $r\to6r$, have the exponentially
 small ordinary Petersson distortion bound of
-Proposition~\ref{prop:rallis-small}.
+Proposition~\ref{prop:rallis-small}. The actual full tower has
+$\tau_{\infty,n}(\Theta_\xi)\le3m\min(n,D-n)2^{-r}$.
+\item A direct complex construction combines the auxiliary
+comparison operators by fixed unitary Hecke identifications.
+Its exact local transport allowance and a cleared-left-inverse
+criterion are given in Section~\ref{sec:complex-terminal}.
 \item The product-formula criterion states the complete required
 scalar and local inequalities, with the two column-index
 contributions retained (Theorem~\ref{thm:certificate}).
 \end{enumerate}
 
 \paragraph{Remaining for a replacement of completion.}
-One must realize an identity such as \eqref{eq:full-source-pairing}
-on the prescribed actual terminal columns, with an invertible fixed
-source form and the required scalar height. The actual two-arrow
-calculation now locates the residual return and the insertion defect
-explicitly. A compatible construction must cancel or account for
-both. Algebraic identifications and terminal tests must then have
-total finite and all-embedding costs $O(nfaL)$; the internal finite
-cost may be established through \eqref{eq:commutator-target}.
-The auxiliary single-lift comparison does not yet provide these
-actual-space operators or their lattice identifications.
+For the relative construction, the outstanding assertion is the
+finite tested-determinant estimate
+\eqref{eq:relative-finite-target}. An exterior operator estimate
+on the saturated terminal image is sufficient; a common
+algebraic multiplier with controlled conjugates may be used.
+Proposition~\ref{prop:spectral-splitting} separates the required
+estimate into relative eigenvalue costs and congruences between
+good Hecke eigenspaces. Algebraic interpolation does not bound
+either contribution.
 
-A concrete next task is to construct comparison insertions on the
-two actual arrow spaces and account for the insertion defect.
-If this construction produces an internal conjugation by the actual
-first return $K$, one can then seek a bound for
-$\Lambda K^{-1}[C,K]$ on the prescribed common algebraic lattice.
-This bound is independent of the scalar normalization of $K$.
-If a direct terminal construction avoids that conjugation, its own
-exterior pairing costs must be estimated instead. Once the scalar identity
-and these bounds are available, the nondegenerate selection and
-product formula proved here apply without a new selection argument.
-Until then, deleting the completion argument is not justified.
+A concrete next task is to control these partial exterior
+denominators using the arithmetic Hecke order, or to estimate
+the tested determinants directly while retaining cancellations.
+The known selected-twist projection denominators give the
+single-lift forward bounds. They do not currently give a
+bound for the complementary minors of an untwisted comparison
+or for the internal spectral splitting index.
+The full determinant avoids these partial-rank terms.
+For the alternative unitary transport construction, the
+cleared-commutator and cleared-left-inverse criteria remain
+possible sufficient estimates.
+
+Once \eqref{eq:relative-finite-target} is proved, the
+half-rank selection, scalar height, and product formula in this
+note yield the desired inequality without completion.
+Until that estimate is available, deleting the completion
+argument is not justified.
 The 664-page manuscript and its proof are retained.
 
+\clearpage
 \begin{thebibliography}{9}
 \raggedright
 \bibitem{exposition}
