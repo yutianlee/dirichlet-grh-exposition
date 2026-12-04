@@ -1,6 +1,6 @@
 # Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet *L*-functions
 
-*A detailed exposition* by Yutian Li · 3 December 2026
+*A detailed exposition* by Yutian Li · 4 December 2026
 
 [Read the paper (PDF, 664 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
 
@@ -17,7 +17,7 @@ This paper gives a detailed exposition of Levent Alpöge’s argument for the ge
 
 The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting the fourth-power criterion in [Olga Holtz’s *The Riemann Hypothesis for humans*](https://arxiv.org/abs/2612.03144v1) to fixed character moduli. A one-sided signed average of the weighted remainders at the cutoffs j⁴ suffices for zero exclusion. Proposition 7.6 (pp. 27–28) gives the corresponding arithmetic sufficient condition. The main proof retains the stronger pointwise bound of Proposition 7.5.
 
-The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. Applying it to the theta tower requires additional pairing and finite-place estimates on the same subspace. This is a research target; the proof continues to use the completed determinant.
+The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image and gives a sufficient estimate in terms of congruence depths of the source Hecke characters. The remaining question is how large those depths can be as the source varies. The proof of Theorem 7.4 uses the completed determinant.
 
 ### Research note: exterior powers on selected columns
 
@@ -82,7 +82,7 @@ A separate saturation argument retains the signed volume of the tested exterior 
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
-The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. The 664-page manuscript continues to use its completed determinant and is unchanged by this research update. The additions are written classical proofs; no additional Lean formalization is claimed.
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–14 for the finite estimate. The additions are written classical proofs.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
