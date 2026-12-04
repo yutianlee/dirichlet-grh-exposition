@@ -21,9 +21,9 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 30 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 45 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
-The note now constructs a comparison on the actual terminal theta image:
+The note constructs a comparison on the actual terminal theta image:
 
 $$
 \Theta_\xi^*E_\xi\Theta_\xi
@@ -32,13 +32,20 @@ h((\beta_{\theta_\iota}^{-1})_\iota)
 \le-\mathcal A_{\rm main}+O(fa\log b).
 $$
 
-The fixed source form is positive, so any independent short list of rank $n\ge D/2$ is nondegenerate. Its clearing-index cost remains $o(nfa\log b)$, and the untwisted identity contributes no operator cost at any coefficient embedding. Relative gluing maps give algebraic eigenvalues without assuming that the true lift images are algebraic subspaces. Split Hecke transfer, recovery of omitted places through the existing Galois representations, and finite spectral interpolation then give an algebraic extension of $E_\xi$ to the full terminal space.
+The fixed form is positive, so any independent short list of rank $n\ge D/2$ is nondegenerate. Its clearing-index cost is $o(nfa\log b)$, and the untwisted identity contributes no operator cost at any coefficient embedding. Relative gluing maps and finite Hecke interpolation give algebraic ambient extensions without assuming that the true lift images are algebraic subspaces.
 
-The remaining requirement is a uniform finite-place bound for the tested determinants, with total extra cost $O(nfa\log b)$. The note separates a sufficient operator bound into relative eigenvalue denominators and the lattice cost of splitting good Hecke eigenspaces. A full determinant witness leaves complementary minors at partial rank; examples show why the existing untwisted norm bound does not control them. Algebraicity alone does not establish the needed estimate.
+The new finite-place calculations provide more precise alternatives to splitting all good Hecke eigenspaces:
 
-Other results include the one-determinant exterior bound for the existing single-lift clearing operators; a pairwise-sum selection theorem for general invertible source forms; exact two-arrow insertion formulas; cleared-commutator and cleared-left-inverse criteria; and exponentially small ordinary exterior distortion for the full theta tower. These supply alternative tools for the remaining finite estimate.
+- **Integral transfer through the actual tower.** Integral source spherical Hecke expressions, including inverse central translations, have integral ambient terminal realizations. For the particular relative function $\mu_\xi=M_\xi^{-1}$, an invertible element $t$ with both $t$ and $t\mu_\xi$ in the integral source Hecke order gives $\|\bigwedge^n E_\xi\|_p\le|\det(t|_V)|_p^{-1}$. The determinant is charged once. Newton divided differences give a concrete membership test for this particular function.
+- **An explicit local Rallis calculation.** At one common off-level split place, the relative factor is $D_\xi D_1^{-1}$ for two explicit integral Hecke-polynomial expressions. A lattice-counting proof fixes the normalization. The actual evaluation arguments are global avatar values, and residual-identity Frobenius places show that multiplying all the uncanceled local denominators gives unbounded valuation at each coefficient prime. A global argument must retain cancellation or construct the normalized function arithmetically.
+- **The exact index for selected auxiliary columns.** The reverse map factors as $F_1^{-1}F_\xi$ through the common adjoint image. For $\Gamma=F_\xi X(R^n)$, the additional clearing index is the length of $\Gamma/(\Gamma\cap F_1L_1)$, computable from the maximal minors of an augmented matrix. The calculation can be restricted to the selected rank-$n$ carrier. Paired discriminants record the residual cost without assuming a valuation-preserving complex conjugation.
+- **A joint determinant multiplier.** The product formula only needs a bound for $\gamma\Delta_1$, not separate bounds for its two factors. For one lift a selected multiplier converts the relative determinant exactly into the direct integral gluing pairing. A mixed-chain identity identifies the additional endpoint transports and cross-carrier contractions required in the full tower. A correlated countermodel shows why the full determinant witness alone does not supply the selected finite estimate.
 
-The scalar identity, nondegeneracy, scalar height, and untwisted bounds are now proved. The finite estimate remains open in this note, so the 664-page manuscript continues to use its completed determinant and is unchanged by this research update. The new arguments are written classical proofs; no additional Lean formalization is claimed.
+The remaining requirement is a uniform finite-place bound for the normalized global relative return, or its tested determinant, with total additional cost $O(nfa\log b)$. The existing projection-clearing theorem does not establish the required source-order membership or the bounds for the mixed-chain contractions. The one-lift results do not automatically transfer the terminal short-column estimates to the auxiliary targets.
+
+Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
+
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. The 664-page manuscript continues to use its completed determinant and is unchanged by this research update. The additions are written classical proofs; no additional Lean formalization is claimed.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
