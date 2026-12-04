@@ -17,13 +17,17 @@ This paper gives a detailed exposition of Levent Alpöge’s argument for the ge
 
 The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting the fourth-power criterion in [Olga Holtz’s *The Riemann Hypothesis for humans*](https://arxiv.org/abs/2612.03144v1) to fixed character moduli. A one-sided signed average of the weighted remainders at the cutoffs j⁴ suffices for zero exclusion. Proposition 7.6 (pp. 27–28) gives the corresponding arithmetic sufficient condition. The main proof retains the stronger pointwise bound of Proposition 7.5.
 
-The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image and gives a sufficient estimate in terms of congruence depths of the source Hecke characters. The remaining question is how large those depths can be as the source varies. The proof of Theorem 7.4 uses the completed determinant.
+The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image. It gives two sufficient conditions for using it. One bounds congruences of the source Hecke characters. The other asks whether short columns project onto an entire eigenspace of an explicit old-level involution. Their verification for the family remains open. The proof of Theorem 7.4 uses the completed determinant.
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 85 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 95 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
-**New in §14 (pp. 75–81).** At fixed old type and determinant, Proposition 14.1 bounds the internal Hecke congruence depth by the length of a finite module of traceless adjoint Galois deformations. Its classes restrict to zero at a primitive old place. Proposition 14.2 shows that imposing unramified inertia at every other old place away from the coefficient prime costs an amount already within the budget. The residual test on pp. 77–78 gives two finite vanishings that suffice to certify zero internal cost for a specified local factor.
+**New in §§15–16 (pp. 81–90).** Proposition 15.1 corrects the suggested use of the unrestricted residual test. The global Euler characteristic forces its ambient strict cohomology group to have positive dimension at every actual source, so the two vanishings on pp. 77–78 cannot hold together. The Hecke deformations themselves occur in torsion quotients of crystalline lattices away from the old level. In the small-weight unramified range, this gives a smaller ray class modulus. The finite-image cohomology term vanishes for every coefficient prime $p\ge 2(r+1)$. Pages 83–85 give a test for an upper bound at finite torsion level and establish polarized descent at $p\nmid 2r$.
+
+Proposition 16.1 computes the multiplicity of each actual source character from its finite types. Proposition 16.2 permits discarding the upper tail of the source congruence depths. Proposition 16.5 gives an alternative using only an ordinary rank. The involution $s$ is represented by $\operatorname{diag}(1,-1,1,\ldots,1)$ at the chosen old places above $p_0$. If $W$ is an admissible short span and $Z$ is a matrix whose columns form a basis of $W^\perp$ in orthonormal coordinates, it suffices to show that one of $Z^*(I-\rho(s))Z$ and $Z^*(I+\rho(s))Z$ is nonsingular. Page 90 gives the proof and explains the limitation of the existing moment bounds.
+
+**Section 14 (pp. 75–81).** At fixed old type and determinant, Proposition 14.1 bounds the internal Hecke congruence depth by the length of a finite module of traceless adjoint Galois deformations. Its classes restrict to zero at a primitive old place. Proposition 14.2 shows that imposing unramified inertia at every other old place away from the coefficient prime costs an amount already within the budget. The residual calculation on pp. 77–78 is refined in §15 using the conditions at the coefficient prime.
 
 Theorem 14.3 chooses the short columns with the source depths as weights. Equation (145) gives a sufficient bound using their multiplicity-weighted mean and root mean square. A separate test on pp. 79–80 uses spanning families of integral Hecke evaluations of bounded height. Example 14.4 exhibits an arbitrarily large finite cost in a comparison of linear maps even with only one direction omitted. A uniform bound in the automorphic family remains open.
 
@@ -82,7 +86,7 @@ A separate saturation argument retains the signed volume of the tested exterior 
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
-The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–14 for the finite estimate. The additions are written classical proofs.
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–16 for the congruence estimate and the rank test. The additions are written classical proofs.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
