@@ -55,8 +55,12 @@ from the two old primes. The existing group-order factor pays
 all additional tame projector denominators. We identify the
 normalized relative return as an exact ratio of critical
 rank-$r$ standard $L$-values, with the omitted twist-place
-factors canceled. A bounded denominator ideal for that ratio
-would suffice without splitting all good eigenspaces. For an auxiliary lift, the reverse
+factors canceled. The denominator ideal of this ratio
+has an exact least determinant cost. Integral trace tests show that
+the existing clearers suffice away from finitely many primes for
+each fixed source. Degree-weighted bounds for congruences in
+fixed untwisted Hecke spaces would suffice at the remaining primes.
+For an auxiliary lift, the reverse
 map factors through a fixed common-adjoint image, and a Fitting
 ideal measures exactly the additional clearing needed by the
 selected columns. A joint-multiplier product formula retains
@@ -1932,7 +1936,7 @@ Thus $K_\infty=0$ in Theorem~\ref{thm:certificate}, with no
 transport estimate at the other archimedean embeddings.
 The scalar height is already
 $-\main+O(faL)$, and the column index is $o(nfaL)$.
-The remaining obligation is a uniform finite estimate
+One sufficient form of the remaining obligation is the uniform finite estimate
 \begin{equation}\label{eq:relative-finite-target}
  \log|\iota\Delta_{\theta_\iota}|_p
  \le(2e_p-2nh_p)\log p+\ell_p,\qquad
@@ -3801,7 +3805,9 @@ using the full-index bound leaves the local exponent
 Using $S_{n,+}+S_{n,-}$ instead subtracts the two sums of the
 smallest $D-n$ Smith exponents; the exact tested quotients may
 improve it further. The required $O(nfaL)$ global bound for
-the positive parts of these residual exponents has not been proved. The existing
+the positive parts of these residual exponents has not been proved.
+Section~\ref{sat-next-section} retains the signed contribution of
+the selected wedge and identifies a smaller quotient discriminant. The existing
 short-column estimates do not supply a bound for the index of
 the fixed map $F_1$, and ordinary coefficient bounds do not
 control the displayed discriminant difference. Finally these
@@ -4536,6 +4542,1252 @@ themselves bound the normalized relative denominator.
 \end{example}
 
 
+
+\section{Integral trace tests and fixed Hecke congruences}
+\label{sec:fixed-trace-cost}
+
+There are two ways to use the denominator ideal of the normalized
+return. Its character fibres give the least cost of a witness for
+the particular twist. A second, uniform construction uses traces
+of the untwisted gluing comparisons. It proves that the existing
+clearers suffice outside finitely many primes for each fixed source.
+The possible additional cost is bounded by congruences in fixed
+untwisted Hecke spaces (Theorem~\ref{fixed-trace-conductor-budget}).
+Estimating their sizes as the source varies is still necessary.
+Throughout this section $x\in X$ denotes a Hecke character in
+subscripts and in sums over $X$; the $x$ in the parameter inequalities
+of Section~1 is the real scale parameter.
+
+
+\subsection{Averaging the finite costs over coefficient places}
+\label{average-finite-section}
+
+The uniform allowances in Theorem~\ref{joint-criterion} are convenient,
+but the product formula uses their degree-weighted average.  This
+distinction matters when a fixed algebraic determinant pays an index:
+its archimedean bound controls an average of valuations, rather than
+the sum over rational primes of the largest valuation above each prime.
+
+\begin{proposition}[An averaged product-formula bound]
+\label{average-finite-criterion}
+Retain the scalar identity $F_\xi=\beta_\xi^n F_1$ and the
+archimedean hypotheses of Theorem~\ref{joint-criterion}.  Choose a
+height witness $u\in\overline{\Q}^{\,\times}$ with allowances
+$\alpha,\lambda_p$ as in the proof of that theorem, and a number
+field $K$ containing $u$ and $F_1$.
+For every finite place $v$ of $K$ above $p$, choose an extension
+$\iota_v:\C\simeq\overline{\Q}_p$ of an embedding belonging to $v$,
+and use its prescribed local twist $\xi_v=\xi_{\iota_v}$.
+Suppose
+\begin{equation}\label{average-finite-local}
+ \log|\iota_v F_{\xi_v}|_p
+ \le (2e_p-2nh_p)\log p+\ell_v.
+\end{equation}
+Here the original $e_p,h_p$ retain their stated hypotheses, while
+the $\ell_v$ may depend on $v$.  Suppose their weighted absolute
+sum is finite, and put
+\[
+ w_v=\frac{[K_v:\Q_p]}{[K:\Q]},\qquad
+ \mathcal L_K=\sum_p\sum_{v\mid p}w_v\ell_v.
+\]
+Then
+\begin{equation}\label{average-finite-result}
+ n\main\le c+B_\infty+2\delta
+       -2n\sum_p h_p\log p+nE_\beta+\mathcal L_K.
+\end{equation}
+In particular it suffices to bound $\mathcal L_K=O(nfaL)$,
+with the required bounds for $B_\infty$ and $E_\beta$.
+Nonnegative local costs are an allowed special case.  No common
+number field for the twists is required.
+\end{proposition}
+\begin{proof}
+At $v$ the scalar identity gives
+\[
+ \log|\iota_v(u^nF_1)|_p
+ \le n\lambda_p\log p+(2e_p-2nh_p)\log p+\ell_v.
+\]
+For each $p$, $\sum_{v\mid p}w_v=1$.  At infinity the normalized
+sum is at most $n\alpha+c+B_\infty$.  Apply the product formula
+to the single nonzero element $u^nF_1\in K$ and sum these
+inequalities with their local-degree weights.  The finite
+valuations of $u^nF_1$ have finite support; the assumed absolute
+summability justifies passage from finite sums to the displayed
+sum.  Use $\sum_p e_p\log p\le\delta$ and
+$\alpha+\sum_p\lambda_p\log p\le-\main+E_\beta$.
+If the family height is an infimum, take a witness within
+$\varepsilon$ of it and let $\varepsilon\downarrow0$, with the
+asserted cost bound available for these witnesses.
+\end{proof}
+
+The extension $\iota_v$ and its local twist occur in both slots
+of the tested determinant, with the conjugate slot evaluated
+through $\iota_v\circ c$ as before.  The proposition changes
+only how the additional costs are summed.  For example, any
+denominator witness gives the nonnegative choice
+\[
+ \ell_v=\log|\det(t_v|V)|_p^{-1},
+ \qquad t_v,t_v\mu_{\xi_v}\in\mathbb B_{p,\iota_v}.
+\]
+One may use the optimal local cost established below.  Its
+degree-weighted sum is sufficient; bounding the maximum over
+all coefficient embeddings above each $p$ is a stronger condition.
+
+\begin{lemma}[The averaged cost of a fixed determinant]
+\label{average-fixed-determinant}
+Let $d\in K^\times$, and normalize $v_p(p)=1$ at every $v\mid p$.
+Define its two finite contributions by
+\[
+ Z_K(d)=\sum_p\sum_{v\mid p}w_v
+              \max(0,v_p(\iota_v d))\log p,\qquad
+ P_K(d)=\sum_p\sum_{v\mid p}w_v
+              \max(0,-v_p(\iota_v d))\log p.
+\]
+They are independent of the chosen extensions and unchanged
+by replacing $K$ with a larger number field.  If
+$\log|\sigma d|\le H$ for every complex embedding, then
+\begin{equation}\label{average-fixed-budget}
+                   Z_K(d)\le H+P_K(d).
+\end{equation}
+In particular, if $d$ is an algebraic integer, then
+$Z_K(d)\le H$.  More generally, if a positive integer $g$
+makes $gd$ an algebraic integer, then $Z_K(d)\le H+\log g$.
+\end{lemma}
+\begin{proof}
+For finite places the logarithmic absolute value of $d$ is
+$-v_p(d)\log p$.  The normalized product formula therefore reads
+\[
+ Z_K(d)-P_K(d)
+   =\frac1{[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                                      \log|\sigma d|.
+\]
+This proves the inequality.  Integrality makes $P_K(d)=0$.
+If $gd$ is integral, then
+$\max(0,-v_p(d))\le v_p(g)$, giving
+$P_K(d)\le\sum_p v_p(g)\log p=\log g$.
+The local-degree formulas for extension of places prove the
+claimed invariance under enlargement of $K$.
+\end{proof}
+
+This lemma does not turn an archimedean bound into an integral
+denominator bound without further input: the finite pole term
+$P_K(d)$ must still be controlled.  It also does not bound the
+sum of the largest valuations over places above each rational
+prime.  The averaged criterion is what permits the determinant
+estimate to enter with no factor equal to the coefficient-field
+degree.
+
+
+\subsection{The exact cost of the denominator ideal}
+\label{denopt-section}
+
+The denominator-ideal criterion can be optimized without paying
+for a full integral splitting of the Hecke characters.  The
+quantity to optimize is attached to the actual normalized global
+function $\mu_\xi=M_\xi^{-1}$, rather than to its individual
+factors.
+
+Let $R$ be a complete discrete valuation ring of characteristic
+zero, with uniformizer $\pi$, fraction field $F$, and finite
+residue field $k$.  We use $v(\pi)=1$.  Let $X$ be a finite set
+of $s$ characters and let
+\[
+ A=R^X,\qquad B\subseteq A,\qquad F B=F^X,
+\]
+where $B$ is a unital $R$-order containing the diagonal copy of
+$R$.  The application is $B=\mathbb B_p$, or $\mathbb T_p$ away
+from the two old primes.  Let $d_x\ge1$ be the multiplicity of
+$x$ on the good source, with $D=\sum_xd_x$.  For an invertible
+tuple $\mu\in(F^\times)^X$, put
+\[
+ I_\mu=\{t\in B:t\mu\in B\}=B\cap\mu^{-1}B,
+ \qquad \mathcal Q_\mu=(B+\mu B)/B.
+\]
+Both $B$ and $I_\mu$ are full $R$-lattices in $F^X$.
+The map $b\mapsto\mu b\bmod B$ identifies
+\begin{equation}\label{denopt-defect-module}
+                   B/I_\mu\simeq\mathcal Q_\mu
+\end{equation}
+as $B$-modules.  In particular $\mathcal Q_\mu$ is finite over
+$R$ and cyclic over $B$.
+
+For each character $x$, define $a_x(\mu)\ge0$ by
+\begin{equation}\label{denopt-coordinate-ideal}
+       \operatorname{pr}_x(I_\mu)=\pi^{a_x(\mu)}R.
+\end{equation}
+This is an image ideal, not the intersection of $I_\mu$ with
+the individual eigenline.  Those two operations need not agree.
+
+\begin{theorem}[One witness attains every character minimum]
+\label{denopt-exact-witness}
+After a finite unramified extension $R'/R$, there is an element
+$t\in I_\mu\otimes_RR'$ satisfying
+\[
+                       v(t_x)=a_x(\mu)\quad(x\in X).
+\]
+It is invertible on the entire good source.  Consequently
+\begin{equation}\label{denopt-optimal-determinant}
+ \min_{\substack{t\in I_\mu\otimes_RR'\\t_x\ne0\ (x\in X)}}
+       v\bigl(\det(t|_V)\bigr)
+                   =\sum_{x\in X}d_xa_x(\mu).
+\end{equation}
+One may take an extension whose residue field has more than
+$s$ elements.  The same linear-form argument works without extension over an infinite
+residue field.
+\end{theorem}
+
+\begin{proof}
+First, denominator ideals commute with this base change:
+\begin{equation}\label{denopt-flat-base-change}
+ (B\cap\mu^{-1}B)\otimes_RR'
+   =(B\otimes_RR')\cap\mu^{-1}(B\otimes_RR')
+                         \quad\hbox{inside }(F')^X.
+\end{equation}
+Indeed, express the intersection as the kernel of the difference
+map from $B\oplus\mu^{-1}B$ to $B+\mu^{-1}B$ and use flatness.
+The image ideals in \eqref{denopt-coordinate-ideal} base-change
+as well.  Because the extension is unramified, the same $\pi$
+is a uniformizer and their exponents are unchanged.
+
+Choose an $R$-basis $b_1,\ldots,b_s$ of $I_\mu$.  For each $x$,
+the linear form
+\[
+ (z_1,\ldots,z_s)\longmapsto
+          \sum_i\overline{\pi^{-a_x(\mu)}b_i(x)}z_i
+\]
+is a nonzero form on $k^s$.  After extending the residue field to
+$k'$ with $|k'|>s$, the union of its $s$ zero hyperplanes has
+at most $s|k'|^{s-1}<|k'|^s$ points.  Choose a vector outside
+this union and lift its coordinates to $R'$.  The corresponding
+integral combination of the $b_i$ has exactly the asserted
+coordinate valuations.  A finite unramified extension with
+this residue field exists because $R$ is complete.
+
+Every other witness has coordinate valuations at least
+$a_x(\mu)$.  Its determinant on $V$ is
+$\prod_x t_x^{d_x}$, so the displayed element attains the
+lower bound in \eqref{denopt-optimal-determinant}.
+\end{proof}
+
+The theorem optimizes the determinant cost in the existing
+denominator-ideal criterion.  It does not assert that this cost
+equals the exact exterior norm of $E_\xi$, which may be smaller.
+No change of basis splitting the integral terminal image has been
+made.
+
+The unramified extension introduces no normalized local cost.
+Its valuation has the same value on $\pi$ and on $p$; the
+multiplicities $d_x$ do not change.  Every integral terminal
+realization of an element of $B$ extends by scalars, and integral
+linear combinations remain integral.  Thus $t$ and $t\mu$ have
+the same required integral realizations over $R'$.  These are
+local auxiliary operators inside the already available
+$\overline{\mathbb Q}_p$.  They need not be chosen as one
+global algebraic family across different coefficient primes.
+In particular no new global rationality or compatibility
+hypothesis is introduced by this extension.
+
+\begin{corollary}[The optimal available local exterior bound]
+\label{denopt-terminal-bound}
+In the setting of
+Corollary~\ref{global-order-enlarged-criterion}, put
+\[
+ \mathfrak c_p(\mu)=\log|\pi|_p^{-1}
+                        \sum_x d_xa_x(\mu).
+\]
+Then the saturated terminal image satisfies
+\[
+              \|\textstyle\bigwedge^n E_\xi\|_p
+                                      \le e^{\mathfrak c_p(\mu_\xi)}.
+\]
+A uniform bound
+$\sum_p\mathfrak c_p(\mu_{\theta_\iota})=O(nfaL)$
+therefore gives the required finite estimate.  This is the
+smallest determinant allowance obtainable from this particular
+order's denominator ideal, after harmless local coefficient
+extension.
+\end{corollary}
+
+\paragraph{Character fibres and the congruence defect.}
+\label{denopt-fibres}
+
+Write $R_x$ for $R$ as a $B$-module through evaluation at $x$,
+and let $P_x=\ker(B\to R_x)$.
+
+\begin{proposition}[A cyclic Fitting module gives the exact cost]
+\label{denopt-fitting}
+One has
+\begin{align}
+ \operatorname{Fitt}_{B,0}(\mathcal Q_\mu)&=I_\mu,
+                         \label{denopt-fitting-over-order}\\
+ \mathcal Q_\mu\otimes_B R_x
+      &\simeq R/\pi^{a_x(\mu)}R,
+                         \label{denopt-fibre-cyclic}\\
+ \operatorname{Fitt}_{R,0}
+       (\mathcal Q_\mu\otimes_B R_x)
+      &=\pi^{a_x(\mu)}R.
+                         \label{denopt-fibre-fitting}
+\end{align}
+Let $A_V=\bigoplus_{x\in X}R_x^{d_x}$, viewed only as an
+abstract $B$-module.  Then
+\begin{equation}\label{denopt-weighted-fitting}
+ \sum_xd_xa_x(\mu)
+   =\operatorname{length}_R(A_V\otimes_B\mathcal Q_\mu)
+   =v\!\left(\operatorname{Fitt}_{R,0}
+                    (A_V\otimes_B\mathcal Q_\mu)\right).
+\end{equation}
+For the last expression, $v((\pi^e))$ means $e$.
+\end{proposition}
+
+\begin{proof}
+For any finitely generated ideal $I$ in a commutative ring,
+$\operatorname{Fitt}_0(B/I)=I$.  Apply
+\eqref{denopt-defect-module}.  Tensoring gives
+\[
+ (B/I_\mu)\otimes_B R_x
+     =B/(I_\mu+P_x)
+     =R/\operatorname{pr}_x(I_\mu),
+\]
+proving the character formula and its Fitting ideal.  Finally,
+the weighted module is the direct sum of $d_x$ copies of these
+cyclic modules.  Both its length and the valuation of its
+zeroth Fitting ideal are their summed lengths.
+\end{proof}
+
+The use of $A_V$ in this formula is not an assertion that the
+actual integral terminal lattice is a direct sum of character
+lattices.  It simply records the known multiplicities in the
+determinant of a scalar operator.  The integral transfer is still
+performed through $B$ before restricting to the actual image.
+
+There is an exact separation between eigenvalue poles and the
+remaining congruence effect.  Put
+\[
+ b_x(\mu)=\max(0,-v(\mu_x)).
+\]
+The coordinate map $B+\mu B\to R+\mu_xR$ induces a surjection
+\begin{equation}\label{denopt-pole-sequence}
+ \mathcal Q_\mu\otimes_B R_x
+       \longrightarrow (R+\mu_xR)/R
+       \simeq R/\pi^{b_x(\mu)}R.
+\end{equation}
+Indeed the class of $\mu$ maps to the generator $\mu_x\bmod R$;
+the target has $B$-action through $x$, so the map factors through
+the displayed tensor product.  Its kernel $\mathcal K_{\mu,x}$
+has length
+\begin{equation}\label{denopt-specific-defect}
+ \delta_x(\mu):=\operatorname{length}_R\mathcal K_{\mu,x}
+                         =a_x(\mu)-b_x(\mu)\ge0.
+\end{equation}
+Thus the optimal determinant allowance is exactly the weighted
+sum of the actual eigenvalue poles and these $\mu$-specific
+congruence defects.  A bound for the former alone does not
+control the latter.
+
+\paragraph{A two-character calculation.}
+Let
+\[
+ B_h=\{(u,v)\in R^2:u-v\in\pi^hR\},\qquad
+ \mu=(1,1+\pi^k),\qquad 1\le k<h.
+\]
+Both eigenvalues are units.  The two congruences for $t$ and
+$t\mu$ give
+\[
+ I_\mu=B_h\cap\pi^{h-k}R^2,
+ \qquad a_1(\mu)=a_2(\mu)=h-k.
+\]
+This ideal is generally not $\pi^{h-k}B_h$.  The optimal cost
+is $(d_1+d_2)(h-k)$, entirely from the congruence defect.
+It decreases with the congruence of the two relative values and
+is zero once $\mu\in B_h$, although the original order still
+has congruence depth $h$.  This calculation illustrates why the
+relevant cost is not the full spectral splitting cost.
+
+\paragraph{Cancellation in the full product.}
+\label{denopt-products}
+
+\begin{proposition}[Product bounds and exact invariances]
+\label{denopt-product-bound}
+For invertible tuples $\mu,\nu$ one has
+\begin{equation}\label{denopt-ideal-product}
+ I_\mu I_\nu\subseteq I_{\mu\nu},\qquad
+ a_x(\mu\nu)\le a_x(\mu)+a_x(\nu).
+\end{equation}
+Consequently the optimal weighted cost is subadditive under
+products.  Moreover
+\[
+ I_{\mu+b}=I_\mu\quad(b\in B),\qquad
+ I_{u\mu}=I_\mu\quad(u\in B^\times),
+\]
+where the first formula uses the same definition even if some
+coordinates of $\mu+b$ vanish.
+\end{proposition}
+
+\begin{proof}
+For $s\in I_\mu$ and $t\in I_\nu$,
+$st\in B$ and $(\mu\nu)st=(\mu s)(\nu t)\in B$.
+Evaluation sends a product of ideals to the product of the
+evaluation ideals, giving the exponent inequality.  The other
+identities follow respectively because $bt\in B$ for every
+$t\in B$, and because multiplication by a unit of $B$ preserves
+$B$ in both directions.
+\end{proof}
+
+Apply the proposition to
+\[
+ \mu_\xi=\prod_{j=1}^m\mu_{j,\xi},\qquad
+ \mu_{j,\xi}=M_{j,\xi}^{-1}.
+\]
+The sum of individual costs is a sufficient upper bound, not
+the quantity that must be paid.  Strict cancellation can be
+arbitrarily large: in the preceding two-character example,
+both $\mu$ and $\mu^{-1}$ have exponents $h-k$ at both
+characters, whereas $I_{\mu\mu^{-1}}=I_1=B_h$ has cost zero.
+The normalized global problem should therefore use
+$\mathcal Q_{\mu_\xi}$ directly.  Since $1\in B$,
+$I_{\mu_\xi}=I_{\mu_\xi-1}$ also holds exactly.
+
+\paragraph{An effective matrix calculation.}
+Choose an $R$-basis of $B$ and let $S\in M_s(R)$ be the
+matrix of its columns in $F^X$.  Put
+\[
+ T=S^{-1}\operatorname{diag}(\mu_x)S.
+\]
+Choose $q\ge0$ with $N=\pi^qT$ integral, and write a Smith
+decomposition
+\[
+ N=U\operatorname{diag}(\pi^{e_1},\ldots,\pi^{e_s})W,
+          \qquad U,W\in\mathrm{GL}_s(R),\quad e_i\ge0.
+\]
+Then a basis matrix of $I_\mu$ in $F^X$ is
+\begin{equation}\label{denopt-smith-computation}
+ P=S W^{-1}
+       \operatorname{diag}(\pi^{\max(q-e_i,0)}),
+ \qquad
+ a_x(\mu)=\min_i v(P_{x i}).
+\end{equation}
+Indeed $Sz\in I_\mu$ if and only if $z\in R^s$ and
+$Nz\in\pi^qR^s$, which is precisely the condition represented
+by these columns.  This procedure computes the particular
+denominator ideal.  It does not replace its cost by the
+denominator of $S^{-1}$ or by a sum of spectral-projector costs.
+
+
+
+\begin{lemma}[The integral source order survives finite omission]
+\label{denopt-finite-omission-order}
+Fix a coefficient prime $p$.  In the integral source spherical
+order, delete any further finite set of good split Hecke places
+away from $p$.  The resulting order is unchanged.  This includes
+the generators given by inverse determinant coefficients.
+Consequently the order $\mathbb B_p$ may be fixed independently
+of the selected twist modulus.
+\end{lemma}
+
+\begin{proof}
+Use the fixed integral good-source model on $W_m$, and work over
+a sufficiently large complete coefficient valuation ring $R$.
+Let $T_S$ be the $R$-algebra generated by the eligible spherical
+operators outside the enlarged finite excluded set $S$.
+Lemma~\ref{lem:split-recovery} identifies its distinct
+characteristic-zero characters with the original source set.
+It is finite over $R$ as a submodule of the endomorphisms of
+the fixed finite free lattice.  Its generic fibre is reduced,
+since the spherical family is commuting and adjoint-stable.
+The finite closed algebra lemma in \source, \S17 therefore applies
+to this generated order itself.
+
+The raw source Galois representations have the prescribed
+Frobenius polynomials outside $S$.  All common normalizing
+factors there are units at $p$.  Omitting finitely many places
+does not change the density of the good split Frobenius
+classes.  The closedness argument of
+the global-coefficient theorem there consequently puts every
+raw characteristic-coefficient tuple at every Galois element
+$g$ in $T_S$.
+
+Now let $w\nmid p$ be one of the deleted good places and let
+$\phi_w$ be its geometric Frobenius.  Its spherical polynomial
+coefficients are the raw characteristic-coefficient tuples
+of $R_x(\phi_w)$ multiplied by the prescribed common unit
+normalizers.  They therefore belong to $T_S$.
+For the inverse determinant coefficient use the theorem also
+at $\phi_w^{-1}$:
+\[
+       \det R_x(\phi_w^{-1})
+                       =\det R_x(\phi_w)^{-1}.
+\]
+The inverse spherical leading coefficient is this tuple times
+the inverse common normalizing unit.  Hence it belongs to
+$T_S$ as well.  Thus all the omitted generators return, proving
+equality with the original order.  If a finite coefficient
+extension was used for the attached representations, membership
+of an original tuple descends by faithful flatness.
+
+The good type projectors and the integer $c$ defining
+$\mathbb B_p=\mathbb T_p[cq_a]$ are fixed source data.  Only a
+further finite exclusion of good split places depends on the
+twist modulus, and this does not change $\mathbb T_p$.
+\end{proof}
+
+
+\subsection{Integral traces of the normalized critical values}
+\label{critical-integrality-section}
+
+Fix an auxiliary first-lift index $j$ and suppress it when convenient.
+Write $V=\bigoplus_{x\in X}V_x$ for the common good source,
+$d_x=\dim V_x$, and $\sum_xd_x=D$. For the actual compressed
+comparison pulled back to $V$, the proved identity is
+\[
+                 C_\xi=\mu_\xi C_1.
+\]
+The factor $\mu_\xi$ is scalar on each $V_x$; neither $C_1$
+nor $C_\xi$ is asserted to preserve those subspaces. For an
+allowed embedding $\iota$ above $p$, the source's Ribet theorem
+supplies $\lambda_\xi\in\mathbb B_p$ and an integral operator
+on the saturated true lift lattice whose pullback is
+$\lambda_\xi C_\xi$. Here $\mathbb B_p$ is the transferable
+order of Section~\ref{global-order-good-types}.
+
+\begin{lemma}[The enlarged order also acts on each actual auxiliary target]
+\label{critical-integrality-auxiliary-action}
+Every $b\in\mathbb B_p$ has an integral realization on the
+actual auxiliary first-lift form space whose restriction to
+$Z_\xi=\im u_\xi$ corresponds to $b$. Thus it preserves the
+saturated true image lattice $L_\xi$ at $\iota$.
+\end{lemma}
+\begin{proof}
+The one-arrow split polynomial identity gives the integral
+realizations of the eligible spherical generators exactly as
+in the proof of Corollary~\ref{new-order-tower}.
+For the additional generator $cq_a$, use the actual auxiliary
+finite-group action, not a level statement about the terminal
+tower. The descent level at an old chosen place fixes the
+$r$ marked basis vectors pointwise modulo that place.
+Conjugation by $\operatorname{diag}(g,I_t)$ normalizes this
+subgroup. At twist places the chosen action is the identity.
+The level character is preserved, and the normalizing tame
+factor is a root of unity. Consequently this action preserves
+the integral class-coordinate lattice at every coefficient
+prime, including an old prime.
+
+These are precisely the normalizer and character identities in
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/AuxiliaryPair.lean}
+{\texttt{AuxiliaryPair}, definitions \texttt{FormV},
+\texttt{chosenGLRep}, and \texttt{formAction}}.
+The covariance theorem in \source, \S24, identifies its action
+through $u_\xi$ with the source finite-group action. The same
+integral character sum for $ce_a$ used in
+Lemma~\ref{global-order-type-transfer} therefore realizes $cq_a$
+on this auxiliary target. Products and sums give every $b$.
+Preservation of the true image and of the ambient coordinate
+lattice implies preservation of their intersection $L_\xi$.
+\end{proof}
+
+\paragraph{An algebraic period from traces of the fixed compression.}
+
+Let $e_x$ denote the joint spherical projector on the source and put
+\begin{equation}\label{critical-integrality-c-definition}
+                  c_j(x)=\tr_V(e_xC_{j,1}).
+\end{equation}
+This trace is taken on the whole source. Equivalently it is
+the trace of the diagonal block $V_x\to V_x$ of $C_{j,1}$;
+no invariance of $V_x$ under $C_{j,1}$ is required.
+
+\begin{lemma}[Algebraicity and the characterwise archimedean bound]
+\label{critical-integrality-c-bound}
+Each $c_j(x)$ is a positive nonzero algebraic number. If
+$\tau_j$ is the source's tested bound
+\[
+ \|P_{Z_{j,1}}T_{j,1}z\|_\sigma
+             \le e^{\tau_j}\|z\|_\sigma
+                    \quad(z\in Z_{j,1}),
+\]
+valid for every automorphism $\sigma$ of $\C$, then
+\begin{equation}\label{critical-integrality-characterwise-bound}
+                     |\sigma c_j(x)|\le d_xe^{\tau_j}.
+\end{equation}
+In particular $\tau_j=O(fmbL)$ at the constructed scales.
+\end{lemma}
+\begin{proof}
+Use the algebraic ambient maps of
+Lemma~\ref{lem:gluing-algebraic}. With
+$A_1=P_{W_1}G_1$ and $\kappa=g_*h_j^2$, the algebraic
+endomorphism $\mathcal C_1=\kappa A_1A_1^*$ preserves $Z_1$
+and restricts there to $P_{Z_1}T_1|_{Z_1}$.
+Let $E_x$ be the ambient full joint spherical projector
+corresponding to the lifted source character $x$. A finite
+family of spherical Hecke operators separates the finitely
+many ambient characters, so $E_x$ is algebraic by finite
+interpolation in the algebraic Hecke matrices. Division by the fixed theta factor in the
+split transfer identity recovers the source character, so
+distinct source characters have distinct lifted characters.
+Thus $E_x$ preserves $Z_1$ and restricts there to the
+transport of $e_x$.
+
+The algebraic ambient endomorphism $E_x\mathcal C_1$
+therefore preserves $Z_1$, and its trace on that invariant
+subspace equals $c_j(x)$. Every characteristic root of the
+restriction is a root of the ambient algebraic characteristic
+polynomial. Their sum is algebraic. This reasoning does not
+choose an algebraic basis of $Z_1$ or assert that $Z_1$ is
+defined over $\overline{\Q}$.
+
+At the original embedding the compression on $Z_1$ is
+positive definite. Since $E_x|_{Z_1}$ is an orthogonal
+projector of positive rank $d_x$, the trace of its diagonal
+compression is strictly positive.
+
+For another $\sigma$, use the source's semilinear pairing
+$B_\sigma$ from the conjugate contraction lemma in \source, \S21.3.
+The full spherical family commutes and is closed under the
+$B_\sigma$ adjoints described there. Hence its joint
+eigenspaces are mutually $B_\sigma$-orthogonal, and $E_x$
+is a contraction for $\|\cdot\|_\sigma$. The tested inequality
+in the statement now bounds $E_xC_1$ on the transported true
+image by $e^{\tau_j}$. Its rank is at most $d_x$.
+After applying $\sigma$, the modulus of its trace is at most
+its rank times its operator norm, proving
+\eqref{critical-integrality-characterwise-bound}.
+This uses the proved tested estimate for $P_{Z_1}T_1$;
+it does not identify $\sigma(P_{Z_1})$ with an ordinary
+orthogonal projector.
+\end{proof}
+
+The fixed algebraic scalar
+\[
+                    \mathfrak C_j=\prod_{x\in X}c_j(x)^{d_x}
+\]
+therefore satisfies the precise estimate
+\begin{equation}\label{critical-integrality-period-height}
+ \log|\sigma\mathfrak C_j|
+          \le D\tau_j+\sum_xd_x\log d_x.
+\end{equation}
+The multiplicity term can be absorbed at the actual scales,
+but this requires the following dimension bound. The definite class estimate (\texttt{short37-class-count} in \source) gives at most $e^{x^{30}}$ classes.
+The rank-$r$ Harish--Chandra parameters have absolute values
+at most $2b$ eventually. The compact Weyl dimension formula
+then gives
+\[
+ \log D\le x^{30}+\frac{fr(r-1)}2\log(4b)\le2x^{30}
+\]
+eventually, using $f\le x^{13}$, $r\le x^6$, and
+$L\le x^{1/100}$. Thus
+\[
+ m\sum_xd_x\log d_x\le mD\log D
+       \le4Dx^{30+1/2}=o(nfaL),
+\]
+since $D\le2n$ and $b$ dominates every fixed power of $x$.
+Together with $m^2\le4x$, this proves
+\[
+       \log^+\left|\sigma\prod_{j=1}^m\mathfrak C_j\right|
+                                      =O(nfaL).
+\]
+This is an archimedean bound for a fixed multiplier. It is not
+an integrality or primitivity statement for the individual
+$c_j(x)$.
+
+\paragraph{An actual trace-dual inclusion.}
+
+Fix a sufficiently large finite local coefficient field $F$,
+with valuation ring $R$, containing the images of all data
+below. Put $\mathbb B=\mathbb B_p\subset F^X$ and define its
+\emph{canonical trace dual} by
+\[
+ \mathbb B^\vee
+     =\{h\in F^X:\tau(hb)\in R\text{ for every }b\in\mathbb B\},
+ \qquad \tau(h)=\sum_{x\in X}h(x).
+\]
+The trace here has no multiplicities. Those multiplicities
+are already included in $c_j(x)$ by
+\eqref{critical-integrality-c-definition}.
+
+\begin{proposition}[The existing Ribet arithmetic supplies a dual-order value]
+\label{critical-integrality-trace-dual}
+Let $\xi$ be the allowed selected twist for $\iota$, and let
+$\lambda_{j,\xi}\in\mathbb B$ be the actual pulled-back
+Ribet clearer. Then
+\begin{equation}\label{critical-integrality-dual-inclusion}
+ h_{j,\xi}:=
+       \lambda_{j,\xi}\,\iota(\mu_{j,\xi})\,\iota(c_j)
+                              \in\mathbb B^\vee.
+\end{equation}
+In terms of the exact critical values this is the tuple
+\[
+ h_{j,\xi}(x)=\lambda_{j,\xi}(x)\,
+    \iota\!\left(
+       \rho_{j,\xi}q_Q^{-rt}
+       \frac{L_{j,1}(x)c_j(x)}{L_{j,\xi}(x)}\right).
+\]
+No common identification of the integral lattices for different
+twists is used.
+\end{proposition}
+\begin{proof}
+The source's comparison and Ribet theorems say that
+$\Lambda_{j,\xi}P_{Z_\xi}T_\xi|_{Z_\xi}$ preserves the
+saturated lattice $L_\xi$. Lemma
+\ref{critical-integrality-auxiliary-action} gives an integral
+realization of any $b\in\mathbb B$ on that same lattice.
+The trace of their product is therefore integral. Transport
+the trace to the common source over the fraction field,
+reading its complex operator identities through $\iota$.
+Its value is
+\[
+ \tr_V(b\lambda_{j,\xi}C_{j,\xi})
+   =\tr_V(b\lambda_{j,\xi}\mu_{j,\xi}C_{j,1})
+   =\sum_x b(x)\lambda_{j,\xi}(x)
+                         \iota(\mu_{j,\xi}(x)c_j(x)),
+\]
+where $\iota$ is suppressed on the operators in the two
+traces.
+The last equality is the trace of the diagonal blocks and
+does not commute $C_{j,1}$ past the scalar tuples. Applying
+these integral trace tests gives exactly
+$h_{j,\xi}\in\mathbb B^\vee$.
+\end{proof}
+
+This conclusion is stronger than a collection of unrelated
+pointwise valuations: it gives one integral functional on
+the whole source order. It is still a statement in its dual
+module, which need not be the order itself.
+
+
+For example, if a generator of the trace dual is known,
+$B^\vee=\omega B$, then $\lambda_{j,\xi}\mu_{j,\xi}c_j/\omega\in B$.
+A witness $t=\lambda_{j,\xi}c_j/\omega$ still needs both its own
+membership in $B$ and a determinant bound. A principal trace dual
+alone does not supply either assertion.
+
+
+\subsection{A sufficient budget in fixed untwisted Hecke orders}
+\label{fixed-trace-section}
+
+Let $K$ contain the eigenvalue fields of the fixed source and
+untwisted auxiliary Hecke modules and all $c_j(x)$ from
+\eqref{critical-integrality-c-definition}.  Such a finite number field is
+obtained by splitting the finite Hecke images on the definite
+class-coordinate models over their common coefficient number field.
+For a place $v\mid p$ let $R=\mathcal O_{K_v}$, $F=K_v$,
+$v_\pi(\pi)=1$, $e_v=v_\pi(p)$, and $B=\mathbb B_{p,v}\subseteq R^X$.
+The finite-omission lemma makes $B$ independent of the twist modulus.
+Write $e_x$ for the coordinate idempotent in $F^X$, and define
+the source axis depth $s_{x,v}$ by
+\[
+                    B\cap F e_x=\pi^{s_{x,v}}R e_x.
+\]
+For the full untwisted $j$th auxiliary target, let $Y_{j,p}$ be the
+distinct joint characters of the eligible spherical operators
+away from $p$ on that target. Use the full ambient eigenspaces
+for this family; no identification of ambient eigenspaces after
+varying $p$ is needed. Let $B^{\rm amb}_{j,v}\subseteq R^{Y_{j,p}}$
+be the order it generates. Its generic fibre is the split character
+algebra, by separation of the distinct characters of this very
+family. The lifted character of $x$ is denoted $y_j(x)$; the
+split transfer polynomial recovers $x$ from it by
+Lemma~\ref{denopt-finite-omission-order}. In particular the
+corresponding ambient projector restricts to $e_x$ on the true
+image. Let $s^{\rm amb}_{j,x,v}$ be its axis depth in
+$B^{\rm amb}_{j,v}$. These depths do not count multiplicities.
+
+For fixed integral data, the following residual module is independent
+of every locally selected twist.  Products of fractional $B$-modules
+mean $R$-spans of products, not intersections.  Put
+\[
+ C_x=\prod_{j=1}^m c_j(x),\quad C=(C_x)_x,\quad
+ U=(B^\vee)^m,\quad
+ \mathcal D_{\rm tr}=(B+C^{-1}U)/B,\quad
+ \mathcal K=\operatorname{Ann}_B(\mathcal D_{\rm tr}).
+\]
+Here the fixed algebraic tuples are read through $v$.  All assertions
+remain valid after further finite local scalar extension.  For the
+chosen twist, set $\lambda=\prod_j\lambda_{j,\xi}$ and use the actual
+global $\mu=\mu_\xi=\prod_j\mu_{j,\xi}$.  Proposition
+\ref{critical-integrality-trace-dual} gives $\lambda\mu C\in U$,
+and hence a natural injection
+\begin{equation}\label{fixed-trace-module-inclusion}
+      \mathcal Q_{\lambda\mu}=(B+\lambda\mu B)/B
+                       \;\hookrightarrow\;\mathcal D_{\rm tr}.
+\end{equation}
+In particular $\mathcal K=\{a\in B:aC^{-1}U\subseteq B\}$ is a
+universal conversion ideal: $a\lambda,(a\lambda)\mu\in B$ for
+$a\in\mathcal K$.  It may be strictly smaller than the optimal
+correction ideal $I_{\lambda\mu}$ for this particular twist.
+
+\begin{corollary}[Exact support and a fixed finite exceptional set]
+\label{fixed-trace-support}
+The universal additional cost is zero at $v$ exactly when
+$\mathcal D_{\rm tr}=0$, equivalently $C^{-1}U\subseteq B$.
+The support of the actual residual module is contained in this
+fixed support.  For a fixed datum it is empty outside finitely
+many rational primes, independently of the selected twists.
+\end{corollary}
+\begin{proof}
+If $\mathcal D_{\rm tr}=0$, use $a=1$. Conversely, a zero-cost
+converter is coordinatewise a unit, since $B\subseteq R^X$ and
+all $d_x>0$. Its inverse is in $B$ by Cayley--Hamilton applied
+to multiplication on $F^X$: the constant coefficient is a unit.
+Thus its membership in $\mathcal K$ implies $\mathcal K=B$.
+The same conclusion descends faithfully if the optimum was attained
+after unramified extension.  Inclusion \eqref{fixed-trace-module-inclusion}
+proves the support assertion for the actual residual module.
+
+Choose finitely many fixed spherical expressions whose source
+evaluation columns form a $K$-basis of $K^X$. Outside the rational
+primes under their supporting Hecke places, their coefficient
+denominators, and the zeros or poles of their evaluation determinant,
+the columns form an integral basis of $R^X$.  If a twist omits one
+of their supporting places, finite-omission invariance still puts
+the column in $B$. Thus $B=B^\vee=R^X$ there. Exclude also the
+finitely many primes under zeros or poles of the fixed $C_x$.
+Then $C^{-1}U=R^X$ and there is no additional cost.  This argument
+uses only the total $C$; its factors need not be individually units.
+\end{proof}
+
+\begin{lemma}[Pole bounds from the fixed untwisted targets]
+\label{fixed-trace-poles}
+Let $H=|G_M|$. Then at every $v\mid p$ and every $x$,
+\[
+        \max(0,-v_\pi(c_j(x)))\le v_\pi(H)+s^{\rm amb}_{j,x,v}.
+\]
+\end{lemma}
+\begin{proof}
+Write $E_y$ for the ambient full spherical projector with
+$y=y_j(x)$, and $W=\operatorname{im} e_0\cap\ker H_w(X_*)$ for
+the untwisted false-lift test space; take an eligible $w\nmid p$.
+Here $e_0$ acts by the actual original good-type projector on the
+auxiliary target.  The two defining orthogonal projections commute.
+The full spherical polynomial at the lift root vanishes on $y$, so
+$E_yP_W=E_y e_0$.  For every $z$ in the true image $Z\subset W$,
+false-lift orthogonality gives $P_ZT_1z=P_WT_1z$. Consequently
+\[
+          E_yP_ZT_1z=E_y e_0 T_1z\qquad(z\in Z).
+\]
+The left side preserves $Z$ and has trace $c_j(x)$ there. On the
+right, $T_1$ is integral at every prime by the untwisted gluing
+theorem, $H e_0$ is integral by the finite-group character formula,
+and $\pi^{s^{\rm amb}_{j,x,v}}E_y$ is integral by the ambient axis
+definition. Their product restricts integrally to the saturated
+image lattice, after a finite coefficient extension if necessary.
+Its trace on $Z$ is $H\pi^{s^{\rm amb}_{j,x,v}}c_j(x)$.  No
+denominator for $P_Z$, algebraic basis of $Z$, or further factor
+$d_x$ in the pole exponent has been used.
+\end{proof}
+
+\begin{theorem}[A fixed congruence-depth budget suffices]
+\label{fixed-trace-conductor-budget}
+Let $k_{x,v}=v_\pi(\operatorname{pr}_x\mathcal K)$ and
+$b_{x,v}=\max(0,ms_{x,v}+v_\pi(C_x))$. Then
+\begin{equation}\label{fixed-trace-axis-bracket}
+                       b_{x,v}\le k_{x,v}\le s_{x,v}+b_{x,v}.
+\end{equation}
+With $w_v=[K_v:\Q_p]/[K:\Q]$, it is sufficient to prove
+\begin{equation}\label{fixed-trace-depth-budget}
+ \sum_p\sum_{v\mid p}\frac{w_v\log p}{e_v}
+    \sum_x d_x\left((m+1)s_{x,v}+
+                      \sum_{j=1}^m s^{\rm amb}_{j,x,v}\right)
+                  =O(nfaL).
+\end{equation}
+This condition involves only fixed untwisted Hecke orders. It is a
+sufficient quantitative condition, not a bound proved here.
+\end{theorem}
+\begin{proof}
+Under the canonical trace pairing, $(B^\vee)^\vee=B$. Dualizing
+the projection of $B^\vee$ to one coordinate therefore gives
+$\operatorname{pr}_x(B^\vee)=\pi^{-s_{x,v}}R$, and multiplication
+of projected fractional ideals gives $\operatorname{pr}_x(U)=
+\pi^{-ms_{x,v}}R$.  Necessity in \eqref{fixed-trace-axis-bracket}
+follows from coordinatewise integrality of $a$ and $aC^{-1}U$.
+For sufficiency, the single-axis tuple
+$\pi^{s_{x,v}+b_{x,v}}e_x$ belongs to $B$ and its product with
+$C^{-1}U$ lies in $\pi^{s_{x,v}}Re_x\subseteq B$.  Thus it lies
+in $\mathcal K$.  By Theorem~\ref{denopt-exact-witness}, one
+converter attains all projected minima after unramified extension.
+Its additional weighted local determinant exponent is at most
+\[
+       (m+1)\sum_x d_xs_{x,v}+
+                         \sum_xd_x\max(0,v_\pi(C_x)).
+\]
+
+Average the last term over $v$ with weight $w_v\log p/e_v$.
+For each $x$, Lemma~\ref{average-fixed-determinant} bounds the
+positive contribution by the normalized archimedean logarithm
+plus the negative finite contribution. The trace bound gives
+$\log|\sigma C_x|\le \sum_j\tau_j+m\log d_x$ for every $\sigma$;
+its sum weighted by $d_x$ is $O(nfaL)$ at the recorded scales.
+Lemma~\ref{fixed-trace-poles} bounds the negative finite part by
+the displayed ambient depths and $mD\log H$.  Since $H\mid g_*$,
+$\log g_*\le x^{38}$, $D\le2n$, $m\le2\sqrt x$, and $a=xb$,
+the latter is $o(nfaL)$. Add the existing $O(nfaL)$ Ribet cost
+for $\lambda$. Equation~\eqref{fixed-trace-depth-budget} now
+gives the required total in Proposition~\ref{average-finite-criterion}.
+
+Upon enlarging $K$, the fixed orders extend by scalars. Axis
+intersections commute with flat base change, as kernels of the
+projections onto the other coordinates.  Hence every axis depth
+divided by $e_v$ is unchanged above $v$; local-degree weights
+sum to the old weight. Thus the quantity in
+\eqref{fixed-trace-depth-budget} is independent of the common
+coefficient-field enlargement, including one used for a height
+witness.  The averaging does not replace valuations by their
+largest value above a rational prime.
+\end{proof}
+
+
+\paragraph{Separating just the zero root at one split place.}
+Fix the untwisted auxiliary lift $j$, put $Z=\im u_1$, and let
+$H=|G_M|$, so that $He_0$ is integral. At a good split place $w$
+off the fixed level and datum support let $A_w=H_w(X_{*,w})$ and
+$W_w=\im e_0\cap\ker A_w$. On $\im e_0$ form the squarefree polynomial
+\[
+ Q_w(T)=\prod_{a\ne0}(T-a),\qquad d_w=Q_w(0)\ne0,
+\]
+where $a$ runs over the \emph{distinct} nonzero eigenvalues of $A_w$
+on that sector (empty product $1$). Fix a coefficient place above $p$
+with $w\nmid p$, and use a splitting DVR $R$ with $v(\pi)=1$.
+The coefficients of $A_w$ are integral on the forms lattice: in the
+notation of Lemma~\ref{new-order-arrow},
+$X_{*,w}=(q_w^{t-1}b_W)^{-1}$ is a $p$-adic unit, and the spherical
+coefficients act integrally. In particular $Q_w\in R[T]$.
+
+\begin{proposition}[One root and one source projector]
+\label{single-root-conductor}
+Let $\sigma_x$ suffice to realize $\pi^{\sigma_x}e_x$ integrally
+through $u_1$ on the ambient auxiliary lattice, where $e_x$ is the
+source projector onto the joint character $x$. One may use its
+depth in the transferable source order. Write
+$c_j(x)=\tr_Z(e_x^Z C_1^{\rm im})$, with $e_x^Z=u_1e_xu_1^{-1}$.
+Then
+\[
+ -v(c_j(x))\le v(H)+\sigma_x+v(d_w).
+\]
+\end{proposition}
+\begin{proof}
+The good projector commutes with $A_w$, which is normal; thus
+$P_{W_w}=e_0Q_w(A_w)/d_w$ by spectral decomposition. In particular
+$Hd_wP_{W_w}$ is integral. The gluing comparison in \source,
+``Contraction of the orthogonal projection in each conjugate norm,''
+gives $Z\subset W_w$ and $T_1Z\perp W_w\cap Z^\perp$. Therefore
+$P_{W_w}T_1|_Z=P_ZT_1|_Z=C_1^{\rm im}$. Let $S_x$ be an integral
+ambient realization of $\pi^{\sigma_x}e_x$. As $T_1$ is integral,
+the product $S_x(Hd_wP_{W_w})T_1$ is integral. On $Z$ it equals
+$H d_w\pi^{\sigma_x}e_x^Z C_1^{\rm im}$: the source projector is
+applied only after the tested vector has returned to $Z$. The product
+thus preserves the saturated local lattice in $Z$; its restriction
+has integral trace. This gives the stated valuation bound.
+\end{proof}
+
+The polynomial cost is explicit: the ideal of $f(0)$ for
+$f\in R[T]$ vanishing at every listed nonzero eigenvalue is
+$(d_w)$. Indeed division by the monic $Q_w$ leaves a remainder of
+degree less than the number of its distinct roots, so the remainder
+vanishes. Thus $d_w$ is, up to sign, $\operatorname{Res}(T,Q_w)$.
+This is an exact polynomial-separation ideal; the lattice operator
+may admit a cheaper clearer. Choose two fixed good split places of
+distinct residue characteristics and minimize $v(d_w)$ over those
+away from $p$. The resulting cost has finite support in a fixed
+coefficient field, but its total logarithmic size is not bounded here.
+One may also take the minimum with the earlier ambient-character
+projector bound. The one-root alternative need not be smaller.
+
+
+\paragraph{Several places can eliminate a common denominator.}
+Let $\mathcal W$ be a nonempty finite set of such places away from $p$.
+On $\im e_0$, decompose the commuting normal $A_w$, $w\in\mathcal W$,
+into their joint eigenspaces. Write $a=(a_w)_{w\in\mathcal W}$ for a
+distinct joint eigenvalue tuple, with entries in a common splitting
+valuation ring $R$. Keep only the tuples in
+\[
+  \mathcal H=\{a:a_w\ne0\text{ for all }w\in\mathcal W\}.
+\]
+For $f\in R[(T_w)_{w\in\mathcal W}]$ put
+\[
+ \mathfrak j_{\mathcal W}
+ =\{ f(0): f(a)=0\text{ for every }a\in\mathcal H\}\subseteq R,
+ \qquad q_{\mathcal W}=v_\pi(\mathfrak j_{\mathcal W}).
+\]
+This is a nonzero ideal. If $\mathcal H$ is empty, it is $R$.
+
+\begin{proposition}[A joint test on the gluing image]
+\label{fixed-joint-root-test}
+For the actual untwisted first lift, one may use
+\[
+   \max(0,-v_\pi(c_j(x)))
+       \le v_\pi(H)+s_{x,v}+q_{\mathcal W}
+\]
+in the proof of Theorem~\ref{fixed-trace-conductor-budget}. The exponent
+$q_{\mathcal W}$ vanishes exactly when every $a\in\mathcal H$ has a
+coordinate that is a unit of $R$. More generally, if $u_a=\min_w v_\pi(a_w)$,
+then
+\[
+  \max_{a\in\mathcal H}u_a
+  \ \le\ q_{\mathcal W}\ \le\
+  \min\!\left(\sum_{a\in\mathcal H}u_a,\;
+              \min_{w\in\mathcal W}v_\pi(d_w)\right),
+\]
+where the empty maximum on the left is zero.
+\end{proposition}
+\begin{proof}
+Put $z' = e_0 T_1 z$ for $z\in Z$. For each $w$ the projection of
+$z'$ onto the zero eigenspace of $A_w$ in $\im e_0$ is
+$P_{W_w}T_1z=C_1^{\rm im}z$, which belongs to $Z$ and therefore
+has joint tuple zero. Project this equality to any joint character.
+The joint-zero component of $z'$ is $C_1^{\rm im}z$. Every
+other component with at least one zero coordinate vanishes.
+Consequently $f(A)z'=f(0)C_1^{\rm im}z$ if $f$ vanishes on
+$\mathcal H$. Choose $f(0)$ generating the ideal in the statement.
+As before the integral realization of $\pi^{s_{x,v}}e_x$, applied
+after $Hf(A)e_0T_1$, yields the pole bound by taking the trace on $Z$.
+
+For each $a$, the difference $f(0)-f(a)$ lies in the ideal of its
+coordinates. This gives the lower bound. Conversely choose $w(a)$
+attaining $u_a$. The polynomial $\prod_{a\in\mathcal H}
+(a_{w(a)}-T_{w(a)})$ vanishes on $\mathcal H$ and its value at zero
+has valuation $\sum_a u_a$. Each $Q_w(T_w)$ is another admissible
+polynomial. This proves the upper bounds and the unit criterion.
+\end{proof}
+
+For example, the two tuples $(\pi,1)$ and $(1,\pi)$ each contribute
+a nonunit factor to one of the separate one-place tests. Together
+they are killed by $(1-T_1)(1-T_2)$, whose constant coefficient is
+one. This illustrates the criterion; it is not a numerical
+calculation in the automorphic family. The ideal is optimal for
+polynomials required to vanish on the listed tuples. Further
+components may vanish on $e_0T_1Z$ itself, so the actual tested
+denominator may be smaller still.
+
+The exact exponent is also computable without finding a polynomial.
+Let $h=|\mathcal H|$, form the evaluation matrix $P$ on
+$\{0\}\cup\mathcal H$, and delete the zero row to form $P'$. Use as
+columns the monomials $\prod_w T_w^{i_w}$ with $0\le i_w<N_w$, where
+$N_w$ is the number of distinct $w$-coordinate values on these
+$h+1$ points. Division by the monic polynomial of those coordinate
+values reduces every evaluation to these columns; interpolation over
+$F$ gives full row rank. With $I_k$ the ideal of $k$-rowed minors
+and $I_0=R$, the exact formula is
+\begin{equation}\label{fixed-joint-root-minors}
+ q_{\mathcal W}=v_\pi(I_{h+1}(P))-v_\pi(I_h(P')).
+\end{equation}
+Indeed deletion of the row induces a surjection of the respective
+cokernels with kernel $R/\mathfrak j_{\mathcal W}$. Take lengths
+and use Smith normal form.
+
+Consequently the summand $s^{\rm amb}_{j,x,v}$ in
+\eqref{fixed-trace-depth-budget} may be replaced by
+\[
+  \min\{s^{\rm amb}_{j,x,v},\;s_{x,v}+q_{j,\mathcal W,v}\},
+\]
+where $q_{j,\mathcal W,v}$ is computed for that untwisted lift and
+coefficient place. The source term $(m+1)s_{x,v}$ remains. A unit
+joint test removes its own separation cost; it does not by itself
+remove the source congruences or prove the summed estimate.
+
+
+\subsection{Signed saturation and the remaining quotient discriminant}
+\label{sat-next-section}
+
+The intersection $L\cap J$ in Proposition~\ref{joint-order-saturation}
+is needed to clear individual columns.  An exterior estimate can use
+the fractional lattice $J$ itself and retain signed volume cancellation.
+Throughout this subsection $R$ is a discrete valuation ring, $v(\pi)=1$,
+and exterior norms are the lattice norms. For a full fractional lattice
+$J\subset V$, write $\operatorname{cov}_L(J)=v(\det U)$, where the
+columns of $U$ are any $R$-basis of $J$ in an integral basis of $L$.
+
+\begin{proposition}[A signed tested witness]
+\label{sat-next-signed}
+Retain the hypotheses of Proposition~\ref{joint-order-saturation},
+and use $J=\mathcal A C_1L$ without intersecting with $L$.
+For independent columns $X:F^n\to V$ define
+\[
+ \omega_J(X)=-\min_{|I|=n}v\bigl(\det(U^{-1}X)_I\bigr).
+\]
+This number is independent of the basis $U$ of $J$, and
+\begin{equation}\label{sat-next-exterior}
+ \norm{\exn\mu X}_L
+ \le\norm{\exn\Lambda^{-1}}_L\,|\pi|^{-\omega_J(X)}
+ \le |\det\Lambda|^{-1}|\pi|^{-\omega_J(X)}.
+\end{equation}
+In particular, if $b_1\le\cdots\le b_D$ are the \emph{signed}
+elementary-divisor exponents of $J$ relative to $L$, then
+\[
+ \norm{\exn\mu}_L
+ \le\norm{\exn\Lambda^{-1}}_L
+                 |\pi|^{-\sum_{i=D-n+1}^{D}b_i}.
+\]
+No positive-part truncation of the $b_i$ is required.
+For the local auxiliary bound alone one may pull the actual selected-twist
+lattice back to the common source: there $\Lambda$ and $\Lambda C_\xi$
+are integral and $C_1$ is a fractional operator. This observation
+does not supply a lattice compatible with a different twist or with
+the terminal map.
+
+Let $K=[a_1C_1\mid\cdots\mid a_sC_1]$, where the $a_i$ generate
+$\mathcal A$ over $R$.  Denote by $I_D(K)$ its fractional maximal-minor
+ideal, and by $I(K;X)$ the ideal generated by
+$\det[K_I\mid X]$ with $|I|=D-n$.  Put $\varepsilon_X=v(I(K;X))$.
+Then
+\begin{align}
+ \omega_J(X)&=v(I_D(K))-\varepsilon_X,
+                                      \label{sat-next-fitting}\\
+ v(\det C_1)-\omega_J(X)
+   &=\length_R(J/C_1L)+\varepsilon_X.
+                                      \label{sat-next-residual}
+\end{align}
+Zero minors are omitted. These are ordinary determinantal ideals
+after one common denominator has been cleared.
+\end{proposition}
+\begin{proof}
+As before, $B=\Lambda\mu$ satisfies $BJ\subseteq L$.  Thus $BU$ is
+integral even when $U$ is not, and
+$\mu X=\Lambda^{-1}(BU)(U^{-1}X)$ proves
+\eqref{sat-next-exterior}. Smith normal form proves the operator bound.
+In $J$-coordinates write $K=UP$.  The columns of $P$ generate $R^D$,
+so their $(D-n)$th exterior products generate
+$\bigwedge^{D-n}R^D$. Expansion of $\det[P_I\mid U^{-1}X]$ therefore
+shows that its ideal is the ideal of the $n$ by $n$ minors of $U^{-1}X$.
+Also $v(I_D(K))=v(\det U)$. This proves
+\eqref{sat-next-fitting}. Finally $C_1L\subseteq J$, and determinant
+indices give
+$v(\det C_1)=\operatorname{cov}_L(J)+\length_R(J/C_1L)$.
+\end{proof}
+
+For comparison, the least determinant cost of an integral column
+operation making $X$ lie in $J$ is
+\[
+ \alpha_J(X)=\length_R((J+XR^n)/J)
+            =v(I_D(K))-v(I_D([K\mid X]))
+\]
+when $X$ is integral. If the Smith exponents of $U^{-1}X$ are
+$z_1,\ldots,z_n$, then
+$\alpha_J(X)=\sum_i\max(-z_i,0)$ whereas
+$\omega_J(X)=-\sum_i z_i$. Thus the exterior estimate retains
+the credit $\sum_i\max(z_i,0)$ lost by clearing every column.
+Already $J=\operatorname{diag}(\pi^N,\pi^{-N},1)R^3$ and
+$X=[e_1,e_2]$ give $\alpha_J(X)=N$ but $\omega_J(X)=0$.
+
+\paragraph{Using scalarity inside multiplicity spaces.}
+\label{sat-next-commutant}
+Suppose $\mathbb T_F=F^{\mathcal X}$ is the split spherical algebra
+and $\Lambda\mu$ is scalar on each $V_x$, including its full
+multiplicity space. Then one may replace $\mathcal A$, for this
+\emph{local saturation estimate}, by
+$\mathcal E=\End_{\mathbb T}(L)$. Every element of $\mathcal E$
+commutes with $\Lambda\mu$, so the preceding proof applies.
+If $L=\bigoplus_xL_x$ is already split, then
+\[
+ \mathcal E=\prod_x\End_R(L_x),\qquad
+ \mathcal E C_1L=\bigoplus_x\pi^{b_x}L_x,
+ \quad
+ b_x=\max\{b:P_xC_1L\subseteq\pi^bL_x\}.
+\]
+Indeed $b_x$ is the minimum valuation of the entries of the row
+block $P_xC_1$, and matrix units generate the displayed lattice.
+The signed exponents are therefore the $b_x$, each repeated
+$\dim V_x$ times.  This removes unnecessary distinctions inside
+a multiplicity block.  It does not identify the different character
+blocks integrally when $L$ is not split.  Nor does it assert that
+$\mathcal E$ transfers to the terminal space, or that its elements
+belong to the enlarged central order of
+Lemma~\ref{global-order-type-transfer}.
+
+\begin{proposition}[The residual is bounded by a quotient pairing defect]
+\label{sat-next-quotient}
+Suppose $L_-$ is another rank-$D$ lattice and
+$b:L_-\times L\to R$ is a nondegenerate integral pairing, with matrix
+$H$. Suppose also that $b(y,C_1x)$ is integral for $y\in L_-$,
+$x\in L$, and that the $b$-adjoints of $\mathcal A$ preserve $L_-$.
+Let the columns of $X$ form a primitive rank-$n$ sublattice
+$S\subseteq L$, and put
+\[
+ L_-^0=L_-\cap S_F^\perp,\qquad
+ d_{\rm quo}(S)=
+ \length_R\bigl((L_-^0)^\vee/(L/S)\bigr).
+\]
+Here the inclusion $L/S\hookrightarrow(L_-^0)^\vee$ is induced by $b$.
+Then
+\begin{align}
+ d_{\rm quo}(S)&=v(\det H)-v(I_n(HX))\ge0,
+                                            \label{sat-next-quotient-fitting}\\
+ |\det C_1|\,\norm{\exn\mu X}_L
+ &\le |\det\Lambda|^{-1}
+       |\pi|^{\length_R(J/C_1L)-d_{\rm quo}(S)}.
+                                            \label{sat-next-quotient-bound}
+\end{align}
+The quotient pairing is between lattices of rank $D-n$, and the order-generation gain is
+subtracted from its cost.  Using the preceding commutant enlargement
+in this proposition additionally requires its stated adjoint condition.
+More precisely it is the last term of the exact sequence
+\begin{equation}\label{sat-next-discriminant-sequence}
+ 0\longrightarrow (L_-/L_-^0)^\vee/b(S)
+ \longrightarrow L_-^\vee/b(L)
+ \longrightarrow (L_-^0)^\vee/b(L/S)\longrightarrow0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $L^\#=\{z\in V:b(L_-,z)\subseteq R\}$. For $a\in\mathcal A$,
+$b(y,aC_1x)=b(a^\dagger y,C_1x)$ is integral, so $J\subseteq L^\#$.
+Write $q:V\to V/S_F$. Since $S$ is primitive, extend $X$ to an
+integral basis of $L$. The mixed minors defining $\varepsilon_X$
+are precisely the maximal minors of $qK$; hence
+$\varepsilon_X=\operatorname{cov}_{L/S}(qJ)$.
+The lattice $L_-^0$ is saturated in $L_-$, so restriction of integral
+linear functionals is surjective and
+$qL^\#=(L_-^0)^\vee$. Consequently
+$\varepsilon_X\ge-d_{\rm quo}(S)$.
+Equations~\eqref{sat-next-exterior} and \eqref{sat-next-residual}
+give \eqref{sat-next-quotient-bound}.
+
+For the first equality choose an integral basis of $L_-$ extending a
+basis of $L_-^0$, with those vectors last. In the preceding basis of
+$L$, the pairing matrix has block form
+$\left(\begin{smallmatrix}H_1&H_{12}\\0&H_2\end{smallmatrix}\right)$.
+The ideal $I_n(HX)$ is $(\det H_1)$, and
+$d_{\rm quo}(S)=v(\det H_2)$. This proves
+\eqref{sat-next-quotient-fitting}. Restriction of functionals gives
+\eqref{sat-next-discriminant-sequence}; its kernel is as displayed
+because $b(L)\cap(L_-/L_-^0)^\vee=b(S)$.
+\end{proof}
+
+\paragraph{What the existing arithmetic supplies.}
+On the natural untwisted auxiliary lattices $L_{1,\pm}$, take
+$b=g_*\langle\ ,\ \rangle$.  The source's integral pairing property
+makes $b$ integral.  Since $T_1$ is integral and
+$C_1^{\rm im}=P_{Z_1}T_1|_{Z_1}$, orthogonality gives
+$b(y,C_1^{\rm im}x)=b(y,T_1x)\in R$.
+Thus the proposition identifies the relevant defect for any integral
+order whose mixed adjoints preserve these lattices. It does not
+transport the selected terminal columns to these lattices, or give
+integrality of $\Lambda C_\xi$ on them. In a perfect ambient pairing,
+$L_-^\vee/b(L)$ is the usual congruence module
+$M_+/(L+(M_+\cap Z_-^\perp))$; the quotient defect above removes
+the part detected by $S$. The existing Ribet assertion clears the
+eligible projected vectors at the selected twist. It does not bound
+this untwisted quotient congruence module.
+
+There is nevertheless a precise budget test. If $C_{j,1}$ were
+integral on compatible adelic lattices, then
+$J_j\subseteq L_j$ and every integral primitive $X_j$ would have
+$\varepsilon_{X_j}\ge0$. Its saturation cost would be paid by the
+single fixed multiplier $\det C_{j,1}$. The source's bound
+$\log|\sigma\det C_{j,1}|\ll DfmbL$, summed over $j$, is
+$O(Dfm^2bL)=O(nfaL)$ at half rank. By the product formula this
+gives a bound for \emph{degree-weighted averaged} finite-place
+costs in a fixed number field, not for a sum of arbitrary per-prime
+maxima over embeddings. Without integrality, the exact remaining
+local exponent is the negative part of
+$\length_R(J_j/C_{j,1}L_j)+\varepsilon_{X_j}$.
+
+This remaining term need not vanish even for a split maximal order.
+In the $R=\Z_p$ matrix model of Example~\ref{joint-correlated-model}, take
+$C_1=\operatorname{diag}(d,d^{-1})$, $v_p(d)=2N$,
+$\mathcal E=R\times R$, and $X=e_1$. Then
+$J=C_1L$, $\omega_J(X)=2N$, $\varepsilon_X=-2N$, and
+$\det C_1=1$. Thus the full untwisted determinant and the absence
+of Hecke congruences do not themselves pay this selected cost.
+The direct selected multiplier of Proposition~\ref{joint-one-lift}
+can cancel it on the auxiliary image; transporting such cancellation
+to the actual terminal pairing remains additional work.
+
+
 \appendix
 
 \section{Moving subspaces: exact saturation terms}
@@ -4711,6 +5963,14 @@ source-order congruences and determinant cost as hypotheses
 Lemma~\ref{rallis-global-critical},
 Corollary~\ref{rallis-global-dual-value}, and
 Proposition~\ref{rallis-global-integral-interface}).
+\item Integral trace tests put the normalized return, times the existing
+Ribet clearer and an algebraic untwisted period, in the trace dual
+of the source order. The product over all lifts has an exact
+denominator-ideal test and a fixed sufficient conversion module.
+It needs no further correction outside a finite set for each fixed
+source. The average cost is bounded by fixed untwisted congruence
+depths (Section~\ref{sec:fixed-trace-cost}). Their uniform asymptotic
+bound is open.
 \item On an auxiliary image,
 $K_\xi^{\rm rel}=F_1^{-1}F_\xi$ with integral common adjoints.
 The exact extra selected-column index is
@@ -4752,10 +6012,11 @@ $\tau_{\infty,n}(\Theta_\xi)\le3m\min(n,D-n)2^{-r}$
 \end{enumerate}
 
 \paragraph{Remaining for a replacement of completion.}
-For the positive relative construction, the outstanding assertion
-is the finite tested-determinant estimate
-\eqref{eq:relative-finite-target}, or its joint-multiplier form
-in Theorem~\ref{joint-criterion}. The height, nondegeneracy,
+For the positive relative construction, it remains to control the total
+finite contribution to the tested determinant. The uniform estimate
+\eqref{eq:relative-finite-target}, the joint-multiplier version in
+Theorem~\ref{joint-criterion}, or the degree-weighted estimate of
+Proposition~\ref{average-finite-criterion} would suffice. The height, nondegeneracy,
 short-column index and fixed untwisted bounds already have
 the required size.
 
@@ -4770,8 +6031,10 @@ The order may be the original $\mathbb T_p$ or the transferable
 enlargement $\mathbb B_p$; they differ only possibly at the two
 old primes. Integral transfer adds no further spectral-projector
 loss. The existing clearers themselves now belong to this order,
-but their products with $M_{\theta_\iota}^{-1}$ are not known to
-do so. Alternatively, bounded divided differences or scalar
+and their product clears $M_{\theta_\iota}^{-1}$ outside a finite set
+depending on the fixed source. Section~\ref{sec:fixed-trace-cost}
+gives an averaged criterion at the remaining primes. Their total
+cost as the source varies is not known to have the required size. Alternatively, bounded divided differences or scalar
 fractional-order membership would suffice.
 
 Proposition~\ref{rallis-global-ratio} identifies the function

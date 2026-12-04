@@ -21,7 +21,9 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 57 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 71 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+
+**New in §12 (pp. 53–67):** For each fixed source, the existing Ribet clearing operator for each lift can be multiplied with the others to clear the full normalized return outside a finite set of primes independent of the chosen twist (Corollary 12.11). At the remaining primes, Theorem 12.13 reduces a sufficient bound to degree-weighted congruence depths of fixed, untwisted Hecke spaces. The total depth as the source varies is still unknown; the main manuscript retains the completed determinant.
 
 The note constructs a comparison on the actual terminal theta image:
 
@@ -58,9 +60,17 @@ The finite-place calculations give the following results:
 - **The exact index for selected auxiliary columns.** The reverse map factors as $F_1^{-1}F_\xi$ through the common adjoint image. For $\Gamma=F_\xi X(R^n)$, the additional clearing index is the length of $\Gamma/(\Gamma\cap F_1L_1)$, computable from the maximal minors of an augmented matrix. The calculation can be restricted to the selected rank-$n$ carrier. Paired discriminants record the residual cost without assuming a valuation-preserving complex conjugation.
 - **A joint determinant multiplier.** The product formula only needs a bound for $\gamma\Delta_1$, not separate bounds for its two factors. For one lift a selected multiplier converts the relative determinant exactly into the direct integral gluing pairing. A mixed-chain identity identifies the additional endpoint transports and cross-carrier contractions required in the full tower. A correlated countermodel shows why the full determinant witness alone does not supply the selected finite estimate.
 
-A further saturation criterion can replace a direct untwisted inverse bound by the largest $n$ elementary divisors of $L\cap(\mathcal A C_1L)\subseteq L$, once a compatible lattice is supplied. It distinguishes integrality in $\operatorname{End}(L)$ from membership in a transferable Hecke order. The existing correlated countermodel also shows that even a full matrix order need not yield a cheap relative denominator.
+The new trace calculation uses the fixed algebraic numbers $c_j(x)=\operatorname{tr}(e_xC_{j,1})$. On the actual auxiliary lattice, Proposition 12.10 proves $\lambda_{j,\xi}\mu_{j,\xi}c_j\in\mathbb B_p^\vee$. This is an integral functional on the entire source order. A finite module independent of the twist contains the residual denominator after multiplying the clearers. Theorem 12.3 gives the least determinant cost for the actual ratio from the character fibres of its denominator ideal, including multiplicities and cancellation between lifts.
 
-The remaining requirement is a uniform finite-place bound for the normalized global relative return, or its tested determinant, with total additional cost $O(nfa\log b)$. The new special-value criterion states exactly what would suffice: integral Hecke-valued critical values with a common period across twists, all local factors retained, and a bounded determinant for the denominator witness. The existing clearers now belong to the appropriate source order, but their products with $\mu_\xi$ are not known to do so. The source's rank-one distributions do not themselves establish this rank-$r$ assertion. The direct-pairing alternative still needs the mixed-chain contraction and endpoint transport bounds.
+**How to test the remaining congruences.** Proposition 12.15 keeps only the joint Hecke eigenvalue tuples whose coordinates are all nonzero. The test contributes no local cost precisely when every such tuple has at least one unit coordinate. Equation (124) computes its exact exponent from evaluation matrices over a splitting valuation ring. For integer-coordinate examples, the [joint-root calculator](research/joint-root-ideal.py) computes the ideal over the integers. It accepts supplied eigenvalues; it does not generate spectra of the automorphic family. With Python and SymPy installed, run:
+
+```sh
+python research/joint-root-ideal.py '[[2,1],[1,2]]'
+```
+
+This example returns a joint ideal generator of 1 and separate generators of 2 and 2.
+
+A separate saturation argument retains the signed volume of the tested exterior product, which can be smaller than the cost of clearing its columns independently. Proposition 12.17 identifies the remaining defect with a quotient of an untwisted pairing discriminant; the required arithmetic transport to the terminal columns is open.
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
