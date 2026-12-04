@@ -48,10 +48,15 @@ short list is nondegenerate, with clearing index $o(nfa\log b)$.
 Algebraic ambient extensions exist without rationality of the
 true lift images. We further prove that integral source
 spherical Hecke expressions transfer integrally through the
-actual tower. A bounded denominator ideal for the particular
-global relative return would therefore suffice, without splitting
-all good eigenspaces. At one split place we compute its rational
-Hecke expression explicitly. For an auxiliary lift, the reverse
+actual tower. The good type projectors are scalar on each
+source Hecke character, and the existing clearers lie in a
+transferable central order, equal to the spherical order away
+from the two old primes. The existing group-order factor pays
+all additional tame projector denominators. We identify the
+normalized relative return as an exact ratio of critical
+rank-$r$ standard $L$-values, with the omitted twist-place
+factors canceled. A bounded denominator ideal for that ratio
+would suffice without splitting all good eigenspaces. For an auxiliary lift, the reverse
 map factors through a fixed common-adjoint image, and a Fitting
 ideal measures exactly the additional clearing needed by the
 selected columns. A joint-multiplier product formula retains
@@ -2343,10 +2348,13 @@ arbitrary integral-valued function on the good eigensystems
 preserves that denominator module. In particular they do not
 give \eqref{new-order-membership} for $M_\xi^{-1}$ or produce
 an element of $\mathfrak d_p(\mu_\xi)$ with the required
-determinant budget. The type projectors in the constructed
-clearing operators also need not be scalar on an entire
-spherical eigenspace, so membership of those operators in
-the source spherical order cannot be assumed.
+determinant budget. For the actual good source, the finite type and
+multiplicity issue can be resolved: the next subsection proves
+that these projectors are scalar and that the existing clearers
+belong to a central order with integral terminal realizations.
+This establishes membership of the clearers themselves, but
+does not establish their membership in the denominator ideal
+of the normalized inverse.
 
 The integral eigenvalue algebra is closed in the $p$-adic
 topology, as proved in \source, \S17. That fact would apply to
@@ -2357,6 +2365,464 @@ Thus the transfer step now has no additional spectral
 denominator; bounded source-order membership, or a corresponding
 bound on the divided differences, is the remaining hypothesis.
 
+
+\subsection{Good types and an integral source order at every prime}
+\label{global-order-good-types}
+
+Here $V$ is the entire good source space, not the full space at
+principal level.  Write $X$ for its distinct joint spherical
+characters away from a finite excluded set.  Omitting further
+finitely many split places does not change this decomposition, by
+Lemma~\ref{lem:split-recovery}.  Let $\mathcal P$ be the chosen old
+places, let
+\[
+ G_M=\prod_{w\in\mathcal P}\mathrm{GL}_r(k_w),\qquad
+ H=|G_M|,\qquad
+ c=\prod_{w\in\mathcal P}|\mathrm{GL}_{rt}(k_w)|=g_*.
+\]
+In particular $H\mid c$.  For a good tuple $a=(a_w)_w$, write
+$e_a$ for its central finite-group idempotent and $q_a$ for its
+action on $V$.  The good projector is $e_0=\sum_a e_a$.
+
+\begin{lemma}[Uniqueness of the good tuple on a spherical system]
+\label{global-order-type-scalar}
+For every $x\in X$ exactly one good tuple $a(x)$ satisfies
+$q_{a(x)}|_{V_x}=I$.  Every other $q_a$ is zero on $V_x$.
+Consequently each $q_a$ is a scalar tuple in $F^X$, after a finite
+coefficient extension.  This assertion includes arbitrary
+multiplicity of the spherical character.
+\end{lemma}
+
+\begin{proof}
+The commuting orthogonal idempotents $q_a$ sum to the identity on
+$V$.  Thus at least one $q_aV_x$ is nonzero.  By the simultaneous
+Hecke and tuple transport in the source's
+\texttt{liftlabels20-eigensystems}, a nonzero such component occurs
+on the definite main space $W_m$.  Choose an automorphic
+constituent in that component.
+
+Choose an auxiliary coefficient prime $\ell_0$ distinct from the
+two old rational primes.  The source's
+\texttt{green15-main-local} attaches a semisimple raw Galois
+representation to each chosen constituent.  Constituents with the
+same $x$ have the same characteristic polynomials at every good
+split Frobenius, with the same normalization.  Density of these
+Frobenius conjugacy classes and semisimple trace uniqueness make
+their raw representations isomorphic.
+
+At every $w\in\mathcal P$, the theorem just cited identifies the
+actual inertia restriction at $\ell_0$ with the finite tame,
+multiplicity-free representation attached to $a_w$.  The formulas
+\texttt{green15-squarefree-llc} and
+\texttt{green15-tame-polynomial} identify its characters with the
+distinct Teichmuller lifts of the roots of $a_w$.  This assignment
+is injective on monic squarefree degree-$r$ labels.  Hence two
+nonzero tuple components of the same $x$ have identical labels
+at every chosen place.  There is exactly one such tuple, and its
+projector is the identity on the sum of all these components,
+namely $V_x$.
+\end{proof}
+
+This is a statement about the actual good subspace.  It makes no
+claim that a finite-group type projector is scalar on an arbitrary
+full principal-level spherical eigenspace.  It also uses the
+injectivity of the squarefree label-to-inertia assignment, rather
+than inferring scalarity merely from commutation with Hecke.
+
+For the auxiliary lift $u_{j,\xi}$, the source's exact identity
+\texttt{liftlabels20-chosen-covariance} is
+\[
+ u_{j,\xi}\rho_M(e_a)=A_M(e_a)u_{j,\xi}.
+\]
+Thus the type projector $Q=A_M(e_a)$ used in the actual Ribet
+operator restricts to the scalar tuple $q_a$ on the true image.
+A Hecke intertwiner between the good inner forms respects these
+projectors automatically, by the lemma; no integral or unitary
+finite-group intertwiner has to be chosen.
+
+\paragraph{An enlarged central order that transfers at every prime.}
+\label{global-order-enlarged}
+
+Work locally over a sufficiently large finite extension of
+$\mathbb Q_p$, with valuation ring $R$ and fraction field $F$.
+Let $\mathbb T_p$ be the integral source spherical order used in
+Corollary~\ref{new-order-tower}; one may equivalently work with
+its completion.  Define
+\[
+ \mathbb B_p=\mathbb T_p[cq_a:a\text{ a good tuple}]
+             \subseteq F^X.
+\]
+It is a finite commutative $R$-order.  Indeed, all its generators
+belong to $R^X$, and the $q_a$ are orthogonal idempotents.  More
+precisely,
+\[
+ \mathbb B_p=\mathbb T_p+
+                  c\sum_a\mathbb T_pq_a.
+\]
+This formula follows by reducing every product of type generators
+using $q_aq_{a'}=0$ for $a\ne a'$ and $(cq_a)^d=c^{d-1}(cq_a)$.
+There is no interpolation denominator depending on $|X|$ here.
+
+\begin{lemma}[Integral finite-group transfer through the actual tower]
+\label{global-order-type-transfer}
+Every $b\in\mathbb B_p$ has an integral ambient terminal
+realization $\widetilde b$ satisfying
+\[
+                    \widetilde b\Theta_\xi=\Theta_\xi b.
+\]
+This holds also when $p$ is one of the old rational primes.
+\end{lemma}
+
+\begin{proof}
+The spherical generators have such realizations by
+Corollary~\ref{new-order-tower}.  It remains to realize $cq_a$.
+The finite character formula gives
+\[
+ He_a=\prod_{w\in\mathcal P}\left(
+  \dim(\tau_{a_w})
+  \sum_{g\in\mathrm{GL}_r(k_w)}
+               \operatorname{tr}\tau_{a_w}(g^{-1})\,g\right)
+              \in\overline{\mathbb Z}[G_M].
+\]
+Character values are sums of roots of unity.  Since $H\mid c$,
+$ce_a$ is integral at every coefficient prime.
+
+For completeness, its covariance can be followed through the
+actual increasing row, not just through the auxiliary one-lift
+construction.  The source's lower-triangle description has ranks
+$r_n=r+nt$ and finite datum
+$\mathbf1_{X_{0,n}}$, with $X_{0,n}=(I_{r_n},0)^{\mathsf t}$,
+at the triangle modulus.  Choose a lift of $g\in G_M$ to an
+integral finite source point, supported at the old places and
+their conjugates and equal to the identity at the twist places.
+At successive nodes use the compatible block lifts
+\[
+                 g_n=\operatorname{diag}(g,I_{nt}).
+\]
+Here one first chooses compatible lifts modulo the full triangle
+modulus; their reductions at the original old level represent
+the specified $g$.  They satisfy
+$g_{n+1}^{-1}X_{0,n}g_n=X_{0,n}$ modulo that modulus.
+The same Weil-action calculation as in
+\texttt{liftlabels20-chosen-covariance}, applied to each arrow,
+therefore intertwines its source translation with its target
+translation multiplied by the prescribed finite splitting
+character.  That factor is a root of unity.  The weights $N_n$
+are scalars and introduce no division in the covariance identity.
+
+Composing the identities gives an integral terminal translation,
+times a root of unity, whose action through $\Theta_\xi$ is
+$\rho_M(g)$.  Integral translations at old places preserve the
+prescribed coordinate lattices also at an old coefficient prime;
+this is precisely the old-translation assertion in
+\texttt{actions16-integral}.  The source's proof of
+\texttt{chain20-actual-gram} states explicitly that the last level
+is principal at every chosen place (its index is
+$|\mathrm{GL}_{r_m}(k_w)|$), whereas the parabolic level with
+blocks $r,t,\ldots,t$ occurs only at twist places.  Our
+translations are integral at the former and the identity at
+the latter.  They therefore normalize the actual terminal
+level and preserve its character, rather than merely mapping
+forms to a translated level.  If lifts
+of residue elements have been chosen individually, their group
+relations need hold only on the theta image.  An ambient
+representation of the entire residue group is unnecessary.
+
+The centrality of $e_0$ in $R[G_M]$ ensures that all source
+translations used here preserve the good source space.  Take the
+integral linear combination prescribed by $ce_a$ to realize
+$cq_a$.  Products and sums of the resulting integral terminal
+operators realize every element of $\mathbb B_p$.  Different
+expressions need agree only on the theta image.
+\end{proof}
+
+\begin{proposition}[The existing Ribet clearers belong to this order]
+\label{global-order-ribet-membership}
+Pull an actual one-lift clearing operator $\Lambda_{j,p}$ back
+from its true image to the common good source.  Then
+\[
+                     \lambda_{j,p}\in\mathbb B_p.
+\]
+The existing eigenvalue and determinant bounds for
+$\Lambda_{j,p}$ are unchanged.  In particular no additional
+factor $c$ is needed for this membership assertion.
+\end{proposition}
+
+\begin{proof}
+Each operator entering the integral linear combination in
+\source, \S25, ``Denominator operators for a family of
+eigenlines,'' has the form
+\[
+                          G=c^2 A f_JQ.
+\]
+Use in the construction the $R$-algebra generated by eligible
+spherical Hecke operators on the relevant fixed-type ambient
+family, where eligible places avoid $p$, the level, and all
+auxiliary places.  It is a finite submodule of the endomorphisms
+of the fixed integral lattice, and its generic fibre is reduced
+by the usual adjoint argument.  Therefore it is itself an
+allowed $H_0$ in \texttt{hecke14-closed-algebra}.  All its good
+Frobenius polynomials belong to it by definition; deleting
+finitely many Frobenius places leaves the density argument
+unchanged.  \texttt{hecke14-global-coefficients} thus puts the
+Galois coefficient tuples and tied traces in this generated
+order, not merely in the larger algebra of all scalar tuples
+preserving the lattice.  The coefficient hypotheses in the
+source's \texttt{ribet5-section} permit any algebra containing
+these characteristic-coefficient families;
+\texttt{ribet5-amitsur} extends them integrally to sums and block
+matrices over the group algebra, also at small coefficient
+primes.  The residual indicator and the coefficientwise
+common-polynomial construction of
+\texttt{ribet4-common-input} may consequently be carried out in
+this same order.  In particular $Af_J$ has a finite integral
+expression in the eligible spherical generators, after a finite
+coefficient enlargement.  This specifies the order used in the
+existing construction and adds no denominator or Galois matrix
+action on forms.
+
+On source characters of this fixed good type, pull this
+expression back by the split theta identity
+$A_w(U)=F_{0,w}(U)B_w(\alpha_wU)$.  Its coefficients and the
+normalizing factors are integral at $p$ when $w\nmid p$; the top
+coefficient and its inverse are units times central translations.
+Consequently substitution gives an element $s\in\mathbb T_p$
+whose action on this type component is that of $Af_J$.  A
+polynomial expression on the fixed-type family need not have a
+unique extension to other types; any chosen integral expression
+suffices because it is subsequently multiplied by $q_a$.
+
+Lemma~\ref{global-order-type-scalar} and chosen covariance now
+identify the pullback of $G$ with
+\[
+                      c^2s q_a=c s\,(cq_a)\in\mathbb B_p.
+\]
+The final $\Lambda_{j,p}$ is an integral scalar linear combination
+of these operators.  The optional pairing factor $g_*=c$ also
+preserves membership.  Neither step changes the operator, so the
+original eigenvalue bounds and
+$\log|\det\Lambda_{j,p}|_p^{-1}$ remain exactly the previously
+established ones.
+\end{proof}
+
+The use of the actual integral spherical algebra in this proof
+is essential.  Integrality of a scalar tuple on some lattice
+alone would not put its pullback in $\mathbb T_p$.  Conversely,
+the coefficient-extraction construction here explicitly supplies
+Hecke expressions, so it does not require such an implication.
+
+\begin{corollary}[The enlarged-order denominator criterion]
+\label{global-order-enlarged-criterion}
+For the actual normalized global function
+$\mu_\xi=M_\xi^{-1}$ define
+\[
+ \mathfrak d_{\mathbb B_p}(\mu_\xi)
+   =\{t\in\mathbb B_p:t\mu_\xi\in\mathbb B_p\}.
+\]
+An invertible $t$ in this ideal gives
+\[
+       \|\textstyle\bigwedge^n E_\xi\|_p
+                  \le|\det(t|_V)|_p^{-1}
+\]
+on the saturated terminal image lattice.  Its determinant is
+charged once, with no extra factor $n$.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{global-order-type-transfer} separately to $t$
+and $t\mu_\xi$.  Their restrictions to the saturated image are
+integral and equal to $\Lambda$ and $\Lambda E_\xi$, where
+$\Lambda=\Theta_\xi t\Theta_\xi^{-1}$.  The exterior inverse
+bound gives the assertion, exactly as in
+Corollary~\ref{new-order-denominator-ideal}.
+\end{proof}
+
+\paragraph{A spherical-order projector away from the old primes.}
+\label{global-order-tame-projector-section}
+
+The central enlargement is not generally the original spherical
+order.  Away from the two old rational primes their difference
+has an explicit uniform denominator, independent of $D$.
+
+\begin{proposition}[Tame trace interpolation in degree $r$]
+\label{global-order-tame-projector}
+For $w\in\mathcal P$ set
+\[
+ h_w=\operatorname{lcm}_{1\le d\le r}(q_w^d-1),\qquad
+ K_{\mathcal P'}=\prod_{w\in\mathcal P'}h_w^r r!
+\]
+for a subset $\mathcal P'\subseteq\{w\in\mathcal P:w\nmid p\}$.
+Let $q_{a,\mathcal P'}$ be the scalar projector on the good
+systems whose labels equal $a_w$ at every $w\in\mathcal P'$.
+Then
+\[
+                K_{\mathcal P'}q_{a,\mathcal P'}\in\mathbb T_p.
+\]
+In particular, if $p\notin\{p_0,p_1\}$ and
+$K=K_{\mathcal P}$, then
+\[
+                       K\mathbb B_p\subseteq\mathbb T_p.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $w\nmid p$.  By the squarefree local parameter formula, the
+rank-$r$ raw inertia representations $R_x|_{I_w}$ are sums of
+$r$ distinct finite tame characters.  Each character has order
+dividing $q_w^d-1$ for some $d\le r$.  All therefore factor
+through one cyclic tame quotient of order $h_w$.  Choose an
+inertia element $\tau_w$ mapping to its generator.  Write
+$\chi_a$ for the character of the inertia representation of
+the prescribed label $a_w$ and put
+\[
+ W_{a,w}=\sum_{k=0}^{h_w-1}
+       \chi_a(\tau_w^{-k})
+       \bigl(\operatorname{tr}R_x(\tau_w^k)\bigr)_{x\in X}.
+\]
+Every trace tuple lies in $\mathbb T_p$ by
+\texttt{hecke14-global-coefficients}.  Any common normalizing
+character can be removed by its integral unit value.  The
+coefficients $\chi_a(\tau_w^{-k})$ are algebraic integers, so
+$W_{a,w}\in\mathbb T_p$.
+
+Character orthogonality gives
+\[
+ s_{a,w}(x):=h_w^{-1}W_{a,w}(x)
+       =\langle\chi_a,\operatorname{tr}R_x|_{I_w}\rangle
+       \in\{0,1,\ldots,r\}.
+\]
+It equals $r$ exactly when the two sets of $r$ distinct
+characters coincide, which is exactly equality of the labels.
+Consequently the required one-place indicator is
+\[
+ q_{a,w}=\frac1{r!}\prod_{j=0}^{r-1}(s_{a,w}-j),
+ \qquad
+ h_w^r r!\,q_{a,w}
+         =\prod_{j=0}^{r-1}(W_{a,w}-jh_w)\in\mathbb T_p.
+\]
+Take the product over $\mathcal P'$.  For the last assertion use
+$\mathbb B_p=\mathbb T_p+c\sum_a\mathbb T_pq_a$.
+\end{proof}
+
+There is no factorial in the dimension $D$ or in the number of
+Hecke characters.  In fact the already available group order
+pays the entire displayed denominator.
+
+\begin{lemma}[The existing group order absorbs the tame projector]
+\label{global-order-group-divisibility}
+For a prime power $q$ and an integer $r\ge1$, put
+$h=\operatorname{lcm}_{1\le d\le r}(q^d-1)$.  Then
+\[
+                   h^r r!\mid|\mathrm{GL}_{5r^2}(\mathbb F_q)|.
+\]
+Consequently $K\mid c$ in the actual application, and
+\[
+       p\notin\{p_0,p_1\}\quad\Longrightarrow\quad
+                         \mathbb B_p=\mathbb T_p.
+\]
+In particular the actual clearing operators themselves lie in
+the original source spherical order away from the old primes,
+with no further determinant cost.
+\end{lemma}
+
+\begin{proof}
+For each prime $\ell\nmid q$, choose $d\le r$ attaining the
+maximum of $v_\ell(q^d-1)$, which is $v_\ell(h)$.  Each of
+$d,2d,\ldots,rd$ is at most $r^2$, and each corresponding
+$q^{jd}-1$ is divisible by $q^d-1$.  Thus
+\[
+                         h^r\mid\prod_{i=1}^{r^2}(q^i-1).
+\]
+For every prime $\ell\le r$ not dividing $q$, its multiplicative
+order $e=\operatorname{ord}_\ell(q)$ is at most $\ell-1\le r$.
+The interval $r^2<i\le2r^2$ contains at least $r$ multiples of
+$e$.  Their factors $q^i-1$ contribute at least $r$ to the
+$\ell$-valuation, which is at least $v_\ell(r!)$.  The prime
+dividing $q$, if it divides $r!$, is supplied by the factor
+$q^{(5r^2)(5r^2-1)/2}$ in the general linear group order.
+These disjoint factors prove the divisibility.  The case $r=1$
+has $r!=1$ and follows from the first product alone.
+
+Multiply this divisibility over the chosen places and use
+$rt=5r^2$.  Proposition~\ref{global-order-tame-projector} gives
+$Kq_a\in\mathbb T_p$ away from the old primes, hence
+$cq_a=(c/K)(Kq_a)\in\mathbb T_p$.  These are all the additional
+generators of $\mathbb B_p$, proving equality of the orders.
+\end{proof}
+
+The one integer $c$ already satisfies $\log c\le x^{38}$ at
+the recorded scales.  More significantly, its powers were
+already included in $G=c^2Af_JQ$ and in the stated local Ribet
+bound.  The preceding argument does not multiply $G$ or the
+resulting clearing operator by a further copy of $c$.
+
+The restriction $w\nmid p$ cannot be dropped from the proof.
+At $w\mid p$, \texttt{green15-main-local} identifies the old
+type with the potentially crystalline descent operator
+$\beta_{s,0}$, not with the actual matrices $R_x(s)$ on inertia.
+The latter need not have finite image.  The integral trace theorem
+therefore does not supply the displayed finite average at that
+place.  Nor does the other old rational prime determine the
+missing tuple entries: the source's
+\texttt{block36-good-idempotent} explicitly takes the product of
+the independent families $\mathrm{Good}_0\times\mathrm{Good}_1$.
+Characteristic-zero scalarity remains valid at every coefficient
+prime because its proof uses a separate $\ell_0$; integral
+spherical-order membership at the exceptional primes is a
+different assertion.
+
+\paragraph{What the normalized inverse still needs.}
+\label{global-order-boundary}
+
+The type and multiplicity issue for the actual clearing operators
+is now resolved: their restrictions are scalar on the whole good
+spherical character spaces, and belong to a central order with
+integral terminal realizations.  The original determinant budget
+is retained.  This does not yet put those operators in the
+denominator ideal of $\mu_\xi$.
+
+For one auxiliary lift the known assertions have the form
+\[
+ \Lambda_{j,p},\quad
+ \Lambda_{j,p}C^{\mathrm{im}}_{j,\xi}
+          \quad\hbox{integral on its saturated auxiliary image.}
+\]
+After complex common-source transport, however, the normalized
+relative scalar is
+\[
+ \mu_{j,\xi}=M_{j,\xi}^{-1}
+                   =C_{j,\xi}C_{j,1}^{-1},\qquad
+ \mu_\xi=\prod_j\mu_{j,\xi}.
+\]
+The existing projection-clearing statement controls neither the
+inverse of the untwisted comparison nor its arithmetic transport
+to the terminal lattice.  It does not assert
+$\lambda_{j,p}\mu_{j,\xi}\in\mathbb B_p$.  Products of the known
+$\lambda_{j,p}$ therefore are not yet witnesses for the global
+denominator ideal.  Proving that product membership, or
+constructing another invertible $t_p$ with
+\[
+ t_p,t_p\mu_{\theta_\iota}\in\mathbb B_p,
+ \qquad\sum_p\log|\det(t_p|_V)|_p^{-1}=O(nfaL),
+\]
+is the precise remaining arithmetic bridge for this route.
+
+Example~\ref{joint-correlated-model} below shows that the missing
+relative denominator can remain arbitrarily large even in a fully
+split source lattice and after enlargement to the full matrix order.
+
+
+A matrix algebra acting only inside Hecke multiplicity spaces
+has a further limitation.  Such an algebra commutes with the
+spherical action.  The source-side gluing comparisons need not:
+the identity
+$R_{j,\xi}C_{j,\xi}
+=\rho_{j,\xi}(A_jc_Q)^{-1}U_j$
+does not make the fixed $U_j$ Hecke-linear.  Consequently placing
+the comparisons in a multiplicity-matrix order, or transporting
+the common carrier to such an order, requires an additional
+integral equivariance theorem.  It is not a consequence of
+Lemma~\ref{global-order-type-scalar}.
 
 \subsection{A rational formula for one split Rallis factor}
 \label{new-order-local-rallis-section}
@@ -2701,6 +3167,414 @@ cancellation with twisted numerators or with its prescribed
 scalar normalization may still occur.
 
 
+\subsection{The global critical special-value ratio}
+\label{rallis-global-section}
+
+Set $t=5r$, $N=r+t=6r$, and
+\[
+                         s_0=\frac{N-r+1}{2}=\frac{t+1}{2}.
+\]
+The finite places in the following $L$-functions are places of $E$.
+Let $S_0$ be the fixed conjugation-stable set omitted from the
+untwisted Rallis product, namely the chosen old places and their
+conjugates. Let $Q$ denote the oriented set of split twist places;
+it contains at most one of $w,\bar w$, and is disjoint from $S_0$.
+Put $S_Q=S_0\cup Q\cup\bar Q$ and $q_Q=\prod_{w\in Q}q_w$.
+The index $j$ denotes an auxiliary first lift, always of ranks
+$r\to6r$, and the twist on that lift is $\vartheta=\xi^j$.
+The $m$-fold hypothesis says that its actual tame conductor is
+$Q$ for every $1\le j\le m$.
+
+For a source Hecke character $x$, transport its finite system
+to $W_m$ and let $\Pi_x$ and $R_x$ be its unitary base change
+and geometric-Frobenius Galois realization, as in \source,
+\S17. Write $\chi_{j,\xi}$ for the character $\chi_V$ in
+Lemma~\ref{new-order-actual-phase}, and define
+\begin{equation}\label{rallis-global-L-definition}
+ L_{j,\xi}(x)=
+ L^{S_0}\bigl(s_0,\Pi_x\otimes\chi_{j,\xi}^{-1}\bigr).
+\end{equation}
+These are finite, uncompleted standard $L$-values. The omission
+set is fixed: it does not silently acquire the coefficient prime.
+All Euler-product comparisons below are ordinary complex
+comparisons in the region of absolute convergence.
+
+\begin{lemma}[The paired Euler factor and its Galois normalization]
+\label{rallis-global-euler}
+At a split place outside $S_Q$, let $A=R_x(\phi_w)$ and let
+$\nu_{j,\xi}$ be the normalizing avatar of
+$\chi_{j,\xi}^{-1}|\cdot|^{N/2}$. Then
+\begin{align}
+ \iota\mathcal T_{x,w}^{\vee}(U)
+   &=\det(I-q_w^{r-1}UA^{-1}),
+       \label{rallis-global-dual-poly}\\
+ \iota D_{j,\xi,w}(x)
+   &=\det\bigl(I-(R_x\otimes\nu_{j,\xi})(\phi_w)\bigr)
+     \det\bigl(I-(R_x\otimes\nu_{j,\xi})^c(\phi_w)\bigr).
+       \label{rallis-global-Galois-factor}
+\end{align}
+Thus $D_{j,\xi,w}(x)^{-1}$ is the product of the standard
+$w$- and $\bar w$-Euler factors of
+$\Pi_x\otimes\chi_{j,\xi}^{-1}$ at $s_0$. Equivalently,
+it is the paired Euler factor of $R_x\otimes\nu_{j,\xi}$
+at zero in geometric-Frobenius normalization.
+\end{lemma}
+\begin{proof}
+If $\alpha_1,\ldots,\alpha_r$ are the unitary Satake parameters,
+the normalization in \source, \S17, gives eigenvalues
+$q_w^{(r-1)/2}\alpha_i$ for $A$ and
+$q_w^{i(r-i)/2}e_i(\alpha)$ for $T_i$.
+Since $T_i^\vee=T_{r-i}T_r^{-1}$, the corresponding eigenvalue
+of $T_i^\vee$ is $q_w^{i(r-i)/2}e_i(\alpha^{-1})$.
+Multiplying by $q_w^{\binom i2}$ proves
+\eqref{rallis-global-dual-poly}.
+
+The actual phase identities and the polarization in
+\source, Theorem 17.102, give
+\[
+ R_x^c\simeq R_x^\vee\chi_p^{1-r},\qquad
+ \nu_{j,\xi}\nu_{j,\xi}^c=\chi_p^N.
+\]
+For the second identity, $b(x/\bar x)$ changes to its inverse
+under conjugation, and $\upsilon^c=\upsilon^{-1}$;
+therefore $\chi_{j,\xi}^c=\chi_{j,\xi}^{-1}$.
+Consequently
+\[
+ (R_x\otimes\nu_{j,\xi})^c
+ \simeq R_x^\vee\otimes\chi_p^{N+1-r}\nu_{j,\xi}^{-1}.
+\]
+At geometric Frobenius, $\chi_p(\phi_w)=q_w^{-1}$.
+Substitute the two arguments in
+\eqref{new-order-actual-phase-identities} into
+\eqref{rallis-global-dual-poly}; this is exactly
+\eqref{rallis-global-Galois-factor}.
+Finally the first evaluated polynomial is
+\[
+ \prod_{i=1}^r
+  \bigl(1-\alpha_i\chi_{j,\xi}(\varpi_w)^{-1}q_w^{-s_0}\bigr).
+\]
+Its conjugate-place counterpart has parameters
+$\alpha_i^{-1}$ and inverse character value. This identifies
+both Euler factors, including the rank-dependent shift.
+\end{proof}
+
+\begin{proposition}[Cancellation of the omitted-place scalars]
+\label{rallis-global-ratio}
+Let $\mathcal L_{j,\xi}$ be the element of the complex source
+Hecke image whose value at $x$ is $L_{j,\xi}(x)$. Then
+\begin{align}
+ M_{j,\xi}
+   &=\rho_{j,\xi}^{-1}q_Q^{rt}
+           \mathcal L_{j,\xi}\mathcal L_{j,1}^{-1},
+        \label{rallis-global-M}\\
+ \mu_{j,\xi}=M_{j,\xi}^{-1}
+   &=\rho_{j,\xi}q_Q^{-rt}
+           \mathcal L_{j,1}\mathcal L_{j,\xi}^{-1}.
+        \label{rallis-global-mu}
+\end{align}
+In particular the full source multiplier is
+\[
+ \mu_\xi=
+       q_Q^{-mrt}\left(\prod_{j=1}^m\rho_{j,\xi}\right)
+       \prod_{j=1}^m
+           \mathcal L_{j,1}\mathcal L_{j,\xi}^{-1}.
+\]
+The factors are nonzero on the actual source characters.
+These identities do not assert membership in an integral
+Hecke order.
+\end{proposition}
+\begin{proof}
+At every common split place, Lemma~\ref{new-order-local-rallis}
+gives $R_{j,1,w}/R_{j,\xi,w}=D_{j,\xi,w}/D_{j,1,w}$.
+The universal factor $c_r(q_w^{-N/2})$ cancels there.
+At a nonsplit place an unramified character of the norm-one
+torus is trivial: that torus is its own maximal compact subgroup.
+Thus the finite-order twist changes neither the Rallis factor
+nor the standard $L$-factor at those places.
+The common nonsplit product cancels as an operator. Thus the
+relative return is scalar on the split character space $V_x$,
+and with the common omission set $S_Q$ one has
+\[
+ \left.R_{j,1}R_{j,\xi}^{-1}\right|_{V_x}
+  =\left(\prod_{w\in Q}R_{j,1,w}(x)\right)
+    \frac{L^{S_Q}(s_0,\Pi_x\otimes\chi_{j,1}^{-1})}
+         {L^{S_Q}(s_0,\Pi_x\otimes\chi_{j,\xi}^{-1})}\,I_{V_x}.
+\]
+Here one $R_{j,1,w}$ accounts for the whole split pair
+$\{w,\bar w\}$. At $w\in Q$ the source and the untwisted
+character are unramified. The twist has nontrivial tame inertia
+at both $w$ and $\bar w$, so the twisted tensor representation
+has no inertia invariants and its standard Euler factors are
+one. The untwisted factor is
+\[
+ R_{j,1,w}(x)=c_r(q_w^{-N/2})
+      L_w(s_0,\Pi_x\otimes\chi_{j,1}^{-1})
+      L_{\bar w}(s_0,\Pi_x\otimes\chi_{j,1}^{-1}).
+\]
+Reinsert precisely these untwisted Euler factors. This changes
+both $L$-values to the fixed omission set $S_0$ and gives
+\begin{equation}\label{rallis-global-before-cQ}
+ \left.R_{j,1}R_{j,\xi}^{-1}\right|_{V_x}
+       =C_Q\frac{L_{j,1}(x)}{L_{j,\xi}(x)}I_{V_x},\qquad
+ C_Q=\prod_{w\in Q}c_r(q_w^{-N/2}).
+\end{equation}
+The explicit local numerator and \source, \S21, give
+\[
+ C_Q=\prod_{w\in Q}\prod_{i=0}^{r-1}(1-q_w^{i-N})
+    =\prod_{w\in Q}\prod_{t<a\le t+r}(1-q_w^{-a}),
+ \qquad c_Q=q_Q^{rt}C_Q.
+\]
+Insert \eqref{rallis-global-before-cQ} into the definition
+$M_{j,\xi}=(c_Q/\rho_{j,\xi})R_{j,1}^{-1}R_{j,\xi}$.
+This proves both displayed formulas with the stated inverse
+orientation. All products are taken in the commuting complex
+Hecke image. Their factors are nonzero in this convergence
+range; alternatively the positive injective first-lift Gram
+identity proves invertibility of the Rallis factors used here.
+There are finitely many distinct source characters, so their
+$L$-values define $\mathcal L_{j,\xi}$ in the complex Hecke
+image by its characteristic-zero idempotents. This last
+observation supplies no integral idempotents.
+\end{proof}
+
+\paragraph{Criticality for the actual first lifts.}
+
+The rank normalization in this assertion is verifiable directly
+in the pinned source: \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/AuxiliaryPair.lean}
+{\texttt{AuxiliaryPair}, definitions \texttt{charW}, \texttt{charV}},
+and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean}
+{\texttt{Rows}, definition \texttt{descentPair}}.
+Write $\omega_j$ for its untwisted $U(1)$ character, of weight
+$-w_j(v)$, and $\upsilon_{U(1)}$ for the character whose base
+change is $\upsilon^2$. The first target character is
+\[
+ b_{j,\xi}=(\omega_j\xi^j)\upsilon_{U(1)}^{N/2}.
+\]
+Thus $\chi_{j,\xi}(x)=(\omega_j\xi^j)(x/\bar x)$,
+with no residual splitting-character power.
+
+\begin{lemma}[The special-value point is critical]
+\label{rallis-global-critical}
+The integer $s_0=(5r+1)/2$ is critical for every
+$\Pi_x\otimes\chi_{j,\xi}^{-1}$ in
+\eqref{rallis-global-L-definition}: its archimedean factor
+at $s_0$ and the contragredient archimedean factor at
+$1-s_0$ are both regular.
+If $T_{j,x}$ denotes the normalized main row of \source,
+\S17, and $a_{\xi^j}$ the avatar of
+$\xi^{-j}(x/\bar x)$, the same value in geometric Galois
+normalization is
+\begin{equation}\label{rallis-global-main-row}
+ L_{j,\xi}(x)
+       =L^{S_0}(t,T_{j,x}\otimes a_{\xi^j}).
+\end{equation}
+This notation denotes the complex Euler factors of the
+compatible system; it is not a $p$-adic Euler product.
+\end{lemma}
+\begin{proof}
+For this archimedean assertion use the actual good rank-$r$
+source. Its primitive Green type gives the cuspidal base change
+and its transport to $W_m$ in \source, \S10, ``Changing the
+archimedean packet member.'' Its parameter at infinity is
+the prescribed regular unitary parameter. We do not infer this
+from the infinitesimal character of an arbitrary noncuspidal
+ambient base change.
+Put $h=r^8$ and use the actual parameters of \source, \S16:
+\[
+ w_j(v)=\kappa(v)+(2j+1)h,\qquad
+ \lambda_q(v)=
+ \begin{cases}
+   k/2-1-q,&q<k-1,\\
+   h-w_i(v),&q=k-2+i,\quad 1\le i\le m.
+ \end{cases}
+\]
+The source infinitesimal parameters are $\lambda_q(v)$,
+and the inverse target splitting character has exponent
+$w_j(v)$ at the CM embedding. Hence the complex local
+factors, with $\Gamma_{\C}(z)=2(2\pi)^{-z}\Gamma(z)$, are
+\[
+ \prod_{q=0}^{r-1}
+        \Gamma_{\C}\bigl(s+|\lambda_q(v)+w_j(v)|\bigr).
+\]
+The finite-order twist has trivial infinity type. On the
+second parameter block,
+$\lambda_q+w_j=(2(j-i)+1)h$, so its absolute value is at
+least $h$. On the first block it is at least
+$w_j-(k/2-1)>h$, by the source's
+$2h^2+t<\min_v\kappa(v)$ and $k\le r$.
+Also $3t\le h$, so $s_0\le h$.
+Every gamma argument at $s_0$ and at $1-s_0$ is therefore
+a positive integer. Negating the parameters for the
+contragredient leaves their absolute values unchanged.
+This proves the asserted criticality.
+
+The main-row normalizing character is the avatar
+$\theta_j$ of $\omega_j^{-1}(x/\bar x)|x|^{(r-t)/2}$,
+whereas the actual Rallis character is the avatar of
+$(\omega_j\xi^j)^{-1}(x/\bar x)|x|^{N/2}$.
+Since $N/2-(r-t)/2=t$, one has
+\[
+ \nu_{j,\xi}=\theta_j a_{\xi^j}\chi_p^t,
+ \qquad R_x\otimes\nu_{j,\xi}
+          =T_{j,x}\otimes a_{\xi^j}\chi_p^t.
+\]
+At geometric Frobenius $\chi_p^t=q_w^{-t}$; shifting the
+Euler-variable by $t$ proves \eqref{rallis-global-main-row}.
+\end{proof}
+
+\begin{corollary}[The same value on the dual main row]
+\label{rallis-global-dual-value}
+Put $S_{j,x,\xi}=T_{j,x}\otimes a_{\xi^j}$. Then
+\[
+ L_{j,\xi}(x)
+       =L^{S_0}(t,S_{j,x,\xi})
+       =L^{S_0}(1,S_{j,x,\xi}^{\vee}).
+\]
+The second equality uses conjugation of finite places and
+the polarization; it does not use a functional equation.
+\end{corollary}
+\begin{proof}
+The raw polarization and
+$\theta_j\theta_j^c=\chi_p^{r-t}$ give
+$T_{j,x}^c\simeq T_{j,x}^{\vee}\chi_p^{1-t}$.
+Since $a_{\xi^j}a_{\xi^j}^c=1$, also
+$S_{j,x,\xi}^c\simeq S_{j,x,\xi}^{\vee}\chi_p^{1-t}$.
+The omission set $S_0$ is conjugation-stable, so relabelling
+the finite places $w\leftrightarrow\bar w$ gives
+$L^{S_0}(t,S_{j,x,\xi})=L^{S_0}(t,S_{j,x,\xi}^c)$.
+In geometric-Frobenius normalization, a twist by
+$\chi_p^{1-t}$ shifts the Euler-variable from $t$ to $1$.
+This proves the equality factor by factor in the same ordinary
+convergence region. No relation between this value and a
+Selmer-group size is inferred here.
+\end{proof}
+
+\paragraph{The period normalization required for an integral result.}
+
+For each $j,x$ choose one nonzero source vector $y_x\in V_x$,
+independently of the tame twist, and put
+\[
+ g_{j,\xi}(x;y_x)
+        =\frac{\|\Theta_{j,\xi}y_x\|^2}{\|y_x\|^2}>0.
+\]
+The single-lift Gram identity and
+Proposition~\ref{rallis-global-ratio} give
+\[
+ \left.\Theta_{j,\xi}^*\Theta_{j,\xi}\right|_{V_x}
+   =q_Q^{rt}\frac{L_{j,\xi}(x)}{L_{j,1}(x)}
+          \left.\Theta_{j,1}^*\Theta_{j,1}\right|_{V_x}.
+\]
+Consequently a nonzero theta period for this fixed choice is
+\[
+ \Omega_j^\theta(x;y_x)=\frac{L_{j,1}(x)}{g_{j,1}(x;y_x)},\qquad
+ g_{j,\xi}(x;y_x)
+       =\frac{q_Q^{rt}L_{j,\xi}(x)}{\Omega_j^\theta(x;y_x)}.
+\]
+The period may depend on $y_x$. No individual Gram operator
+is asserted to be scalar on the entire multiplicity space;
+only the relative return has that property.
+This identifies the needed period convention; defining these
+complex periods does not prove that the normalized values form
+an integral Hecke-valued family. The common archimedean gamma
+factor cancels in the twist ratio. Algebraicity with any other
+period convention still requires its exact comparison with
+this normalization, including finite character or Gauss factors.
+Neither an arbitrary period on each eigenline nor a scalar
+algebraicity theorem supplies congruences in the source order.
+
+\begin{proposition}[A sufficient integral special-value theorem]
+\label{rallis-global-integral-interface}
+Fix $p$, a common coefficient valuation ring $R$, and a
+source order $\mathbb T$ with proved integral ambient terminal
+realizations. One may take $\mathbb T=\mathbb T_{{\rm src},p}$
+or the order $\mathbb B_p$ above. All local source tuples in
+this statement are read through $\iota$. Set
+\[
+ \mathfrak d_{\mathbb T,p}(\mu_\xi)
+       =\{t\in\mathbb T:t\mu_\xi\in\mathbb T\}.
+\]
+Suppose one period normalization $\Omega_j(x)\ne0$, independent
+of the tame twist, supplies elements
+$F_{j,1},F_{j,\xi}\in\mathbb T$ with evaluations
+\[
+ F_{j,1}(x)=\iota\frac{L_{j,1}(x)}{\Omega_j(x)},\qquad
+ F_{j,\xi}(x)=\iota\frac{q_Q^{rt}L_{j,\xi}(x)}{\Omega_j(x)}.
+\]
+Suppose also that $a_{j,p}\in R\setminus\{0\}$ and
+$a_{j,p}\iota\rho_{j,\xi}\in R$. Then
+\begin{equation}\label{rallis-global-witness}
+ t_{\xi,p}=\prod_{j=1}^m a_{j,p}F_{j,\xi}
+              \in\mathfrak d_{\mathbb T,p}(\mu_\xi),\qquad
+ t_{\xi,p}\mu_\xi
+      =\prod_{j=1}^m(a_{j,p}\iota\rho_{j,\xi})F_{j,1}.
+\end{equation}
+It is invertible on the characteristic-zero source. With
+$v_p(p)=1$, its determinant cost is
+\[
+ v_p\det(t_{\xi,p}|_V)
+   =\sum_{j=1}^m
+        \left(Dv_p(a_{j,p})+v_p\det(F_{j,\xi}|_V)\right).
+\]
+Consequently the required selected-column finite estimate follows
+from such a theorem at every coefficient embedding, using the
+already selected twist simultaneously for all $j$, provided
+there are bounds uniform over embeddings above $p$ whose total
+determinant cost is $O(nfaL)$ after multiplication by $\log p$
+and summation over $p$.
+\end{proposition}
+\begin{proof}
+The period cancels at each source character. Equation
+\eqref{rallis-global-mu} therefore becomes
+$\mu_{j,\xi}=\iota\rho_{j,\xi}F_{j,1}F_{j,\xi}^{-1}$.
+Multiplying in the commutative generic fibre proves
+\eqref{rallis-global-witness}, and both displayed products
+belong to $\mathbb T$. Nonvanishing gives invertibility.
+The determinant identity is multiplicativity. The integral
+transfer and denominator-ideal criterion proved above then
+give the exterior-power estimate with this same cost.
+\end{proof}
+
+The hypothesis is membership in the order $\mathbb T$, so it
+includes congruences between distinct source Hecke characters.
+Coordinatewise integral values alone do not satisfy it.
+A construction which omits Euler factors above $p$ must
+also reinsert their exact relative factors in
+\eqref{rallis-global-mu}, with their integral-order denominator
+cost accounted for. The fixed-set definition
+\eqref{rallis-global-L-definition} cannot be replaced by a
+$p$-depleted value without this step.
+
+The results of \source, \S\S19--25, supply three different
+ingredients: the all-prime distributions of rank-one Hecke
+character values used in $\rho_{j,\xi}$; the actual theta
+pairings and the complex Gram identities above; and the
+Ribet operators clearing tested projections onto true lift
+images. Their stated conclusions do not supply the elements
+$F_{j,\xi}$, their mutual source-order congruences, or the
+determinant bound in Proposition~\ref{rallis-global-integral-interface}
+for the rank-$r$ standard values
+\eqref{rallis-global-main-row}. The new identity isolates
+precisely that remaining special-value problem. It does not
+turn the divergent products of uncanceled local denominators
+into a convergent $p$-adic construction.
+
+\paragraph{What existing special-value theorems provide.}
+Guerberoff's period relation \cite[Theorem 1]{guerberoff}
+identifies critical standard values in the convergence range
+up to coefficient-field factors and specified periods. It is
+not an integral-order denominator estimate. The ordinary-family
+construction of Eischen--Harris--Li--Skinner
+\cite[Main Theorem 9.2.2]{ehls} includes congruence and local
+factors and assumes its Gorenstein, multiplicity and minimality
+hypotheses. Eischen--Wan \cite[Theorem 1.2]{eischenwan}
+also treats certain nonordinary unramified principal-series
+forms at odd split primes, but its interpolation has a
+form-and-prime-dependent normalizing constant. These results
+are possible inputs to a further construction. None of these
+stated conclusions, without additional hypotheses and
+normalization estimates, supplies the all-prime,
+all-source-character determinant budget required above.
+
 \subsection{Common-carrier lattices and tested reverse maps}
 \label{carrier-section}
 
@@ -2936,6 +3810,88 @@ operator still requires an integral comparison through the
 theta tower. The complex Hecke-module identification alone
 does not provide that comparison.
 
+
+\subsection{Generating the untwisted image by an integral order}
+\label{joint-order-saturation-section}
+
+The exact common-source identity is
+\[
+ C_{j,\xi}=\mu_{j,\xi}C_{j,1},\qquad
+ \mu_{j,\xi}=M_{j,\xi}^{-1}
+       =\frac{\rho_{j,\xi}}{c_Q}R_{j,\xi}^{-1}R_{j,1}.
+\]
+Indeed, \eqref{eq:common-source-comparison} at the trivial twist,
+where $c_Q=\rho_{j,1}=1$, gives
+$R_{j,1}C_{j,1}=A_j^{-1}U_j$; multiplication proves the identity
+without commuting $U_j$ past a Rallis factor.  The following
+criterion can therefore avoid estimating $C_{j,1}^{-1}$ directly,
+\emph{after} a compatible common lattice has been established.
+
+\begin{proposition}[Saturation under a commuting integral order]
+\label{joint-order-saturation}
+Let $R$ be a discrete valuation ring with fraction field $F$,
+uniformizer $\pi$, and $|\pi|<1$.  Let $L\subset V$ be a rank-$D$
+lattice, and let $\mathcal A\subseteq\End_R(L)$ be a unital
+$R$-algebra. Suppose $C_1,\mu,\Lambda\in\mathrm{GL}_F(V)$,
+$C_\xi=\mu C_1$, and
+\[
+ \Lambda L\subseteq L,\qquad
+ \Lambda C_\xi L\subseteq L,\qquad
+ B:=\Lambda\mu\ \hbox{commutes with }\mathcal A.
+\]
+Set
+\[
+ J=\mathcal A C_1L
+     :=\sum_{a\in\mathcal A}aC_1L,\qquad
+ \Gamma=L\cap J.
+\]
+Write the elementary-divisor exponents of $\Gamma\subseteq L$
+as $0\le a_1\le\cdots\le a_D$, and those of $\Lambda L\subseteq L$
+as $0\le\ell_1\le\cdots\le\ell_D$.  For $1\le n\le D$ put
+$s_n=\sum_{i=D-n+1}^{D}a_i$ and
+$t_n=\sum_{i=D-n+1}^{D}\ell_i$.  In the exterior lattice norm,
+\begin{equation}\label{joint-order-saturation-bound}
+ \norm{\exn\mu}_L
+ \le |\pi|^{-t_n-s_n}
+ \le |\det\Lambda|^{-1}|\pi|^{-s_n}
+ \le |\det\Lambda|^{-1}
+                  |\pi|^{-\length_R(L/\Gamma)}.
+\end{equation}
+If $J\supseteq L$, then $\Lambda\mu\in\End_R(L)$ and $s_n=0$.
+\end{proposition}
+\begin{proof}
+Since $\mathcal A$ is a submodule of the finite free module
+$\End_R(L)$, it is finite over $R$; hence $J$ is a full lattice.
+For $a\in\mathcal A$ and $x\in L$,
+\[
+ B(aC_1x)=aBC_1x=a\Lambda C_\xi x\in L.
+\]
+Thus $BJ\subseteq L$.  Choose an integral basis matrix $U$
+for $\Gamma\subseteq L$.  The matrix $BU$ is integral, and
+$\mu=\Lambda^{-1}(BU)U^{-1}$.  Smith normal form gives
+$\norm{\exn\Lambda^{-1}}_L=|\pi|^{-t_n}$ and
+$\norm{\exn U^{-1}}_L=|\pi|^{-s_n}$.
+Exterior submultiplicativity proves the first inequality;
+$t_n\le\sum_i\ell_i$ and $s_n\le\sum_i a_i$ prove the others.
+If $J\supseteq L$, the inclusion $BJ\subseteq L$ gives $BL\subseteq L$.
+\end{proof}
+
+The commutation assumption holds, for example, when both
+$\Lambda$ and $\mu$ commute with $\mathcal A$.  Enlarging a
+compatible integral order can enlarge $J$ and reduce this
+saturation cost, provided commutation is retained.  Scalarity
+alone does not prove $J\supseteq L$ or bound $s_n$.
+Moreover, the conclusion $\Lambda\mu\in\End_R(L)$ is
+\emph{not} membership in $\mathcal A$; the integral centralizer
+can be larger than the chosen order.  Applying integral Hecke
+transfer still requires an expression in the transferable
+source order, or a separately established compatible terminal
+lattice.  In the actual comparison, the known auxiliary
+integrality is measured on its prescribed image lattice.
+Pulling it back through $B_{j,\xi}$ does not identify that
+lattice with the untwisted or terminal lattice.  These lattice
+and transport requirements, and a summable bound for the
+resulting $s_n$, remain to be proved.
 
 \subsection{The direct one-lift pairing supplies a joint multiplier}
 
@@ -3560,6 +4516,23 @@ to an implication without additional costs, not a counterexample
 to the desired global estimate: at other primes the column
 $X_1$ can have denominators, and their global clearing cost
 cannot be discarded.
+
+The same model gives a lower bound for every denominator witness.
+Its two selected-twist image lines are integrally split, so take
+the scalar order $R\times R$ and write
+$\mu=M_\xi^{-1}=\operatorname{diag}(c^{-1},c)$ in an adapted
+lattice basis. Since $v_p(c)=2N$,
+\[
+             \mathfrak d_{R\times R}(\mu)=p^{2N}R\times R.
+\]
+Every invertible scalar witness has determinant valuation at
+least $2N$. Even if one allows the full matrix order
+$\mathrm M_2(R)$, integrality of both $T$ and $T\mu$ forces
+the first column of $T$ to be divisible by $p^{2N}$, hence
+$v_p(\det T)\ge2N$. Equality is attained by
+$T=\operatorname{diag}(p^{2N},1)$. Thus scalarity of the
+actual clearers and enlargement of their order do not by
+themselves bound the normalized relative denominator.
 \end{example}
 
 
@@ -3710,6 +4683,34 @@ unbounded valuation at each coefficient prime
 \ref{new-order-residual-criterion}, and
 \ref{new-order-actual-phase}). This does not rule out
 cancellation in the normalized global relative return.
+\item Every actual good spherical system has a unique finite
+type tuple, including with multiplicity. The existing Ribet
+clearers lie in the central order $\mathbb B_p$ with integral
+terminal realizations. Away from the two old primes,
+$\mathbb B_p=\mathbb T_p$: tame trace interpolation and
+$\bigl(\operatorname{lcm}_{d\le r}(q^d-1)\bigr)^r r!
+\mid|\mathrm{GL}_{5r^2}(\mathbb F_q)|$ show that the existing
+factor $c$ already clears the projectors. No additional
+determinant cost is charged
+(Lemmas~\ref{global-order-type-scalar},
+\ref{global-order-type-transfer},
+\ref{global-order-group-divisibility}, and
+Proposition~\ref{global-order-ribet-membership}).
+\item The global normalized inverse is exactly
+\[
+ \mu_{j,\xi}(x)=\rho_{j,\xi}q_Q^{-rt}
+                    \frac{L_{j,1}(x)}{L_{j,\xi}(x)},\qquad
+ L_{j,\xi}(x)=L^{S_0}\left(\frac{5r+1}{2},
+                         \Pi_x\otimes\chi_{j,\xi}^{-1}\right).
+\]
+The twist-place numerator cancels $c_Q$, the point is critical,
+and the same value is $L^{S_0}(1,(T_{j,x}\otimes a_{\xi^j})^\vee)$.
+The integral special-value interface retains the exact periods,
+source-order congruences and determinant cost as hypotheses
+(Proposition~\ref{rallis-global-ratio},
+Lemma~\ref{rallis-global-critical},
+Corollary~\ref{rallis-global-dual-value}, and
+Proposition~\ref{rallis-global-integral-interface}).
 \item On an auxiliary image,
 $K_\xi^{\rm rel}=F_1^{-1}F_\xi$ with integral common adjoints.
 The exact extra selected-column index is
@@ -3719,6 +4720,12 @@ the paired full-index identity records the remaining
 discriminant difference
 (Propositions~\ref{carrier-selected-index} and
 \ref{carrier-paired-discriminant}).
+\item On a compatible common lattice, the order-generated
+untwisted image $J=\mathcal A C_1L$ gives the sharper extra
+cost from the largest $n$ elementary divisors of
+$L\cap J\subseteq L$. This can avoid a direct inverse bound;
+the required saturation and terminal compatibility remain
+additional hypotheses (Proposition~\ref{joint-order-saturation}).
 \item The product formula only needs a bound for the joint fixed
 determinant $\gamma\Delta_1$. For one lift the selected
 multiplier converts the relative determinant exactly into the
@@ -3759,11 +4766,23 @@ $t_{p,\iota}\in\mathfrak d_p(M_{\theta_\iota}^{-1})$ with
  \log|\iota\det(t_{p,\iota}|_V)|_p^{-1}\le\ell_p,
  \qquad \ell_p\ge0,\qquad \sum_p\ell_p=O(nfaL).
 \]
-Integral transfer adds no further spectral-projector loss.
-Alternatively, bounded divided differences or scalar fractional
-order membership would suffice. The existing selected-twist
-projection theorem does not establish any of these assertions
-for the particular normalized global relative return.
+The order may be the original $\mathbb T_p$ or the transferable
+enlargement $\mathbb B_p$; they differ only possibly at the two
+old primes. Integral transfer adds no further spectral-projector
+loss. The existing clearers themselves now belong to this order,
+but their products with $M_{\theta_\iota}^{-1}$ are not known to
+do so. Alternatively, bounded divided differences or scalar
+fractional-order membership would suffice.
+
+Proposition~\ref{rallis-global-ratio} identifies the function
+in this problem exactly as a normalized ratio of critical
+standard $L$-values. Proposition~\ref{rallis-global-integral-interface}
+specifies sufficient integral interpolation and determinant
+bounds, with a common period across twists and all local
+normalizing factors retained. Criticality and individual
+algebraicity do not prove these bounds. The source's rank-one
+value distributions and selected-twist projection theorem do
+not establish the required rank-$r$ source-order assertion.
 Multiplying the explicit untwisted one-place denominator
 witnesses cannot give a bounded witness: their determinant
 valuations are unbounded along the eligible split primes.
@@ -3806,5 +4825,21 @@ revision \texttt{72fead102f66}, file
 definition \texttt{gridSigns} and lemmas
 \texttt{negCount\_gridSigns\_eq\_sum}, \texttt{negCount\_gridSigns},
 lines 85--92 and 178--196 in that revision.
+\bibitem{guerberoff}
+Lucio Guerberoff, \emph{Period relations for automorphic forms
+on unitary groups and critical values of $L$-functions},
+Documenta Math. \textbf{21} (2016), 1397--1458,
+\href{https://doi.org/10.4171/DM/X5}{doi:10.4171/DM/X5}.
+\bibitem{ehls}
+Ellen Eischen, Michael Harris, Jianshu Li and Christopher Skinner,
+\emph{$p$-adic $L$-functions for unitary groups},
+Forum Math. Pi \textbf{8} (2020), e9,
+\href{https://doi.org/10.1017/fmp.2020.4}{doi:10.1017/fmp.2020.4};
+\href{https://arxiv.org/abs/1602.01776v5}{arXiv:1602.01776v5}.
+\bibitem{eischenwan}
+Ellen Eischen and Xin Wan, \emph{$p$-adic Eisenstein series and
+$L$-functions of certain cusp forms on definite unitary groups},
+\href{https://arxiv.org/abs/1404.7153}{arXiv:1404.7153},
+Theorem 1.2.
 \end{thebibliography}
 \end{document}

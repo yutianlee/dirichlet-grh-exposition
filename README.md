@@ -21,7 +21,7 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 45 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 57 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
 The note constructs a comparison on the actual terminal theta image:
 
@@ -34,14 +34,33 @@ $$
 
 The fixed form is positive, so any independent short list of rank $n\ge D/2$ is nondegenerate. Its clearing-index cost is $o(nfa\log b)$, and the untwisted identity contributes no operator cost at any coefficient embedding. Relative gluing maps and finite Hecke interpolation give algebraic ambient extensions without assuming that the true lift images are algebraic subspaces.
 
-The new finite-place calculations provide more precise alternatives to splitting all good Hecke eigenspaces:
+The global arithmetic target now has an exact special-value form. For each first lift, let
+
+$$
+L_{j,\xi}(x)=L^{S_0}\!\left(\frac{5r+1}{2},\Pi_x\otimes\chi_{V,j,\xi}^{-1}\right).
+$$
+
+Here $S_0$ is the fixed old omission set, $q_\xi=\mathrm NQ_\xi$, and $t=5r$. The note proves
+
+$$
+\mu_{j,\xi}(x)=\rho_{j,\xi}q_\xi^{-rt}
+\frac{L_{j,1}(x)}{L_{j,\xi}(x)}.
+$$
+
+The omitted twist-place factors cancel against the original scalar $c_Q$. The explicit weights prove that the evaluation point is critical. In the main-row Galois normalization the same value is $L^{S_0}(t,T_{j,x}\otimes a_{\xi^j})=L^{S_0}(1,(T_{j,x}\otimes a_{\xi^j})^\vee)$. This last equality uses conjugation and polarization, with no inference about Selmer-group sizes.
+
+The finite-place calculations give the following results:
+
+- **The actual good types introduce no new clearing cost.** Each source spherical Hecke character determines exactly one good finite-type tuple, even when its multiplicity is greater than one. The existing Ribet clearers belong to a central order $\mathbb B_p$ that has integral terminal realizations at every coefficient prime. Away from the two old level primes it equals the original spherical order: an explicit degree-$r$ tame trace projector has denominator dividing the group-order factor already paid for in the manuscript. No additional factor of $c$, factorial in $D$, or spectral splitting cost is added.
 
 - **Integral transfer through the actual tower.** Integral source spherical Hecke expressions, including inverse central translations, have integral ambient terminal realizations. For the particular relative function $\mu_\xi=M_\xi^{-1}$, an invertible element $t$ with both $t$ and $t\mu_\xi$ in the integral source Hecke order gives $\|\bigwedge^n E_\xi\|_p\le|\det(t|_V)|_p^{-1}$. The determinant is charged once. Newton divided differences give a concrete membership test for this particular function.
 - **An explicit local Rallis calculation.** At one common off-level split place, the relative factor is $D_\xi D_1^{-1}$ for two explicit integral Hecke-polynomial expressions. A lattice-counting proof fixes the normalization. The actual evaluation arguments are global avatar values, and residual-identity Frobenius places show that multiplying all the uncanceled local denominators gives unbounded valuation at each coefficient prime. A global argument must retain cancellation or construct the normalized function arithmetically.
 - **The exact index for selected auxiliary columns.** The reverse map factors as $F_1^{-1}F_\xi$ through the common adjoint image. For $\Gamma=F_\xi X(R^n)$, the additional clearing index is the length of $\Gamma/(\Gamma\cap F_1L_1)$, computable from the maximal minors of an augmented matrix. The calculation can be restricted to the selected rank-$n$ carrier. Paired discriminants record the residual cost without assuming a valuation-preserving complex conjugation.
 - **A joint determinant multiplier.** The product formula only needs a bound for $\gamma\Delta_1$, not separate bounds for its two factors. For one lift a selected multiplier converts the relative determinant exactly into the direct integral gluing pairing. A mixed-chain identity identifies the additional endpoint transports and cross-carrier contractions required in the full tower. A correlated countermodel shows why the full determinant witness alone does not supply the selected finite estimate.
 
-The remaining requirement is a uniform finite-place bound for the normalized global relative return, or its tested determinant, with total additional cost $O(nfa\log b)$. The existing projection-clearing theorem does not establish the required source-order membership or the bounds for the mixed-chain contractions. The one-lift results do not automatically transfer the terminal short-column estimates to the auxiliary targets.
+A further saturation criterion can replace a direct untwisted inverse bound by the largest $n$ elementary divisors of $L\cap(\mathcal A C_1L)\subseteq L$, once a compatible lattice is supplied. It distinguishes integrality in $\operatorname{End}(L)$ from membership in a transferable Hecke order. The existing correlated countermodel also shows that even a full matrix order need not yield a cheap relative denominator.
+
+The remaining requirement is a uniform finite-place bound for the normalized global relative return, or its tested determinant, with total additional cost $O(nfa\log b)$. The new special-value criterion states exactly what would suffice: integral Hecke-valued critical values with a common period across twists, all local factors retained, and a bounded determinant for the denominator witness. The existing clearers now belong to the appropriate source order, but their products with $\mu_\xi$ are not known to do so. The source's rank-one distributions do not themselves establish this rank-$r$ assertion. The direct-pairing alternative still needs the mixed-chain contraction and endpoint transport bounds.
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
