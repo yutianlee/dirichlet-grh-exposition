@@ -61,8 +61,10 @@ by the length of a finite group of traceless adjoint deformations.
 At the available error scale one may impose the unramified condition
 at all old places away from the coefficient prime. A weighted choice
 of short columns gives a sufficient bound in terms of the mean and
-root mean square of the source depths. The uniform arithmetic
-estimate remains open. The 664-page exposition uses its completed
+root mean square of the source depths. We also give a finite-level
+ray class bound and a rank test on the short columns. Surjectivity
+onto one eigenspace of an explicit involution would suffice. The
+uniform estimate remains open. The 664-page exposition uses its completed
 determinant.
 \end{abstract}
 
@@ -71,7 +73,7 @@ determinant.
 This note refers to the 664-page exposition at the fixed revision
 \href{https://github.com/yutianlee/dirichlet-grh-exposition/tree/f7cf4eca97da032999658dad8c19f9abcbac21bb}{\texttt{f7cf4eca97da}}, dated
 3 December 2026 \source. Section and page references below refer to that
-revision. The main manuscript is not changed by this note.
+revision. The revised exposition points to the conditions for replacing its completed determinant.
 
 Write $D>0$ for the dimension of the good source space and $n$ for the
 number of independent selected columns. The scale parameters satisfy
@@ -6571,7 +6573,7 @@ a polarized rational Selmer group over the totally real field with
 specified local conditions. The integral lengths here require
 an additional estimate as the source and coefficient place vary.
 
-\paragraph{A finite test for a split local factor.}
+\paragraph{The unrestricted residual calculation.}
 The derivation argument in Proposition~\ref{source-strict-adjoint}
 also applies with residue-field coefficients $k=R/\pi$. Put
 $U=\operatorname{ad}^0(L_x/\pi L_x)$ and let $K/E$ be the finite
@@ -6604,9 +6606,10 @@ vanishes, inflation--restriction puts the original class in the image
 of $H^1(\Gamma,U)$. Local inflation is injective, so the strict
 condition puts it in the displayed kernel. Under the two vanishings
 $\operatorname{Hom}_R(I/I^2,k)=0$. Nakayama first gives $I/I^2=0$,
-then $I=0$ because $I$ lies in the maximal ideal of $A$. This finite
-test is sufficient. A surviving cohomology class still has to come
-from the source Hecke algebra to contribute to its deformation module.
+then $I=0$ because $I$ lies in the maximal ideal of $A$. Proposition~\ref{strict-global-euler} shows that these two
+unrestricted vanishings cannot occur together at the actual ranks.
+The smaller ray group in Section~\ref{sec:geometric-source} uses the
+coefficient-place condition on deformations that come from the Hecke algebra.
 
 \subsection{Choosing the short span with the source costs as weights}
 
@@ -6816,6 +6819,757 @@ This is a model for the lattice and comparison identities. The
 primitive local Galois structure in Proposition~\ref{source-strict-adjoint}
 is an additional input in the arithmetic family.
 \end{example}
+
+\section{Coefficient-place conditions on the source deformations}
+\label{sec:geometric-source}
+The integral cotangent bound in Proposition~\ref{source-strict-adjoint}
+places the Hecke deformations in a global cohomology group with one
+strict old local condition. We compute the size forced on that
+ambient group and impose the coefficient-place conditions satisfied
+by the automorphic classes themselves.
+
+\subsection{The size of the unrestricted adjoint group}
+
+Keep the local factor $A$, the evaluation ideal $I$, the stable
+lattice $L_x$ and the primitive old place $w\nmid p$ of
+Proposition~\ref{source-strict-adjoint}. Write $r$ for the raw
+rank, $q=|k_w|$, $R_j=R/\pi^j$ and
+$U_j=\operatorname{ad}^0 L_x\otimes_R R_j$ for $j\ge1$.
+Put $[r]_q=1+q+\cdots+q^{r-1}$.
+
+\begin{proposition}[Euler characteristic at a primitive old place]
+\label{strict-global-euler}
+The kernel of restriction from $H^1(G_{E,S},U_j)$ to
+$H^1(G_{E_w},U_j)$ has length at least
+\[
+ jf(r^2-1)+\length_R H^2(G_{E,S},U_j)
+                 -\min\{j,v_\pi([r]_q)\}.
+\]
+Consequently the two vanishings in the unrestricted residual
+test of \S\ref{sec:fixed-source-arithmetic} cannot hold
+simultaneously for any of the source systems.
+\end{proposition}
+\begin{proof}
+The integral span of the primitive decomposition group is the full
+matrix algebra. Thus the invariants of $U_j$, locally at $w$ and
+globally, are the same scalar matrices, with scalars in $R_j[r]$.
+The global Euler characteristic formula over the totally imaginary
+field $E$ of degree $2f$ gives
+\[
+ \length_R H^1(G_{E,S},U_j)
+ = jf(r^2-1)+\length_R H^0(G_{E,S},U_j)
+            +\length_R H^2(G_{E,S},U_j).
+\]
+This holds also at $p=2$. At $w\nmid p$ the local Euler
+characteristic is zero in additive notation. Local Tate duality
+identifies the length of $H^2(G_{E_w},U_j)$ with that of the
+invariants of its Tate dual
+\cite[Ch.~I, Corollary 2.3 and Theorems 2.8 and 5.1]{milne-source-adt}.
+For the underlying additive dual one may choose a character of
+$R_j$ nontrivial on its socle. Its kernel contains no nonzero
+$R_j$-ideal, so multiplication followed by this character gives
+a perfect additive pairing on $R_j$. The trace pairing now
+identifies the Tate dual of $U_j$ with
+$(M_r(R_j)/R_j1)(1)$. Indeed the trace pairing on all matrices
+is perfect and the annihilator of the trace-zero matrices consists
+of the scalars. This computation also holds when $p\mid r$.
+
+In the primitive eigenbasis, a matrix invariant modulo scalars under
+the chosen inertia generator is diagonal modulo scalars. Each
+off-diagonal entry is multiplied by an eigenvalue ratio whose
+difference from $1$ is a unit. Conversely all diagonal matrices
+commute with inertia, and the cyclotomic twist is unramified at $w$.
+Arithmetic Frobenius permutes the diagonal coordinates cyclically.
+With $T$ denoting that cycle, the diagonal module modulo scalars is
+$R_j[T]/(1+T+\cdots+T^{r-1})$. The kernel of $qT-1$ has the
+same length as its cokernel. Evaluation at $q^{-1}$ identifies the
+cokernel with $R_j/[r]_qR_j$. Subtracting the local $H^1$ length
+from the global length proves the bound.
+
+For $j=1$ the lower bound is at least $f(r^2-1)-1>0$, since the
+constructed rank is $r=3^d\ge3$. The inflation--restriction and ray
+class argument of \S\ref{sec:fixed-source-arithmetic} applies to
+every class in this unrestricted strict kernel. If both terms of
+that test vanished, this kernel would be zero. The lower bound
+concerns the ambient group. The submodule coming from $I/I^2$
+can still vanish.
+\end{proof}
+
+\subsection{Torsion crystalline self-extensions and the ray modulus}
+
+\begin{proposition}[Integral realization of the coefficient-place condition]
+\label{source-torsion-crystalline}
+For $j\ge1$ every $R$-linear map $d:I/I^2\to R_j$ gives a
+self-extension of $L_x/\pi^j L_x$ that is a quotient of a stable
+lattice in two copies of the direct sum of the raw branches of $A$.
+At every coefficient place off the old level, this lattice belongs
+to a crystalline representation with the prescribed raw weights.
+At a coefficient place of the old level it belongs to a potentially
+crystalline representation.
+\end{proposition}
+\begin{proof}
+Set $D_j=R_j[\varepsilon]/(\varepsilon^2)$. The homomorphism
+\[
+ h_d(a)=\lambda_x(a)\bmod\pi^j+
+                \varepsilon d(a-\lambda_x(a))
+\]
+uses $I/I^2$ in its second term. Apply $h_d$ entrywise to the
+matrix representation $N(g)$ over $A$ constructed in
+Proposition~\ref{source-strict-adjoint}. Reduction modulo
+$\varepsilon$ and the submodule $\varepsilon D_j^r$ identify
+the two successive quotients with $L_x/\pi^j L_x$. The map
+\[
+ (A^r)^2\longrightarrow D_j^r,\qquad
+        (u,v)\longmapsto h_d(u)+\varepsilon h_d(v)
+\]
+is equivariant and surjective because the coefficient scalars
+already map onto $R_j$. Its source is a stable $R$-lattice.
+The generic fibre of $A$ is the product of the coefficient fields
+of its branches, split after our choice of coefficients. Hence the
+generic representation on $A^r$ is their direct sum. The asserted
+local properties follow from those of the individual raw rows in
+\source, \emph{The realized main rows and the remaining local
+comparisons} and \emph{Selmer conditions on the distinguished
+summands}. There are finitely many branches, so at an old
+coefficient place one finite extension suffices for all of them.
+\end{proof}
+
+Here is an explicit consequence at the residual level.
+For $u\mid p$, $u\nmid M$, assume $E_u/\mathbb Q_p$ is unramified.
+Let $H_u$ be the width from the smallest to the largest raw
+Hodge--Tate weight over all embeddings at $u$, and suppose
+$H_u\le p-2$. In the jump convention of \source, the raw jumps are
+$(r-1)/2-\epsilon_\sigma\lambda_i(v)$. The parameters in
+the proof of \eqref{rallis-global-main-row} give
+$|\lambda_i(v)|\le b+2mr^8$, hence $H_u\le 2(b+2mr^8)$.
+The width is independent of the sign convention for the jumps.
+For each fixed source these conditions hold at all places over
+every $p>2(b+2mr^8)+1$ prime to $M\operatorname{disc}(E)$.
+
+Take $K/E$ cut out by the raw residual representation and $z\mid u$
+in $K$. Let $\psi_{K_z/E_u}$ be the inverse Herbrand function,
+and put
+\[
+ B_z=1+\left\lfloor\psi_{K_z/E_u}\bigl(H_u/(p-1)\bigr)\right\rfloor
+ \ \le\ 1+\left\lfloor e(K_z/E_u)H_u/(p-1)\right\rfloor .
+\]
+In the residual ray class test of \S\ref{sec:fixed-source-arithmetic},
+replace the exponent at every such $z$ by $B_z$. Keep the original
+exponents at all other places. Vanishing of the two terms with this
+smaller modulus implies $I/I^2=0$ and $A=R$.
+
+Indeed Proposition~\ref{source-torsion-crystalline} with $j=1$ gives
+a lattice quotient killed by $p$. After a common cyclotomic twist
+the weights lie in $[0,H_u]$. Abrashkin's ramification theorem
+\cite{abrashkin-source-fl} gives trivial action on this quotient
+of every upper ramification group $G_{E_u}^t$ with
+$t>H_u/(p-1)$. The residual cyclotomic character is tame, so the
+same holds before the twist. On restriction to $G_K$ the raw residual
+action is trivial, so the corresponding additive homomorphism kills
+$G_{K_z}^s$ for $s>\psi_{K_z/E_u}(H_u/(p-1))$, by compatibility
+of upper numbering under change of base. Local reciprocity then
+shows it kills the principal units of depth $B_z$. The slopes of
+$\psi_{K_z/E_u}$ on $[0,\infty)$ are at most $e(K_z/E_u)$.
+This proves the bound and allows the smaller modulus in the same
+inflation--restriction proof. Since $E_u/\mathbb Q_p$ is unramified
+and $H_u\le p-2$, $B_z$ is strictly smaller than the earlier
+exponent $1+e_z+\lfloor e_z/(p-1)\rfloor$, where $e_z=v_z(p)$.
+The resulting vanishing has yet to be checked in this family.
+
+\paragraph{The finite residual image at large coefficient primes.}
+Write $k=R/\pi$ and $U=U_1$. For $p\ge2(r+1)$ one has
+$H^1(\Gamma,U)=0$. Indeed the matrix span at $w$ gives absolute
+irreducibility of the raw residual representation. Let $d$ be the
+largest dimension of an irreducible constituent of its restriction
+over $\bar k$ to the subgroup generated by the elements of $p$-power
+order. Since $d\le r$, the hypothesis of the adequacy theorem of
+Guralnick, Herzig, Taylor and Thorne
+\cite[Appendix, Theorem~9(i)]{ghtt-source-adequacy} holds. It gives
+$H^1(\Gamma,U\otimes_k\bar k)=0$. The cochain complex of the
+finite group commutes with scalar extension, yielding the assertion
+over $k$. In particular throughout the indicated large-$p$ range
+only the ray class term with the smaller modulus needs to be tested.
+For the original modulus the Euler bound and inflation--restriction
+in fact give $\dim_k\operatorname{Hom}_\Gamma(C,U)
+\ge f(r^2-1)-1$ in this range.
+
+At the residual level one may perform the smaller-modulus test over
+the projective kernel field. Indeed the scalar kernel $Z$ of
+$\Gamma\to\operatorname{PGL}_r(k)$ has order prime to $p$.
+Inflation identifies $H^1(\Gamma/Z,U)$ with $H^1(\Gamma,U)$,
+and the subgroup fixing $K^Z$ acts trivially on $U$. The restricted
+cocycle is therefore an additive equivariant homomorphism on
+$G_{K^Z}$. The same proof bounds its conductor using the local
+extensions $(K^Z)_z/E_u$ in place of $K_z/E_u$, and kills all
+decomposition groups over $w$. No scalar lift is needed to compute
+this ray class group.
+
+\paragraph{A finite upper bound for the projection depth.}
+Let $K_j/E$ be cut out by $L_x/\pi^jL_x$, put
+$\Gamma_j=\operatorname{Gal}(K_j/E)$ and
+$t=\lceil j/v_\pi(p)\rceil$.
+For the modulus below, let $C_j$ be the ray class group of $K_j$
+quotiented by its subgroup of $p^t$th powers and the classes of all
+primes over $w$.
+Use exponent one at the remaining old primes away from $p$ and
+omit the other primes away from $p$.  At $z\mid p$ the exponent
+$1+te_z+\lfloor e_z/(p-1)\rfloor$, with $e_z=v_z(p)$, suffices.
+At a place satisfying the unramified and weight hypotheses above
+one may take its minimum with
+\[
+ 1+\left\lfloor\psi_{K_{j,z}/E_u}
+                  (t-1+H_u/(p-1))\right\rfloor .
+\]
+Indeed deep enough principal units are $p^t$th powers by the local
+logarithm. In the crystalline range the self-extension is killed by
+$p^t$, so \cite{abrashkin-source-fl} gives the displayed bound.
+For $g\in G_{K_j}$ the underlying raw quotient is trivial. If a
+cyclotomic twist of the self-extension is trivial on $g$, its
+scalar twist on the quotient is therefore $1$ and its
+untwisted extension is trivial as well.
+
+Set
+\[
+ b_j=\length_R\ker\big[H^1(\Gamma_j,U_j)\to
+                     H^1(\Gamma_{j,w},U_j)\big]
+       +\length_R\operatorname{Hom}_{\Gamma_j}(C_j,U_j).
+\]
+The injection of Proposition~\ref{source-strict-adjoint} with
+$R_j$ coefficients, followed by restriction to $G_{K_j}$, has
+image in the indicated equivariant Hom. Its kernel injects by
+inflation--restriction into the indicated finite-group kernel.
+Consequently $\length_R\operatorname{Hom}_R(I/I^2,R_j)\le b_j$.
+If $b_j<j$ for even one $j$, no cyclic summand of $I/I^2$ has
+length at least $j$, by the elementary divisor theorem. Hence
+\[
+        s^{T_P}_{x,v}\le\length_R(I/I^2)\le b_j .
+\]
+This gives a sufficient test for a positive numerical bound with
+no prior bound on the exponent of $I/I^2$. The adequacy argument
+above applies to the residual group $\Gamma_1$.
+
+\subsection{Descent of the finite deformation classes to the totally real field}
+
+Let $E^+$ be the maximal totally real subfield of $E$ and $c$ a complex
+conjugation of order two in $G_{E^+}$. Write $g^c=cgc^{-1}$ and
+$\nu=\chi_p^{1-r}$, where $r$ is the rank of the raw representation.
+All branches in the local algebra $A$ of
+Proposition~\ref{source-strict-adjoint} have the same trace identity
+$\tr R_y(g)=\nu(g)\tr R_y((g^c)^{-1})$ by \source,
+\emph{Conjugate trace identity from an attached eigenform}. We use the full representation
+$N:G_E\to\mathrm{GL}_r(A)$ constructed in that proposition.
+
+\begin{proposition}[Polarization over the local source order]\label{source-polarized-order}
+There exists $P\in\mathrm{GL}_r(A)$, unique up to a unit scalar,
+such that
+\[
+ N(g)=P\nu(g)N(g^c)^{-\mathsf t}P^{-1}.
+\]
+At the coordinate $x$ put $P_x=\lambda_x(P)$. On the traceless
+endomorphisms let complex conjugation act by
+$J(X)=-P_x X^{\mathsf t}P_x^{-1}$. Together with conjugation by
+$R_x(G_E)$ this defines an action of $G_{E^+}$.
+If $p\nmid 2r$, every finite-level Hecke deformation class in
+$H^1(G_{E,S},U_j)$ is the restriction of a unique class over $E^+$
+with the coefficients $U_j$ of Proposition~\ref{strict-global-euler}.
+Its restrictions at both $w$ and $w^c$ vanish.
+\end{proposition}
+\begin{proof}
+Put $N'(g)=\nu(g)N(g^c)^{-\mathsf t}$. The two traces agree in $A$
+because this is so in each coordinate and $A$ embeds in their product.
+The $A$-span of either image is $M_r(A)$. For $N$ this follows from
+the primitive local matrices. For $N'$ use their inverse transposes
+at the conjugate place and the unit factors $\nu(g)$.
+If $\sum_g a_gN'(g)=0$, then
+$\tr((\sum_g a_gN(g))N(h))=\sum_g a_g\tr N'(gh)=0$ for every $h$.
+The perfect matrix trace pairing gives $\sum_g a_gN(g)=0$.
+Reversing the roles gives a well-defined algebra automorphism carrying
+$N'(g)$ to $N(g)$. It is inner over the local ring $A$. Indeed the
+images of the diagonal matrix units give isomorphic direct summands of
+$A^r$, free of rank one. Transport a generator of the first summand
+by the images of the remaining matrix units to obtain a basis.
+The commutant consists of scalars, giving uniqueness.
+
+Applying the identity twice shows that $P P^{-\mathsf t}$ is scalar.
+It follows that $J^2=1$. The defining identity also gives
+$J\operatorname{Ad}(R_x(g))J^{-1}=\operatorname{Ad}(R_x(g^c))$.
+After applying a finite-level derivation, write the resulting representation
+as $(1+\varepsilon z(g))R_x(g)$ and write the image of $P$ as
+$(1+\varepsilon H)P_x$, reducing the constant matrices modulo $\pi^j$.
+Comparing the coefficients of $\varepsilon$ gives
+\[
+ z(g)-J z(g^c)= H-\operatorname{Ad}(R_x(g))H.
+\]
+When $p\nmid r$, subtract $r^{-1}\tr(H)I$ from $H$ to obtain a
+traceless coboundary. The class is therefore fixed by complex conjugation.
+For $p\ne2$, averaging over $\operatorname{Gal}(E/E^+)$ kills its
+positive-degree cohomology on all these $p$-primary modules.
+Inflation--restriction gives the unique descent, with ramification allowed
+over the places below $S$ and the places ramified in $E/E^+$.
+The vanishing at $w$ in Proposition~\ref{source-strict-adjoint}
+passes to $w^c$ by the displayed identity.
+\end{proof}
+
+This descent retains torsion at each finite level. A vanishing
+statement after inverting $p$, such as the rational adjoint Selmer
+theorem of \cite{newton-thorne-adjoint} under its hypotheses, gives no
+bound for the lengths of these finite modules.
+
+In particular the projective residual kernel field $K_0$ is Galois
+over $E^+$. The trace identity in matrix form shows that
+$R_x(g)\bmod\pi$ is scalar exactly when $R_x(g^c)\bmod\pi$ is
+scalar. Suppose $p\ge 2(r+1)$ and put
+$\Gamma^+=\operatorname{Gal}(K_0/E^+)$. In the smaller-modulus
+test on $K_0$, omit all primes above $w$ and $w^c$ and quotient the
+ray class group modulo $p$ by the classes of all these primes.
+Use conjugate exponents at conjugate places. The local weight widths
+agree by duality, so the stated ramification bounds have this symmetry.
+Write $C^+$ for the resulting finite $\Gamma^+$-module. There is an
+injection
+\[
+ \operatorname{Hom}_R(I/I^2,k)
+    \lhook\joinrel\longrightarrow
+          \operatorname{Hom}_{\mathbb F_p[\Gamma^+]}(C^+,U_1).
+\]
+Indeed, restrict the descended cocycle to $G_{K_0}$, which acts
+trivially on $U_1$. Its restriction is an equivariant additive map.
+It vanishes on both old decomposition groups by
+Proposition~\ref{source-polarized-order}, and the conductor calculation
+above makes it factor through $C^+$. If this map vanishes,
+inflation--restriction over $E$ and the vanishing of the finite image
+$H^1$ force the original class to vanish. Thus one equivariant Hom
+on the projective kernel field suffices for the residual test at these
+primes.
+
+\section{Character multiplicities and a rank test on the short columns}
+\label{sec:finite-old-rank}
+The determinant comparison needs an independent sublist of rank at
+least half the good source dimension. We first count the multiplicities
+with which the Hecke characters enter this condition. We then give two
+ways to choose the sublist using the old finite group and the source
+congruence depths.
+
+\subsection{Multiplicity and the number of source characters}
+Write $G=\prod_{w\in\mathcal P}\mathrm{GL}_r(k_w)$, $H=|G|$,
+$M=p_0p_1$, and $d_*=M^{fr(r-1)/2}$. There are $f$ selected
+places with $|k_w|=p_i$ for each $i=0,1$. Let $e_B$ denote the
+product of the archimedean formal degrees and $\mathrm{mass}_r$
+the maximal-level definite genus mass, as in \source,
+\emph{Counting on the definite terminal form}.
+
+\begin{proposition}[The counting measure of the actual source]
+Let $X$ be the distinct source spherical eigensystems and $d_z$
+their multiplicities in the whole good space. Uniformly in $z$,
+\[
+ d_z=\prod_{w\in\mathcal P}\dim\tau_{a_w(z)}
+     =d_*\bigl(1+O(fr/\min(p_0,p_1))\bigr).
+\]
+On the constructed scales one has
+\[
+  |X|=(1+O(b^{-4}))\frac{H e_B\,\mathrm{mass}_r}{d_*}.
+\]
+Consequently the mean or the root mean square of any nonnegative
+function on $X$ changes by a factor $1+O(fr/\min(p_0,p_1))$ on
+replacing the multiplicity measure $d_z/D$ by ordinary counting
+measure $1/|X|$.
+\end{proposition}
+\begin{proof}
+Two constituents with the same split Hecke character have isomorphic
+semisimple raw attachments by density and trace uniqueness, as in
+\source, \emph{Spherical compatibility at all finite places of the main
+rows}. Away from finitely many places, local--global compatibility
+for the two attachments gives equality of the characteristic
+polynomials of their base changes at all unramified places of $E$.
+Strong multiplicity one on $\mathrm{GL}_r$ gives the same cuspidal
+base change $\Pi$. The global unitary packet has simple parameter
+$\Pi[1]$ and its members have automorphic multiplicity one by the
+argument in \source, \emph{Changing the archimedean packet member}.
+At a split place the component is determined by $\Pi$. At an
+unramified nonsplit place the specified hyperspecial subgroup also
+selects at most one component. Indeed, in odd rank, the Satake
+multiset of stable base change is
+$\{z_1,z_1^{-1},\ldots,z_l,z_l^{-1},1\}$ for $2l+1=r$
+\cite[Theorem~4.1]{minguez2011}. Removing the distinguished value
+$1$ recovers the remaining inverse pairs up to signed permutations,
+including the multiplicities of $1$ and $-1$. This recovers the
+hyperspecial spherical parameter. The infinite packet member is fixed
+and the coefficient projector selects one line there. Thus the
+constituent is unique. The old squarefree type occurs in its compact
+restriction with multiplicity one by \source, \emph{A mixed type
+determines inertia and zero monodromy}, with no determinant blocks.
+The spaces of hyperspecial invariants elsewhere have dimension one.
+This proves the product formula, including the dimension of the
+entire old isotypic space selected by its central idempotent.
+
+For a monic squarefree old label $c$ over $\mathbb F_q$, Green's
+degree formula in \source, \emph{The dimension discarded at either level prime}, gives
+\[
+ \frac{\dim\tau_c}{q^{r(r-1)/2}}
+  =\frac{\prod_{i=1}^r(1-q^{-i})}
+         {\prod_{P\mid c}(1-q^{-\deg P})}.
+\]
+The absolute value of the logarithm on the right is $O(r/q)$,
+since there are at most $r$ factors downstairs. Multiplying over
+all old slots gives the claimed estimate. Here $fr/\min(p_0,p_1)$
+tends to zero faster than $b^{-4}$.
+
+Let $L$ be the original period map, $v$ its input dimension,
+$e$ the good projector, and
+$C_L=\mathbb E_g\rho(g)LL^*\rho(g)^*$. The projected first
+moment gives $\tr(e C_L e)=\|eL\|_{\rm HS}^2
+\ge(1-5b^{-4})v$. Before substituting the upper bound on $D$,
+the unnormalized return sum in \source, \emph{The second moment
+and the choice of translates}, gives
+\[
+ \tr C_L^2=H^{-1}\sum_{g\in G}\|L^*\rho(g)L\|_{\rm HS}^2
+ \le \frac{(1+9b^{-4})v^2}{H e_B\,\mathrm{mass}_r}.
+\]
+Since $e$ has rank $D$, Cauchy--Schwarz gives
+$\bigl(\tr(e C_L e)\bigr)^2\le D\,\tr C_L^2$, where the left side is the
+square of the trace. Thus
+\[
+ \frac{(1-5b^{-4})^2}{1+9b^{-4}}
+ H e_B\,\mathrm{mass}_r
+ \le D\le H e_B\,\mathrm{mass}_r .
+\]
+The upper bound is the full principal-level dimension in the
+definite realization. Using $D=\sum_zd_z$ proves the remaining
+claims, with the zero function handled directly.
+\end{proof}
+
+\paragraph{Sizes of the packets of fixed old type and determinant.}
+There are at most $P_*=|C_M|M^{fr}$ such packets. Indeed a monic
+degree-$r$ polynomial over $\mathbb F_q$ has $q^r$ possible
+coefficient lists, and the central-character ratios give at most
+$|C_M|$ possibilities. The logarithm of $P_*$ is $O(fr\log b)$.
+Moreover $\log H=fr^2\log M+O(f/\min(p_0,p_1))$.
+The standard lattice has automorphism group of order
+$r!|\mu(E)|^r$. An integral unitary matrix has entries of absolute
+value at most one at every infinite embedding. Every nonzero entry
+is a root of unity by Kronecker's theorem, and each row and column
+then has just one nonzero entry. Hence
+$\mathrm{mass}_r\ge1/(r!|\mu(E)|^r)$, with
+$\log(r!|\mu(E)|^r)=O(r\log(fr))$ since
+$\varphi(|\mu(E)|)\le 2f$ and $\varphi(N)\ge\sqrt{N/2}$.
+Also $e_B\ge1$. Any one simple $G$-representation has dimension
+at most $\sqrt H$.
+On the constructed scales $r\ge x^5$ and $\log M\asymp\log b$. Consequently the total dimension in packets with at most $H^{1/4}$
+distinct systems is at most $P_*H^{3/4}$, a fraction
+$\exp[-\Omega(fr^2\log b)]$ of $D$.
+In particular most of the actual good space lies in packets with
+more than $H^{1/4}$ distinct systems.
+
+These estimates quantify a limitation of the moment information.
+Remove one complete spherical eigenspace from every occupied
+type-and-determinant packet, writing $P$ for the orthogonal
+projection onto the complementary sum in $V$. The rank $s$ of $I-P$
+is at most $P_*\sqrt H$ and $s/D\le\exp[-\Omega(fr^2\log b)]$.
+The projection commutes with $G$. For the actual map $F=eLR$ of the
+short-column moment lemma, form $F'=PF$ and let $C_F$ be its unmodified
+averaged return. The original bound
+$D\tr C_F^2\le(1+9b^{-4})v^2$ gives
+\[
+ \|(I-P)F\|_{\rm HS}^2=\tr((I-P)C_F)
+ \le v\sqrt{(1+9b^{-4})s/D}=o(b^{-4})v .
+\]
+By the variational characterization of the sum of the positive
+eigenvalues, the first-moment deficit increases by at most this
+quantity on replacing $F$ by $F'$. Its original value is at most
+$(b^{-8}+5b^{-4})v$, leaving the advertised allowance $9b^{-4}v$.
+The second moment for $F'$ is the Hilbert--Schmidt square of
+$PC_FP$, and cannot increase. The range of every $G$-translate of
+$F'$ projects properly into every occupied packet, since it omits
+the chosen eigenspace in each. Thus both numerical moment hypotheses
+at their original precision hold for a modified map on the actual
+source and target with this property. This argument does not
+identify the range of the actual period map.
+
+\paragraph{Single split-prime traces.}
+Fix a finite omission set and a splitting field for the source characters.
+For each remaining split place of residue cardinality $q$, let $b_w$
+denote the tuple of unnormalized first standard Hecke eigenvalues.
+At any one auxiliary coefficient prime away from $w$, these are the
+raw Frobenius traces with the common normalization of \source.
+The vectors $b_w$ span the entire character-coordinate space, even
+after any further finite omission. Indeed the attached representations
+are absolutely irreducible (their local matrix span at a primitive
+slot already has full rank) and pairwise inequivalent by the Hecke
+polynomials and trace uniqueness. Their characters are linearly
+independent. The semisimple image algebra on their direct sum over an
+algebraic closure is the product of the full matrix algebras, and
+one can test the characters on a matrix unit in each factor.
+Density of the eligible split Frobenius classes proves independence
+of the character rows on the set of places. An invertible minor over
+the coefficient completion is also invertible over the field of the
+algebraic Hecke eigenvalues. Thus one may take two disjoint spanning
+families consisting of single-place operators, by omitting all rational
+residue characteristics in the first family before choosing the second.
+
+An elementary global integral normalization is available on the
+actual definite space. Set $B_0=b+2mr^8+r$. The highest algebraic
+weight entries in \source, \emph{The normalization of the row jumps},
+are $a_j=\lambda_j-(r-1)/2+j$. For $j<k-1$ they equal $-m/2$;
+on the remaining $m$ entries $|a_j|\le B_0$. Each weight of
+this representation belongs to the convex hull of the Weyl orbit
+of the highest weight. Hence every exponent of any single diagonal
+coordinate lies in $[-B_0,B_0]$, including in the contragredient
+coordinate convention. For $q=\ell^{f_w}$, at a coefficient
+embedding above $\ell$ the diagonal element
+$\operatorname{diag}(\varpi,1,\ldots,1)$ acts on the transported
+integral weight lattice with possible denominator exponent at most
+$B_0 f_w$ in $\ell$-adic normalization. Indeed there are
+$[F_w:\mathbb Q_\ell]$ factors above $w$ and
+$v_\ell(\varpi)=1/e(F_w/\mathbb Q_\ell)$; compact integral factors
+in a Cartan double coset preserve the Weyl lattice. In class-coordinate
+gauges, a right translation acts on this lattice through its local
+weight action or its inverse; the exponent bound holds for both.
+The double-coset sum obeys the same bound. At other coefficient
+places each summand already preserves the lattice. Therefore
+$q^{B_0}b_w$ is a tuple of algebraic integers. The original operator
+on any archimedean conjugate of the definite space is a sum of
+$1+q+\cdots+q^{r-1}\le q^r$ unitary right translations (use the
+ambient automorphic Hilbert space before taking the level). The
+finite class and algebraic-weight realization identifies a conjugate
+with the corresponding conjugate weight and gives the same estimate.
+It follows that $\log^+|\sigma(q^{B_0}b_w(z))|
+\le(B_0+r)\log q$ uniformly. Membership of the scaled tuple in
+the transferable local order at all primes away from its support
+follows from that of the first Hecke coefficient.
+
+For the resulting sufficient height guarantee
+$(m+1)(B_0+r)\log q=O(fa\log b)$ one would have to restrict to
+$\log q=O(f\sqrt{x}\log b)$. Here $m\asymp\sqrt{x}$ and $a=xb$. There are at most
+$2f\exp(O(f\sqrt{x}\log b))$ prime places of $E$ in this range,
+since a given rational prime has at most $2f$ places above it.
+The actual number of source systems is at least
+$\exp(cfr^2\log b)$ by the preceding count. Thus this support
+cutoff cannot even furnish the requisite number of vectors for
+the whole source or for a packet of the large size found above.
+This count concerns the crude clearing factor $q^{B_0}$ and this
+choice of individual test vectors. It gives no lower bound for the
+actual primitive heights of the Hecke eigenvalue tuples.
+
+\subsection{Choosing a sublist of the short columns}
+
+Let $W$ be the span of one of the near-full lists of short columns in
+\source, put $k=D-\dim W$, and let $h=\lceil D/2\rceil$. Choose an
+orthonormal basis of each $V_x$ and number the resulting $D$
+coordinates so that their weights $\gamma_i$, with repetitions, satisfy
+$\gamma_1\le\cdots\le\gamma_D$. The weights here are the source
+depths of Theorem~\ref{weighted-source-translates}; it suffices to
+use any nonnegative upper bounds for them.
+
+\begin{proposition}[A bound using the lower half of the source depths]
+\label{trimmed-source-depths}
+For every $h\le n\le D-k$ there are $n$ original short columns and
+a supported character multidegree $\boldsymbol r$ of their wedge
+such that
+\[
+ \sum_x r_x\gamma_x\le \sum_{j=1}^n\gamma_{k+j}.
+\]
+Consequently the selected-column estimate follows if
+\[
+         (m+1)\sum_{j=1}^{h}\gamma_{k+j}=O(hfaL).
+\]
+The weights above index $k+h$ can be arbitrary.
+\end{proposition}
+\begin{proof}
+Process the coordinate covectors in order of increasing weight,
+keeping a restriction to $W$ whenever it is independent of those
+previously kept. Among the first $t$ covectors the restrictions have
+rank at least $t-k$, since the annihilator of $W$ has dimension $k$.
+Thus the $j$th retained covector occurs by index $k+j$. The first
+$n$ retained restrictions have a nonzero minor on $n$ columns of any
+fixed short list spanning $W$. Grouping its rows by their characters
+gives $\boldsymbol r$. This minor certifies both independence of the
+chosen columns and nonvanishing of their $\boldsymbol r$ component.
+In \eqref{fixed-character-source-budget} use the selected sum at each
+place and sum over places. The translate count is bounded by the count
+for the original list. The local row-operation estimate in \source\ applies to each translate's selected subfamily, so its total index is
+$O(DfaL)=O(nfaL)$. The individual shortness bounds still apply.
+\end{proof}
+
+\begin{corollary}[A union of complete old packets]
+\label{whole-covered-packets}
+Partition the source by the fixed old type and determinant as in
+\S\ref{sec:fixed-source-arithmetic}. Write $D_P=\sum_{x\in P}d_x$.
+Suppose an independent set of coordinate restrictions to $W$
+contains all the coordinates of a union $U$ of these packets with
+$d_U=\sum_{P\subseteq U}D_P\ge h$. Then the selected-column
+estimate follows using only the previously bounded cost of separating
+the packets. A sufficient condition is that the sum of the largest
+$\min(k,\#\{P\})$ packet dimensions be at most $D-h$.
+\end{corollary}
+\begin{proof}
+Choose a nonzero minor on the $d_U$ rows of $U$ and the same number
+of original short columns. For its multidegree,
+$r_x=d_x$ on $U$ and $r_x=0$ elsewhere. The projector is
+$\bigwedge^{d_U}e_U$. Since $cH_0e_P\in B$ for every packet,
+$cH_0e_U\in B$ by addition. Each auxiliary or terminal use of the
+projector costs at most $d_Uv_\pi(cH_0)$, and its total weighted
+logarithmic cost is at most $(m+1)d_U\log(cH_0)=o(d_UfaL)$.
+The trace and pairing proof of Theorem~\ref{fixed-character-source-only}
+uses precisely these projectors. For the sufficient dimension test,
+choose a row basis for $W^*$. Its complement has $k$ rows, which
+can meet at most $k$ packets. The union of the untouched packets
+has at least the asserted dimension.
+\end{proof}
+The coverage hypothesis is a statement about the restrictions of
+coordinate covectors to the actual short span. The moment estimates
+alone give its codimension and do not give the displayed bound on
+the dimensions of the packets it meets.
+
+\subsection{A rank test using the old split diagonal tori}
+\label{finite-torus-rank}
+
+At the old places above $p_i$ embed
+$S_i=(\mathbb F_{p_i}^{\times})^{r-1}$ simultaneously by
+$(t_2,\ldots,t_r)\mapsto\operatorname{diag}(1,t_2,\ldots,t_r)$.
+Write $S_{\rm diag}=S_0\times S_1$ for this diagonal subgroup and
+$T=|S_{\rm diag}|=((p_0-1)(p_1-1))^{r-1}$. For a character $\psi$ of $S_{\rm diag}$
+let $P_\psi$ be its Fourier idempotent on $V$.
+
+\begin{lemma}[Equal ranks on the old torus]\label{equal-fourier-ranks}
+For each source character $x$, the restriction of $V_x$ to $S_{\rm diag}$
+is a sum of $d_x/T$ copies of the regular representation.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{global-order-type-scalar}, $V_x$ is isotypic for one
+good tuple of the old finite group. If $h\in S_{\rm diag}$ is nonidentity,
+its component in some $S_i$ is nonidentity. At a primitive place of
+the tuple over that $p_i$ the corresponding matrix $s$ is split
+semisimple with eigenvalue $1$ and at least one different eigenvalue.
+The finite representation $\tau$ there is cuspidal. Decompose the natural $r$-dimensional
+space on which $s$ acts into $A=\ker(s-1)$ and the sum $B$ of the
+other eigenspaces. The group $U=\operatorname{Hom}(B,A)$, written
+as upper unipotent matrices, is the radical of the corresponding
+proper parabolic. Conjugation by $s$ has no eigenvalue $1$ on $U$,
+so every $su$, $u\in U$, is conjugate to $s$ by an element of $U$.
+Cuspidality gives $\tau^U=0$ and hence
+\[
+ |U|\operatorname{tr}\tau(s)
+  =\sum_{u\in U}\operatorname{tr}\tau(su)=0.
+\]
+Taking the tensor product over places shows that the trace on
+$V_x$ vanishes at every $h\ne1$. Character orthogonality on $S_{\rm diag}$
+proves the assertion.
+\end{proof}
+
+\begin{proposition}[A sufficient rank test on the short columns]
+\label{old-torus-selected-rank}
+For a subset $J\subseteq\widehat{S_{\rm diag}}$ put $P_J=\sum_{\psi\in J}P_\psi$.
+Let $W$ be an admissible span of short columns as in
+Theorem~\ref{weighted-source-translates}. Suppose $|J|\ge T/2$ and
+$P_J W=P_JV$. Then the selected-column estimate \eqref{eq:target}
+holds for this datum with the existing uniform constants. In
+particular such a $J$ exists if $k=D-\dim W\le T/2$.
+\end{proposition}
+\begin{proof}
+Put $n=|J|D/T$. Choose $n$ original short columns with independent
+$P_J$-images, and take their wedge $w$. Their original index is
+$O(nfaL)$ as in Proposition~\ref{trimmed-source-depths}.
+The operator $TP_J$ is a linear combination of the old translations
+with algebraic-integer coefficients, by the finite Fourier formula.
+The translation covariance proved in
+Lemma~\ref{global-order-type-transfer} gives integral terminal
+realizations, including at primes dividing $T$. The transported
+idempotent is orthogonal at every conjugate archimedean metric:
+the old translations on the true image are unitary, and the
+coefficients of each Fourier projector are permuted among such
+projectors on conjugating its roots of unity.
+
+The top line of $P_JV$ has character multidegree
+$r_x=|J|d_x/T$. Each return tuple $\mu$ acts on it by a scalar
+$\alpha$ with $\alpha^T=(\det\mu)^{|J|}$.
+Let $Q=\bigwedge^nP_J$. The projected wedge $Qw$ is nonzero.
+Use the relative pairing with this wedge as in
+Theorem~\ref{fixed-character-source-only}. In the terminal pairing
+one can use $w$ in the first slot and $Qw$ in the second because
+the transported $Q$ is an orthogonal idempotent and the multiplier
+is scalar on its image. The local cost of the one projection is at
+most $n\log|T|_p^{-1}$. The fixed untwisted squared norm is positive
+and algebraic by the bounded-orbit argument there and the algebraic
+ambient translations. Orthogonality bounds it by the original
+archimedean estimate at each conjugate.
+
+With $A_v,G_v,H_v$ as in the proof of
+Theorem~\ref{projective-exceptional}, the full auxiliary determinants
+give
+\[
+ \log|\alpha|_p=\frac nD\log|\det\mu|_p
+             =\frac nD(A_v+G_v-H_v)\le\frac nD(A_v+G_v).
+\]
+The signed product formula for the fixed product of untwisted
+determinants bounds the global $G_v$ term, and the Ribet determinant
+bound controls the $A_v$ term, as in that theorem. The remaining
+weighted projection cost is at most $n\log T=o(nfaL)$, since
+$\log T\le r\log (p_0p_1)=O(r L)$ on the constructed scales.
+This gives \eqref{eq:target}.
+
+Finally choose coordinate bases in the mutually orthogonal spaces
+$P_\psi V$, and a basis for $W^*$ from the restrictions of these
+coordinates. Its complement has $k$ elements and meets at most
+$k$ slices. Projection onto the sum of the untouched slices is
+surjective and there are at least $T-k$ of them.
+\end{proof}
+
+For example take the involution $s$ which is
+$\operatorname{diag}(1,-1,1,\ldots,1)$ at every chosen place above
+$p_0$ and is the identity above $p_1$. Both old primes are odd.
+Either sign projector $P_\pm=(1\pm\rho(s))/2$ has rank $d_x/2$
+on every $V_x$. It suffices to exhibit a nonzero $D/2$-rowed minor
+of the short columns projected by one sign. In this case the sole
+terminal projection costs at most $(D/2)\log 2$ in the global sum.
+
+There is an equivalent test of size $k=D-\dim W$. Choose an
+orthonormal basis in $V$, let the columns of $Z$ be any basis of
+$W^\perp$ in those coordinates, and set
+\[
+             B_{\pm}=Z^*(I\mp\rho(s))Z .
+\]
+The codimension of $P_\pm W$ in $P_\pm V$ is
+$\dim(W^\perp\cap P_\pm V)=\dim\ker B_\pm$. Indeed
+$I\mp\rho(s)$ is twice the orthogonal projection onto the opposite
+sign. Its quadratic form on $Zu$ vanishes exactly when $Zu$ lies in
+the chosen sign space. Thus $\det B_+\ne0$ or $\det B_-\ne0$
+suffices, including the empty determinant when $k=0$.
+The two kernels correspond to disjoint subspaces of $W^\perp$,
+so at least one sign has deficiency at most $\lfloor k/2\rfloor$.
+
+One can select different Fourier characters on different old types.
+For each fixed old type $a$ choose $J_a\subseteq\widehat{S_{\rm diag}}$ and set
+$P=\sum_a e_a\sum_{\psi\in J_a}P_\psi$ and $D_a=\dim e_aV$.
+The spaces $e_aP_\psi V$ are orthogonal and have dimension $D_a/T$.
+If $PW=PV$ and $n=\sum_a |J_a|D_a/T\ge D/2$, the same argument
+gives \eqref{eq:target}. Indeed $|G_M|TP$ has an integral terminal
+realization by the finite character formula and old-translation
+covariance. The scalar on its top line satisfies
+\[
+      \alpha^T=\prod_a\det(\mu|_{V_a})^{|J_a|}.
+\]
+Use the compressed auxiliary determinants in the proof of
+Theorem~\ref{projective-old-types}, with coefficients
+$|J_a|/T$. The nonnegative Ribet costs are bounded by the full
+determinant allowance, while the signed product formula on each fixed
+$\Gamma_a$ costs together at most $n\sum_j\tau_j$. The additional
+integer costs are at most $mn\log|G_M|+n\log(|G_M|T)=o(nfaL)$.
+Thus it suffices that the sum of the largest $k$ dimensions of these spaces
+(repeating $D_a/T$ exactly $T$ times) is at most $D-\lceil D/2\rceil$.
+A row basis for $W^*$ misses coordinates in at most $k$ of these spaces, and the others
+give a surjective projection. This criterion also allows one to omit
+an entire old type containing an invariant missing summand.
+
+For a common choice of Fourier characters across all old types, there is a constraint on surjectivity. If the span of
+\emph{all} old-group translates of the original image has a nonzero
+orthogonal complement, it contains an irreducible good old type.
+The preceding character argument also makes this type a sum of
+regular representations on $S_{\rm diag}$. Its intersection with $P_JV$ is
+nonzero for every nonempty $J$, and the same holds for every
+old-group conjugate of $S_{\rm diag}$. Hence all these projection tests fail
+on a source with such an invariant missing summand. The two
+available moments give a relative codimension bound. They supply
+neither the absolute inequality $k\le T/2$ on the whole family
+nor a surjectivity assertion for its actual Fourier projections.
 
 \appendix
 
@@ -7059,7 +7813,11 @@ Corollary~\ref{projective-adjustable-rank} gives the larger allowable
 width for a different near-full selection.
 Section~\ref{sec:fixed-source-arithmetic} identifies an adjoint
 deformation bound for the internal depths and gives a weighted choice of
-the short span. Theorem~\ref{fixed-character-source-only} gives a fixed-source
+the short span. Section~\ref{sec:geometric-source} computes the
+obstruction to the unrestricted residual test and imposes the local
+conditions at the coefficient prime. Section~\ref{sec:finite-old-rank}
+reduces another sufficient condition to the rank of projected short columns.
+Theorem~\ref{fixed-character-source-only} gives a fixed-source
 alternative. It requires only \eqref{fixed-character-source-budget},
 which weights the depths of the source axes by the smaller of two
 complementary exterior costs. Proposition~\ref{projective-fibre}
@@ -7159,5 +7917,22 @@ The Stacks Project Authors, \emph{Fitting ideals},
 \bibitem{neukirch-ray}
 J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren
 \textbf{322}, Springer, 1999.
+\bibitem{milne-source-adt}
+J.~S.~Milne, \emph{Arithmetic Duality Theorems}, 2nd ed.,
+BookSurge, 2006, \href{https://www.jmilne.org/math/Books/ADTnot.pdf}{Chapter I}.
+\bibitem{abrashkin-source-fl}
+V.~Abrashkin, \emph{Ramification estimate for Fontaine--Laffaille Galois
+modules}, J.~Algebra \textbf{427} (2015), 319--328,
+\href{https://doi.org/10.1016/j.jalgebra.2014.11.029}{doi:10.1016/j.jalgebra.2014.11.029}.
+\bibitem{ghtt-source-adequacy}
+R.~Guralnick, F.~Herzig, R.~Taylor and J.~Thorne, \emph{Adequate
+subgroups}, appendix to J.~Thorne, \emph{On the automorphy of
+$l$-adic Galois representations with small residual image},
+J.~Inst. Math. Jussieu \textbf{11} (2012), 855--920,
+\href{https://www.math.toronto.edu/~herzig/appendix.pdf}{Theorem 9}.
+\bibitem{minguez2011}
+A.~M\'inguez, \emph{Unramified representations of unitary groups},
+in \emph{On the Stabilization of the Trace Formula}, International
+Press, 2011, \href{https://www.imj-prg.fr/fa/bpFiles/Minguez.pdf}{Theorem 4.1}.
 \end{thebibliography}
 \end{document}
