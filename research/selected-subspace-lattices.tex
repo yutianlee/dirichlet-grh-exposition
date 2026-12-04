@@ -56,10 +56,14 @@ scalar factor. For the original short columns the resulting sufficient
 bound on the averaged widths within types is $O(x^{204}fa\log b)$. An exterior trace gives a second criterion involving only the
 congruence depths of the fixed source Hecke order. Each projection
 can be cleared using its selected or its omitted directions, whichever
-costs less. We give an exact local denominator formula and a
-three-character example that detects a higher congruence. A uniform
-bound for the source depths remains open. The 664-page exposition
-uses its completed determinant.
+costs less. For a fixed old type and determinant we bound each internal depth
+by the length of a finite group of traceless adjoint deformations.
+At the available error scale one may impose the unramified condition
+at all old places away from the coefficient prime. A weighted choice
+of short columns gives a sufficient bound in terms of the mean and
+root mean square of the source depths. The uniform arithmetic
+estimate remains open. The 664-page exposition uses its completed
+determinant.
 \end{abstract}
 
 \section{Scope, notation, and the half-rank choice}
@@ -6299,8 +6303,8 @@ each conjugate metric by the same spherical adjoint calculation
 as in Lemma~\ref{critical-integrality-c-bound}. Projecting the
 original wedge thus retains its all-automorphism bound. The
 bounded-orbit argument for the original exterior coordinates
-gives algebraic coordinates for $z_1$. Cauchy--Schwarz at $\sigma$ and
-$\sigma^\natural$ to the rational exterior Gram metric gives
+gives algebraic coordinates for $z_1$. Cauchy--Schwarz in the rational exterior Gram metric at $\sigma$ and
+$\sigma^\natural$ gives
 $\log|\sigma F_1|\le c$.
 
 Only one projection is needed in the finite pairing. Write
@@ -6379,6 +6383,439 @@ Thus fixed evaluation matrices suffice to compute the proposed
 invariant. The remaining arithmetic problem is to bound its
 degree-weighted sum as the source data vary. Finiteness for each
 individual source does not supply such a bound.
+
+\section{Estimating congruences in the fixed source}
+\label{sec:fixed-source-arithmetic}
+
+We pursue the sufficient condition \eqref{fixed-character-source-budget}
+in two ways. First we identify a finite module bounding a character's
+projection depth and determine its local Galois conditions. Then we
+choose the short span using the source depths as weights, so high
+depths on a small part of the source can carry less cost.
+
+\subsection{The fixed-determinant adjoint deformation module}
+Let $M=p_0p_1$ be the old level and write $C_M$ for the ray class
+group of $E$ of modulus $M\mathcal O_E$. Put $H_0=|C_M|$.
+For each source system $x$ take its cuspidal base change $\Pi_x$.
+Fix one reference system and divide the central characters
+$\omega_{\Pi_x}$ by its central character. The resulting characters
+$\delta_x$ factor through $C_M$. Indeed their infinite types cancel
+because the cohomological source weight is fixed. A hyperspecial component has unramified central character under the
+spherical base change of \source. At an old split
+place a principal-level fixed vector forces the central character
+to be trivial on $1+\mathfrak p_w$.
+The conjugate place has the dual central character.
+The ray class sequence and the class number bound of \source,
+\emph{The number of definite classes}, give
+\[
+ H_0\le h_E M^{2f}
+       \le\bigl(\zeta(2)\operatorname{rd}_E M\bigr)^{2f},
+ \qquad \log H_0=O(fL),
+\]
+by $M\le b^{22}$ and $\operatorname{rd}_E\le b$.
+
+Write $T=\mathbb T_{p,v}$ and $B=\mathbb B_{p,v}$.
+On eligible split Frobenius elements the raw Galois determinant
+ratios are the central-character ratios by the top spherical
+coefficient, up to a common reversal of the Artin convention.
+Density extends this equality of continuous characters to $G_E$
+at every coefficient place. By the proof of
+Lemma~\ref{denopt-finite-omission-order} the determinant tuple
+at each $g$ belongs to $T$. Dividing by the reference determinant,
+a unit in the coefficient DVR $R$, puts
+$(\delta_x(a))_x$ in $T$ for every $a\in C_M$. Orthogonality on
+$C_M$ consequently gives
+\[
+ H_0 e_\delta=\sum_{a\in C_M}\delta(a)^{-1}(\delta_x(a))_x\in T
+\]
+for the packet of fixed $\delta$. Subdivide the source simultaneously
+by this character and its fixed good old type. For every resulting
+nonempty packet $P$, $cH_0e_P\in B$ with $c=g_*$ by
+Lemma~\ref{global-order-type-transfer} and the definition of $B$.
+Let $T_P=\operatorname{pr}_P T$. Lifting any axis witness in $T_P$
+to $T$ and multiplying by $cH_0e_P$ gives
+$s_{x,v}\le v_\pi(cH_0)+s^{T_P}_{x,v}$ for $x\in P$.
+
+\begin{proposition}[A strict local condition on a finite adjoint module]
+\label{source-strict-adjoint}
+Let $A$ be the complete local factor of $T_P$ containing $x$,
+$\lambda_x:A\to R$ its coordinate, and $I=\ker\lambda_x$. Put
+$F=\operatorname{Frac}R$ and let $L_x$ be a stable lattice in
+the raw representation $R_x$. Choose a primitive old slot $w$
+of the packet above an old prime distinct from $p$. Such a slot
+exists at every coefficient prime. Put $S=\{u:u\mid pM\infty\}$.
+There is an injection of $R$-modules
+\[
+ \operatorname{Hom}_R(I/I^2,F/R)\ \lhook\joinrel\longrightarrow\
+ \ker\!\left(H^1(G_{E,S},\operatorname{ad}^0 L_x\otimes F/R)
+ \longrightarrow H^1(G_{E_w},\operatorname{ad}^0 L_x\otimes F/R)\right).
+\]
+Here $\operatorname{ad}^0$ denotes the traceless endomorphisms with
+the conjugation action, and cohomology is continuous. Moreover
+$s^{T_P}_{x,v}\le\length_R(I/I^2)$.
+\end{proposition}
+\begin{proof}
+Since $A$ is split generically, $\operatorname{Ann}_A I=A\cap Fe_x$
+and $I/I^2$ has finite length. Its zeroth Fitting ideal over $R$
+is $\lambda_x(\operatorname{Fitt}_{A,0}(I))$ by base change.
+The zeroth Fitting ideal annihilates $I$ (see also \cite[Lemma~15.8.4]{stacks-fitting}). Hence
+$\pi^{\length_R(I/I^2)}R\subseteq\lambda_x(\operatorname{Ann}_A I)
+=\pi^{s^{T_P}_{x,v}}R$, since the residual factors split integrally.
+
+We give the simultaneous integral representation explicitly. After
+a finite local scalar extension use stable lattices for all branches
+$y$ in this factor. At $w$ the raw inertia actions are tame and
+have the same list of characters by the fixed old type. A primitive
+tame slot has rank-many distinct inertia eigenvalues modulo $\pi$,
+cyclically permuted by a Frobenius $\phi$. This is the primitive-slot
+argument in \source, \emph{All chosen old main types are realized}
+and \emph{The integral endomorphism algebra of a tame pair}. Its
+applicability for every $p$, choosing the other old prime when
+necessary, is verified in \emph{Selmer conditions on the distinguished
+summands}. Twisting or untwisting the normalized row by its common
+unit-valued character preserves matrix span and distinctness.
+The coprime differences split each stable local lattice into inertia
+eigenlines. Take an integral generator $v_1$ in the same labelled
+line in each system, followed by $\phi v_1,\ldots,\phi^{k-1}v_1$
+where $k$ is the raw rank. These give integral bases. All inertia
+matrices coincide in them. The Frobenius matrices also coincide,
+since the last companion coefficient is $(-1)^{k-1}\det R_y(\phi)$,
+fixed in $P$. Thus every local matrix is constant across the packet
+in these bases, and their $R$-span is $M_k(R)$ by the primitive-slot
+matrix-span theorem.
+
+For any global $g$ put $N(g)=(R_y(g))_y$ in these bases.
+The traces $\tr N(g)$ lie in $A$ by the source coefficient theorem.
+A constant matrix unit $E_{ji}$ is an $R$-linear combination of
+local $N(h)$. Thus each entry tuple $\tr(E_{ji}N(g))$ is an
+$R$-linear combination of the traces $\tr N(hg)$ and belongs to
+$A$. The matrices $N(g)$ therefore give a continuous representation
+over $A$, whose matrices on $G_{E_w}$ have entries in the diagonal copy of $R$, and whose determinant is fixed. Every
+branch is unramified away from $S$ by the off-level compatibility
+in \source.
+
+A map $I/I^2\to F/R$ gives the derivation sending $a$ to the image
+of $a-\lambda_x(a)$. Reading $N(g)$ in the corresponding square-zero
+extension of $R$ gives a continuous adjoint cocycle. Its values are
+traceless by the fixed determinant, and it vanishes on $G_{E_w}$.
+If its class vanishes then infinitesimal conjugacy makes the deformation
+constant. Consequently the derivatives of all good split Frobenius
+characteristic coefficients, including the inverse determinant,
+vanish. These coefficients generate $A$ up to common unit
+normalizations, so the derivation vanishes. This proves injectivity.
+The construction uses no division by $k$.
+\end{proof}
+
+The common cost of separating the old type and determinant packets is
+at most $(m+1)D\log(cH_0)=o(nfaL)$ in
+\eqref{fixed-character-source-budget}. Indeed replacing every depth
+by its internal depth plus $v_\pi(cH_0)$ adds at most
+$D v_\pi(cH_0)$ to the smaller of the two sums. Here $D\le2n$,
+$\log c\le x^{38}$ and $\log H_0=O(fL)$.
+The coordinate ideal and its cotangent module commute with extension
+of the coefficient DVR by flatness. Their lengths or exponents,
+multiplied by $q_v=\log p/v_\pi(p)$, have the same value after
+extension.
+
+\begin{proposition}[The cost of imposing unramified inertia away from the coefficient prime]
+\label{strict-source-tame-cost}
+Let $\mathcal H_{x,v}$ be the image in
+Proposition~\ref{source-strict-adjoint}. Let $\mathcal H^{\rm ur}_{x,v}$
+be the subgroup of its classes whose restrictions to $I_u$ are zero
+at every $u\mid M$, $u\nmid p$. For each such $u$ put
+$N_u=\prod_{i=1}^{r}(|k_u|^i-1)$, where $r$ is the rank of the raw
+representation and $k_u$ the residue field. Then
+\begin{equation}\label{strict-tame-length}
+ \length_R\mathcal H_{x,v}\le \length_R\mathcal H^{\rm ur}_{x,v}
+                       +(r^2-1)\sum_{u\mid M,\,u\nmid p} v_\pi(N_u).
+\end{equation}
+The second term contributes $o(nfaL)$ to
+\eqref{fixed-character-source-budget} on the constructed scales.
+\end{proposition}
+\begin{proof}
+At $u\nmid p$ the raw inertia on the good old type is finite and tame,
+with characters from residue extensions of degrees at most $r$.
+Unramified constituents have trivial inertia. Thus every branch
+factors on inertia through the same cyclic quotient of order dividing
+$N_u$. The statement carries over to the matrix over $A$, since
+$A$ embeds in its product of branches. Its infinitesimal cocycle on
+inertia therefore comes from that cyclic quotient $\Delta$.
+Put $J=\operatorname{ad}^0 L_x\otimes_R F/R$. Cohomology of $\Delta$
+in positive degree is killed by $N_u$, and multiplication by $N_u$ on
+$J$ is surjective. The long exact sequence gives a surjection from
+$H^1(\Delta,J[N_u])$ onto $H^1(\Delta,J)$. A cyclic cocycle is
+determined by its value on a generator, so the restriction image has
+length at most $\length_R J[N_u]=(r^2-1)v_\pi(N_u)$. Sum over $u$.
+
+For a fixed positive integer $N$, $\sum_{p,v\mid p}w_vq_vv_\pi(N)=\log N$.
+Also $\sum_{u\mid M}\log |k_u|\le 2f\log M$, so
+$\sum_{u\mid M}\log N_u=O(r^2 fL)$. Allowing all $D$ directions
+bounds the total extra cost by $O((m+1)Dr^4 fL)=o(nfaL)$, since
+$m,r$ grow at most polynomially in the scale $x$, $D\le2n$, and
+$b$ dominates every fixed power of $x$.
+\end{proof}
+
+Combining the two propositions, one can substitute
+$\length_R\mathcal H^{\rm ur}_{x,v}$ for $s_{x,v}$ in
+\eqref{fixed-character-source-budget} as a sufficient test, with
+the two explicit error terms just bounded. One may restrict this
+test to the finite support of the original depths. The new classes
+have fixed determinant, zero restriction to a primitive old
+decomposition group, and unramified restriction at every other
+old place away from $p$. Their coefficients are torsion. The known
+bound for the normalized standard row uses a scalar acting
+nontrivially, whereas conjugation by a scalar on the adjoint module
+is the identity. The rational Bloch--Kato vanishing theorem of
+Newton and Thorne \cite[Theorem~A]{newton-thorne-adjoint} concerns
+a polarized rational Selmer group over the totally real field with
+specified local conditions. The integral lengths here require
+an additional estimate as the source and coefficient place vary.
+
+\paragraph{A finite test for a split local factor.}
+The derivation argument in Proposition~\ref{source-strict-adjoint}
+also applies with residue-field coefficients $k=R/\pi$. Put
+$U=\operatorname{ad}^0(L_x/\pi L_x)$ and let $K/E$ be the finite
+Galois extension cut out by the raw residual representation.
+Let $\Gamma=\operatorname{Gal}(K/E)$ and $\Gamma_w$ be a decomposition
+subgroup at the chosen primitive place. Define a ray modulus on $K$
+as follows. At a prime $z\mid p$ use exponent
+$e_z+\lfloor e_z/(p-1)\rfloor+1$, where $e_z=v_z(p)$.
+At primes above the old level away from $p$ and $w$ use exponent one.
+Omit all primes over $w$ and all other primes. Form $C$ by taking the
+ray class group modulo $p$ and then quotienting by the classes of all
+primes over $w$. If both
+\[
+ \ker[H^1(\Gamma,U)\longrightarrow H^1(\Gamma_w,U)]=0,
+       \qquad \operatorname{Hom}_{\Gamma}(C,U)=0,
+\]
+then $A=R$ and the packet has zero internal projection cost at $x$.
+The Hom is for additive groups with the indicated action.
+
+Indeed, on $G_K$ a residual cocycle restricts to an equivariant
+homomorphism with image of exponent $p$. Its local restriction is
+zero above $w$ by the strict condition and triviality of the
+$G_K$-action on $U$. At places away from $p$ an exponent-$p$
+abelian quotient kills the pro-residue-characteristic principal
+units. At $z\mid p$, a principal unit of the indicated depth is a
+$p$th power by the local logarithm and exponential, since its logarithm
+divided by $p$ has valuation greater than $e_z/(p-1)$. Global class
+field theory \cite[Ch.~VI]{neukirch-ray} now makes this homomorphism factor through $C$. If it
+vanishes, inflation--restriction puts the original class in the image
+of $H^1(\Gamma,U)$. Local inflation is injective, so the strict
+condition puts it in the displayed kernel. Under the two vanishings
+$\operatorname{Hom}_R(I/I^2,k)=0$. Nakayama first gives $I/I^2=0$,
+then $I=0$ because $I$ lies in the maximal ideal of $A$. This finite
+test is sufficient. A surviving cohomology class still has to come
+from the source Hecke algebra to contribute to its deformation module.
+
+\subsection{Choosing the short span with the source costs as weights}
+
+Equation~\eqref{fixed-character-max-budget} can charge every omitted
+dimension at the largest source depth. The spanning argument can take
+the distribution of these depths into account. Write
+\[
+ \gamma_x=\sum_{p,v\mid p} w_vq_v s_{x,v},\qquad
+ G=\sum_x\gamma_xe_x,\qquad \bar\gamma=D^{-1}\tr G,\qquad
+ \gamma_2=(D^{-1}\tr G^2)^{1/2}.
+\]
+These numbers depend only on the source. One may also use nonnegative
+upper bounds for the $\gamma_x$. All traces in this subsection include
+the multiplicities $d_x$.
+
+\begin{theorem}[A cost-weighted choice of translates]\label{weighted-source-translates}
+Use the notation of Lemma~6.3 of \source. Write $v_0$ for the dimension
+of its input space, $\nu=v_0/D$, and $\epsilon=9b^{-4}$. For
+$12\epsilon\le\eta\le1/2$, one can choose translates and an independent
+short list spanning their sum $W$, of dimension $n\ge(1-\eta)D$, with
+\[
+ |T|v_0=O(D(1+\log(1/\eta))).
+\]
+There is a supported character multidegree $\boldsymbol r$ of
+$\det W$ for which
+\begin{equation}\label{weighted-source-omission}
+ \sum_x(d_x-r_x)\gamma_x
+ \le \eta\tr G+
+    \min\!\left\{\sum_{i=1}^{\lfloor12\epsilon D\rfloor}
+                       \gamma_i^\downarrow,\;
+                  D\sqrt{12\epsilon}\,\gamma_2\right\}.
+\end{equation}
+Here the $\gamma_i^\downarrow$ are the eigenvalues of $G$ in decreasing
+order with multiplicity. In this formula take $\epsilon$ small enough
+that $12\epsilon<1$, as holds throughout the application.
+\end{theorem}
+\begin{proof}
+Choose an orthonormal basis on each $V_x$. For a span $W$ put
+$U_t=\bigoplus_{\gamma_x\ge t}V_x$ and
+\[
+ \Psi(W)=\int_0^\infty\dim(U_t\cap W^\perp)\,dt.
+\]
+A set of $\dim W$ coordinate covectors has a nonzero Pluecker
+coordinate precisely when their restrictions form a basis of $W^*$.
+Process the covectors in decreasing order of weight and retain each
+restriction independent of the preceding ones. At each threshold $t$
+the retained covectors of weight at least $t$ have rank
+$\dim(\operatorname{pr}_{U_t} W)$. No basis of restrictions can have
+more at this threshold. Integrating the ranks proves that the omitted
+weight of this choice is $\Psi(W)$ and that it is minimal. Grouping the
+chosen coordinates by character gives a supported multidegree.
+
+In the notation of the moment proof in \source, set
+$Q_g=\rho(g)\min(FF^*,I)\rho(g)^*$ and $M_0=\mathbb E_g Q_g$.
+Then $\|I-M_0/\nu\|_{\rm HS}^2\le3\epsilon D$ and
+$\nu\le(1-\epsilon)^{-1}$. The spectral projector $P_0$ of $M_0$
+for eigenvalues below $\nu/2$ has rank at most $\lfloor12\epsilon D\rfloor$.
+Let $R_t$ project onto $U_t\cap W^\perp$. On adding $\rho(g)FX$ to
+$W$, the gain at threshold $t$ is the rank of $R_t\rho(g)F$, at
+least $\tr(R_t Q_g)$ since $0\le Q_g\le I$. Put $K_0=\tr(GP_0)$.
+The inequalities $M_0\ge(\nu/2)(I-P_0)$ and
+$R_t\le\operatorname{pr}_{U_t}$ show, after integration, that
+the expected decrease of $\Psi$ is at least
+\[
+             \tfrac{\nu}{2}(\Psi(W)-K_0).
+\]
+Here $\int_0^\infty\operatorname{pr}_{U_t}\,dt=G$. Choose a translate
+attaining at least that decrease. Since $0<\nu/2<1$, after
+$\lceil2\log(1/\eta)/\nu\rceil$ further translates the omitted weight
+is at most $K_0+\eta\tr G$. Start with the near-full span for $\eta$
+from Lemma~6.3 of \source. Both selections together have the indicated
+translate budget. Finally $\tr(GP_0)$ is bounded by the sum of its
+largest $\rank P_0$ weights and by
+$(\tr G^2\,\rank P_0)^{1/2}$. Choose independent columns from the
+original translate lists to span the resulting $W$.
+\end{proof}
+
+Take $\eta=\exp[-L/(1+\log x_1)]$, as in
+Corollary~\ref{projective-adjustable-rank}. The enlarged list of
+translates still has column index $O(nfaL)$ by the same per-translate
+estimate. At every coefficient place the complementary cost in
+\eqref{fixed-character-source-budget} is at most
+$\sum_x(d_x-r_x)s_{x,v}$. Thus a sufficient arithmetic condition is
+\begin{equation}\label{weighted-source-mean-rms}
+       (m+1)\left(\eta\bar\gamma+\sqrt{108}\,b^{-2}\gamma_2\right)
+                                     =O(faL).
+\end{equation}
+The mean has the near-full rank factor. The root mean square has the
+smaller factor supplied by the moment error. This permits exceptional
+characters with large depth if their total multiplicity is small.
+
+\subsection{A sufficient height bound for spanning Hecke evaluations}
+Let $L$ be any of the actual $B$-stable lattices of character
+multiplicities $d_x$. Set $L'=\bigoplus_x e_xL$ and
+$X_k=\{x:d_x\ge k\}$ for $1\le k\le \max_xd_x$. The quantity
+\[
+ J_v=\sum_k\length_R\left(R^{X_k}/\operatorname{pr}_{X_k}B\right)
+\]
+bounds $\length_R(L'/L)$ and the common clearing exponent of every
+$Q_r$ on $\wedge^nL$, for every $n$.
+
+To see this, enlarge the residue field by a finite unramified extension
+if necessary. Choose $z_1,\ldots,z_{\max d_x}$ in $L$ so that the
+projections of the first $d_x$ vectors form an $R$-basis of $e_xL$
+for every $x$. For each $x$ the determinant condition is a nonempty
+open condition on the residual vector tuple, since $L\to e_xL$
+is surjective. The finite intersection of these opens has a point over
+a finite extension of the residue field. The lengths and exponents
+being bounded are invariant under this extension.
+Filter $L'$ by the submodules
+\[
+ U_k=\bigoplus_x\sum_{i\le\min(k,d_x)}Re_xz_i .
+\]
+In $U_k/U_{k-1}\simeq R^{X_k}$ the image of $L\cap U_k$ contains
+$\operatorname{pr}_{X_k}B$, by applying $B$ to $z_k$. Taking lengths
+successively gives the claimed bound for $L'/L$. Each $Q_r$ is
+integral on $\wedge^nL'$. In Smith coordinates the largest denominator
+for passing from $\wedge^nL'$ to $\wedge^nL$ is at most the sum of
+all the elementary divisors of $L\subseteq L'$, giving the other
+assertion. Thus $J_v$ may be used for each of the $m+1$ projector
+costs, or one may take its minimum with the former costs.
+
+Here is a concrete sufficient criterion for summing these lengths.
+Suppose there are two collections of globally integral Hecke evaluation
+tuples, supported on disjoint sets of rational residue characteristics,
+such that each collection spans $K^X$ and
+$\log^+|\sigma b(x)|\le H$ for each tuple, character and embedding.
+Suppose further that a tuple belongs to the local transferable order
+whenever its support avoids $p$. At any coefficient prime one full
+collection is eligible. From each collection choose $|X_k|$ tuples
+giving a nonsingular evaluation matrix on $X_k$, with determinant
+$\delta_{k,i}$ for $i=1,2$. Each is a nonzero algebraic integer,
+and $v_\pi(\delta_{k,1}\delta_{k,2})$ bounds the $k$th local length.
+The product formula and Hadamard's inequality give
+\[
+ \sum_{p,v\mid p} w_v q_v J_v
+ \le 2\sum_k |X_k|(H+\tfrac12\log|X_k|)
+ \le 2D(H+\tfrac12\log|X|).
+\]
+Since $\log |X|\le\log D\le2x^{30}$ and $n\ge D/2$, a common
+bound $(m+1)H=O(faL)$ for the two spanning collections would suffice.
+This bound must include any multipliers used to make the evaluations
+globally integral. Finite spherical separation for each fixed source
+supplies no estimate for that height.
+
+\begin{example}[An obstruction with one missing direction]\label{strict-near-full-model}
+The comparison identities alone permit an arbitrarily large finite
+cost at rank $D-1$, even on selected columns integral for both twists.
+Here is a model with one auxiliary comparison. Fix $D=n+1\ge2$ and
+a prime $p>4D+3$. Choose $M_0=1+p^k$, $k\ge1$, and set
+\[
+ c_i=1+2i/M_0\ (1\le i\le n),\qquad
+ h_j=(1+(2j-1)/M_0)^2\ (1\le j\le D).
+\]
+The $h_j$ are pairwise distinct units modulo $p$, as are the
+$d_i=c_i^2$. With $\beta=1+p^{-2N}$ and $N$ large the numbers
+$\alpha_j=\beta h_j$ interlace the $d_i$, beginning with $\alpha_1$.
+For $P(X)=\prod_j(X-\alpha_j)$ and $A(X)=\prod_i(X-d_i)$ put
+\[
+ g_i=\sqrt{-P(d_i)/A'(d_i)},\qquad
+ t=\sqrt{\prod_j\alpha_j/\prod_i d_i},\qquad
+ T=\begin{pmatrix}\operatorname{diag}(c_i)&(g_i/c_i)_i\\0&t\end{pmatrix}.
+\]
+Interlacing makes the square roots real. The characteristic polynomial
+of $T^tT$ agrees with $P$ at $0$ by its determinant and at each $d_i$
+by expansion in the last row and column. The two monic polynomials
+therefore coincide. Take
+$T=Q\operatorname{diag}(\sqrt{\alpha_j})S$ with $Q,S$ orthogonal
+over a totally real number field. Normalized eigenvectors exist over
+such a field because their squared lengths are sums of squares there.
+
+Let $J=\operatorname{diag}(\sqrt{h_j})$, take $C_1=I$ and
+$C_\xi=J^{-2}=\mu$. This auxiliary comparison is integral at $p$ with
+unit determinant. The maps $u_\xi=\sqrt{\beta}J$, $G_\xi=J^{-1}$
+satisfy $\beta^{-1/2}G_\xi^t u_\xi=I$, with identity untwisted maps.
+On the terminal space use $\Theta_1=S^t$, $\Theta_\xi=Q\sqrt\beta J$
+and $E_\xi=QJ^{-2}Q^t$. The relative identity is
+$\Theta_\xi^tE_\xi\Theta_\xi=\beta I$.
+Take $y_i=M_0 S e_i$. The untwisted and twisted lifts are respectively
+$M_0 e_i$ and $M_0 c_i e_i$, fixed integer columns. Their relative
+tested determinants are $M_0^{2n}$ and $\beta^n M_0^{2n}$.
+The latter has valuation $-2nN$ at $p$. Choose this twist only at
+$p$ and use the identity comparison elsewhere. As $N$ grows, the
+other finite contributions and all conjugate archimedean norms of the
+lifted columns stay bounded.
+
+The obstruction occurs in every character component. The last
+resolvent entry of $T^tT$ gives
+$S_{jD}^2=A(\alpha_j)/P'(\alpha_j)$, a $p$-adic unit by the distinct
+residues of the $h_j$. Thus the fixed squared wedge component omitting
+$j$ equals $M_0^{2n}S_{jD}^2$, also a unit. For the normalized
+valuation $v_p(p)=1$ we have $v_p(g_i)=v_p(t)=-DN$.
+The eigenvector equation and $T S^t=Q\operatorname{diag}(\sqrt{\alpha_j})$
+give
+\[
+ Q_{ij}=\frac{g_i S_{jD}\sqrt{\alpha_j}}{c_i(\alpha_j-d_i)}
+       \quad(i\le n),\qquad Q_{Dj}=\frac{t S_{jD}}{\sqrt{\alpha_j}} .
+\]
+Each entry of $Q$ has valuation $-nN$. The transported character
+projectors therefore have exact denominator exponent $2nN$ in this
+normalization. The order $R\mathbf1+p^{2nN}R^D$ acts integrally on
+the twisted terminal lattice. It also does so on the untwisted one,
+since the eigenvector formula
+$S_{ji}=g_iS_{jD}/(\alpha_j-d_i)$ gives
+$v_p(S_{ji})\ge-nN$. All auxiliary character actions are diagonal.
+This is a model for the lattice and comparison identities. The
+primitive local Galois structure in Proposition~\ref{source-strict-adjoint}
+is an additional input in the arithmetic family.
+\end{example}
 
 \appendix
 
@@ -6620,7 +7057,9 @@ Theorem~\ref{projective-old-types} removes differences of scale between
 old types by testing a fixed exterior component.
 Corollary~\ref{projective-adjustable-rank} gives the larger allowable
 width for a different near-full selection.
-Theorem~\ref{fixed-character-source-only} gives a fixed-source
+Section~\ref{sec:fixed-source-arithmetic} identifies an adjoint
+deformation bound for the internal depths and gives a weighted choice of
+the short span. Theorem~\ref{fixed-character-source-only} gives a fixed-source
 alternative. It requires only \eqref{fixed-character-source-budget},
 which weights the depths of the source axes by the smaller of two
 complementary exterior costs. Proposition~\ref{projective-fibre}
@@ -6676,7 +7115,7 @@ give the desired inequality without completion. Until then,
 deleting the completion argument is not justified. The
 664-page manuscript and its proof are retained.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \raggedright
 \bibitem{exposition}
 Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis
@@ -6710,5 +7149,15 @@ Ellen Eischen and Xin Wan, \emph{$p$-adic Eisenstein series and
 $L$-functions of certain cusp forms on definite unitary groups},
 \href{https://arxiv.org/abs/1404.7153}{arXiv:1404.7153},
 Theorem 1.2.
+\bibitem{newton-thorne-adjoint}
+J.~Newton and J.~A.~Thorne, \emph{Adjoint Selmer groups of automorphic
+Galois representations of unitary type}, J.~Eur. Math. Soc.
+\textbf{25} (2023), 1919--1967, \href{https://doi.org/10.4171/JEMS/1228}{doi:10.4171/JEMS/1228}.
+\bibitem{stacks-fitting}
+The Stacks Project Authors, \emph{Fitting ideals},
+\href{https://stacks.math.columbia.edu/tag/07ZA}{Tag 07ZA}.
+\bibitem{neukirch-ray}
+J.~Neukirch, \emph{Algebraic Number Theory}, Grundlehren
+\textbf{322}, Springer, 1999.
 \end{thebibliography}
 \end{document}
