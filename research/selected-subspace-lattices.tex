@@ -40,39 +40,26 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Relative Rallis returns give a comparison on the actual terminal
-theta image whose fixed form is positive and whose untwisted
-operator is the identity. The inverse scalar has family height
-$-\mathcal A_{\rm main}+O(fa\log b)$; any independent half-rank
-short list is nondegenerate, with clearing index $o(nfa\log b)$.
-Algebraic ambient extensions exist without rationality of the
-true lift images. We further prove that integral source
-spherical Hecke expressions transfer integrally through the
-actual tower. The good type projectors are scalar on each
-source Hecke character, and the existing clearers lie in a
-transferable central order, equal to the spherical order away
-from the two old primes. The existing group-order factor pays
-all additional tame projector denominators. We identify the
-normalized relative return as an exact ratio of critical
-rank-$r$ standard $L$-values, with the omitted twist-place
-factors canceled. The denominator ideal of this ratio
-has an exact least determinant cost. Integral trace tests show that
-the existing clearers suffice away from finitely many primes for
-each fixed source. Degree-weighted bounds for congruences in
-fixed untwisted Hecke spaces would suffice at the remaining primes.
-For an auxiliary lift, the reverse
-map factors through a fixed common-adjoint image, and a Fitting
-ideal measures exactly the additional clearing needed by the
-selected columns. A joint-multiplier product formula retains
-cancellation in direct tested pairings and explains why separate
-multiplier bounds can be too costly. The required quantitative
-finite-place estimate for the global relative return remains
-unproved. The note also gives transport and commutator criteria,
-nondegenerate selection for general invertible forms, and
-counterexamples to stronger unsupported implications.
-These written classical arguments do not yet replace the
-completed determinant in the 664-page exposition; no additional
-Lean formalization is claimed.
+Holtz's selected-column comparison leads to a positive relative pairing
+on the terminal theta image. Its untwisted operator is the identity,
+the inverse scalar has family height $-\mathcal A_{\rm main}+O(fa\log b)$,
+and independent short columns of rank $n\ge D/2$ suffice for
+nondegeneracy and simultaneous clearing. Integral source Hecke operators
+transfer through the tower. The normalized return is a product of
+critical standard $L$-value ratios. For each fixed source, the existing
+Ribet operators clear it outside finitely many primes.
+At the exceptional primes we use the product formula for the fixed
+untwisted determinant to pay the mean Smith exponent. The remaining
+exterior cost is bounded by $n(D-n)/D$ times the logarithmic condition
+number on the terminal lattice. Testing a fixed exterior component allows each old finite type its own
+scalar factor. For the original short columns the resulting sufficient
+bound on the averaged widths within types is $O(x^{204}fa\log b)$. An exterior trace gives a second criterion involving only the
+congruence depths of the fixed source Hecke order. Each projection
+can be cleared using its selected or its omitted directions, whichever
+costs less. We give an exact local denominator formula and a
+three-character example that detects a higher congruence. A uniform
+bound for the source depths remains open. The 664-page exposition
+uses its completed determinant.
 \end{abstract}
 
 \section{Scope, notation, and the half-rank choice}
@@ -5788,6 +5775,611 @@ can cancel it on the auxiliary image; transporting such cancellation
 to the actual terminal pairing remains additional work.
 
 
+\section{Separating the determinant from finite lattice distortion}
+\label{sec:projective-source-cost}
+
+The full determinant can pay part of the finite cost even when the
+columns span a proper subspace. The part it pays is the mean of the
+Smith exponents of the relative return. The difference between the
+exterior norm and this mean depends on the integral terminal lattice.
+We compute its coefficient for the original near-full selection and
+give local tests on the source Hecke order. The strongest fixed-data
+criterion is Theorem~\ref{fixed-character-source-only}. It replaces
+\eqref{fixed-trace-depth-budget} with the cost of projecting one
+nonzero component of the short exterior vector on the source.
+
+\subsection{A signed determinant estimate on the actual tower}
+
+Use the field, weights $w_v$, extensions and prescribed twists of
+Proposition~\ref{average-finite-criterion}. Enlarge the field $K$ to
+contain the fixed number
+\[
+                 \Gamma=\prod_{j=1}^m\det C_{j,1}.
+\]
+Each factor is nonzero by positivity. It is algebraic because the
+untwisted comparison is the restriction of an algebraic ambient
+endomorphism to an invariant space, as in the proof of
+Lemma~\ref{critical-integrality-c-bound}. Its determinant is a product
+of ambient characteristic roots. The conjugate norm estimate of that
+lemma gives, for every embedding $\sigma$,
+\begin{equation}\label{projective-arch}
+             \log|\sigma\Gamma|\le D\sum_j\tau_j=O(DfaL).
+\end{equation}
+Indeed $\tau_j=O(fmbL)$, $m^2\le4x$ and $a=xb$.
+
+At $v\mid p$ suppress the embedding and write $\mu=\prod_j\mu_{j,\xi_v}$,
+$\lambda=\prod_j\lambda_{j,\xi_v}$ and $E=\Theta_{\xi_v}\mu\Theta_{\xi_v}^{-1}$.
+All determinants of source operators include the multiplicities $d_x$.
+Take a finite local field containing the data at this embedding, with
+valuation ring $R$, uniformizer $\pi$, $v_\pi(\pi)=1$ and
+$q_v=\log|\pi|_p^{-1}$. Use the saturated lattice on the true terminal
+image. If $s_1\le\cdots\le s_D$ are the signed Smith exponents of $E$
+on this lattice, put $\bar s=D^{-1}\sum_i s_i$. Define
+\begin{align}
+ d_{n,v}(E)
+   &=\log\norm{\exn E}_v-\frac nD\log|\det E|_p \notag\\
+   &=q_v\left(n\bar s-\sum_{i=1}^n s_i\right)
+     =\frac{q_v}{D}\sum_{i\le n<j}(s_j-s_i).
+ \label{projective-exterior-gap}
+\end{align}
+The exterior norm gives the second line in Smith coordinates. In
+particular $d_{n,v}\ge0$, it vanishes for $n=D$, and scalar
+multiplication of $E$ preserves it. All quantities expressed in
+logarithms are independent of further local scalar extension.
+
+\begin{theorem}[A finite-place criterion using the determinant mean]
+\label{projective-exceptional}
+Let $S$ contain the exceptional rational primes of
+Corollary~\ref{fixed-trace-support} and the primes under the zeros
+and poles of $\Gamma$. Take $S$ finite for each fixed source.
+At $v\mid p$ put
+\[
+ H_v=q_v\sum_j v_\pi\!\left(\det(\lambda_{j,\xi_v}C_{j,\xi_v})\right),
+ \qquad r_{n,v}=\left(d_{n,v}(E)-\frac nD H_v\right)_+,
+\]
+where $a_+=\max(a,0)$. Then $H_v\ge0$. The selected-column comparison
+\eqref{eq:target} follows if
+\begin{equation}\label{projective-exceptional-test}
+                 \sum_{p\in S}\sum_{v\mid p}w_v r_{n,v}=O(nfaL)
+\end{equation}
+for the choices used in the height estimate. The same statement holds
+with $d_{n,v}(E)$ in place of $r_{n,v}$.
+\end{theorem}
+\begin{proof}
+Each $\lambda_{j,\xi_v}C_{j,\xi_v}$ is conjugate to the integral
+operator on the saturated twisted auxiliary lattice in the proof of
+Proposition~\ref{critical-integrality-trace-dual}. Taking its determinant
+gives a nonnegative valuation. Use $C_{j,\xi_v}=\mu_{j,\xi_v}C_{j,1}$
+and $\det E=\det\mu$. Since determinants multiply, these identities give
+\[
+ H_v=A_v+G_v-\log|\det E|_p,\qquad
+ A_v=\log|\det\lambda|_p^{-1},\quad G_v=\log|\Gamma|_p^{-1}.
+\]
+At every place this gives
+\begin{equation}\label{projective-signed-identity}
+ \log\norm{\exn E}_v
+ =\frac nD(A_v+G_v)+d_{n,v}(E)-\frac nD H_v .
+\end{equation}
+At $p\in S$ use the upper allowance $(n/D)(A_v+G_v)+r_{n,v}$.
+At $p\notin S$, Corollary~\ref{fixed-trace-support} gives
+$\lambda,\lambda\mu\in B$. The one-determinant exterior bound gives
+the allowance $A_v$ there. These operator bounds apply to the
+cleared columns through the inequality following
+\eqref{eq:relative-finite-target}. The sum of the nonnegative $A_v$
+with the weights $w_v$ is $O(nfaL)$ for $D/2\le n\le D$, by the
+existing Ribet determinant bounds in Corollary~\ref{cor:total-budget}.
+The outside allowance requires no inverse estimate at these primes.
+
+The sign of $G_v$ matters. It vanishes outside $S$, and the product
+formula for the single fixed scalar $\Gamma$ gives
+\[
+ \frac nD\sum_{p\in S}\sum_{v\mid p}w_v G_v
+ =\frac{n}{D[K:\Q]}\sum_{\sigma:K\hookrightarrow\C}
+                  \log|\sigma\Gamma|
+ \le n\sum_j\tau_j.
+\]
+Thus the signed allowances are absolutely summable for each fixed
+source and their total is bounded above by $O(nfaL)$ under
+\eqref{projective-exceptional-test}. Apply
+Proposition~\ref{average-finite-criterion} with the positive relative
+pairing in Theorem~\ref{thm:relative-terminal}. If a family height is
+approached by a sequence of witnesses, the bound is required uniformly
+along the chosen witnesses. Finally $r_{n,v}\le d_{n,v}(E)$.
+\end{proof}
+
+\subsection{The source order and the gain from near-full rank}
+
+For the full transferable order $B=\mathbb B_{p,v}\subset R^X$ and
+a tuple $z\in(F^\times)^X$, define
+\[
+ u_B(z)=\max\{k\in\Z:z\in\pi^k B\},\qquad
+ U_B(z)=-u_B(z^{-1}),\qquad W_B(z)=U_B(z)-u_B(z).
+\]
+In a matrix $P$ whose columns form a basis of $B$ in character
+coordinates, $u_B(z)=\min_i v_\pi((P^{-1}z)_i)$ with
+$v_\pi(0)=+\infty$. Two linear solves thus give $W_B(\mu)$ for the
+product over all lifts. It vanishes precisely when $\mu$ is a
+scalar times a unit of $B$.
+
+\begin{corollary}[The codimension factor]\label{projective-codimension}
+With the notation of Theorem~\ref{projective-exceptional},
+\begin{equation}\label{projective-width-bound}
+ d_{n,v}(E)\le \frac{n(D-n)}D\log\!\left(\norm E_v\norm{E^{-1}}_v\right)
+             \le \frac{n(D-n)}D\,q_v W_B(\mu).
+\end{equation}
+For the original short columns of \source, with $D-n\le Dx^{-204}$,
+it therefore suffices to prove
+\begin{equation}\label{projective-near-full-budget}
+ \sum_{p\in S}\sum_{v\mid p} w_v q_v W_{\mathbb B_{p,v}}(\mu_{\xi_v})
+                          = O(x^{204}faL).
+\end{equation}
+One may substitute the logarithmic condition number of the actual
+terminal operator for $q_v W_B$.
+\end{corollary}
+\begin{proof}
+The first bound follows from \eqref{projective-exterior-gap} because
+each of the $n(D-n)$ differences is at most $s_D-s_1$ and the log
+condition number is $q_v(s_D-s_1)$. By
+Lemma~\ref{global-order-type-transfer}, both
+$\pi^{-u_B(\mu)}E$ and $\pi^{-u_B(\mu^{-1})}E^{-1}$ preserve the
+terminal lattice. Thus $u_B(\mu)\le s_1\le s_D\le U_B(\mu)$.
+On the regular lattice $B$ the endpoints are attained, since
+$zB\subseteq\pi^kB$ is equivalent to $z\in\pi^kB$. This proves the
+second inequality and the assertion about width zero. The factor
+$n(D-n)/D$ is sharp when the first $n$ exponents have a common
+value and the last $D-n$ a second common value.
+
+For the selection in (6.3) of \source, $|T|v\ll D\log x$ and the short-column
+index is $O(Dfa(1+\log x_1)\log x)=o(nfaL)$ by the block index
+calculation (11.12) of \source. Positivity gives nondegeneracy for these same
+columns. Since $n(D-n)/D\le nx^{-204}$, the displayed estimate
+implies \eqref{projective-exceptional-test}. At $n=D$ the sum in
+\eqref{projective-exterior-gap} is empty.
+\end{proof}
+
+One can separate the good types at bounded cost before computing the
+width. Let $B'=\prod_a q_a B$ be the order obtained by adjoining all
+good type idempotents in their character factors. Then
+$cB'\subseteq B\subseteq B'$ for $c=g_*$, by
+Lemma~\ref{global-order-type-transfer} and the definition of $B$.
+Each factor over the complete DVR decomposes further according to
+its residual characters. Indeed the coordinate maximal ideals of the
+split integral extension cover the maximal ideals of each factor, and
+idempotents of the residual Artinian algebra lift to the finite complete
+algebra. Denote the
+resulting orders by $B_P$. Applying the two inclusions to $\mu$ and
+$\mu^{-1}$ gives
+\begin{equation}\label{projective-packet-width}
+ W_B(\mu)\le 2v_\pi(c)
+       +\max_P U_{B_P}(\mu|_P)-\min_P u_{B_P}(\mu|_P).
+\end{equation}
+The extrema retain differences in scale between packets. The
+additional $2v_\pi(c)$, applied once to the full tuple, contributes
+at most $2n\log c=o(nfaL)$ in \eqref{projective-width-bound}, since
+$\log c\le x^{38}$ and $b$ dominates fixed powers of $x$.
+
+\subsection{Testing one fixed component across the old types}
+
+The extrema in \eqref{projective-packet-width} allow a cost when two
+old types have different scalar returns. A different choice of tested
+exterior vector removes that cost. Fix a partition of the good old types
+into packets $P$, independently of the coefficient place. Write $e_P$
+for the sum of the corresponding central idempotents of $G_M$,
+$V_P=e_PV$, $D_P=\dim V_P>0$, and $H=|G_M|$. The partition into
+individual old types is allowed. At $v$ write $B_P=\operatorname{pr}_P B$
+for the projection of the source order to the characters of $V_P$.
+Here the packets are fixed globally. A partition that varies with the
+residue characteristic would change the determinants in the product formula.
+
+\begin{theorem}[An estimate within each fixed old type]\label{projective-old-types}
+Let $w=y_1\wedge\cdots\wedge y_n$ be an original nonzero short exterior
+vector, with $D/2\le n\le D$. There are fixed integers $0\le r_P\le D_P$,
+$\sum_P r_P=n$, and a fixed nonzero exterior vector obtained from $w$,
+for which the same column index suffices. Put
+\[
+       \Gamma_P=\prod_j\det(e_PC_{j,1}|_{V_P}).
+\]
+Let $S'$ be the exceptional set of Corollary~\ref{fixed-trace-support},
+enlarged by the primes dividing $H$ and those under the zeros or poles
+of the $\Gamma_P$. A sufficient estimate for \eqref{eq:target} is
+\begin{equation}\label{projective-old-types-budget}
+ \sum_{p\in S'}\sum_{v\mid p}w_v
+   \sum_P\frac{r_P(D_P-r_P)}{D_P}\,q_v W_{B_P}(\mu_{\xi_v}|_P)
+                    =O(nfaL).
+\end{equation}
+Each packet may have its own scalar factor at every place.
+\end{theorem}
+\begin{proof}
+The coefficient of $\prod_P T_P^{r_P}$ in
+$\bigwedge^n(\sum_P T_P e_P)$ is the projection $\Pi_{\boldsymbol r}$
+onto the summand of multidegree $\boldsymbol r$ in $\bigwedge^n V$.
+These coefficients sum to the identity. Choose one for which
+$w'=H^n\Pi_{\boldsymbol r}w\ne0$. For $z_\xi=(\bigwedge^n\Theta_\xi)w'$,
+functoriality of the exterior power in \eqref{eq:relative-pullback} gives
+\[
+    \langle z_\xi,(\exn E_\xi)z_\xi\rangle
+           =\beta_\xi^n\langle z_1,z_1\rangle .
+\]
+This identity holds for every exterior vector, including a component
+that is a sum of decomposable vectors. Injectivity of $\Theta_1$
+makes the fixed pairing strictly positive.
+
+On the true terminal image the old finite group acts through the
+translations of Lemma~\ref{global-order-type-transfer}. They preserve
+the conjugate class-sum norm, since they preserve quotient Haar measure,
+the weight matrices are unitary at the conjugate CM embeddings, and the
+covariance scalars are roots of unity (the conjugate contraction lemma
+of \source, \S21.3). Thus the transported central idempotents are
+orthogonal isotypic projections in each conjugate metric. The induced
+exterior multidegree projections are orthogonal there as well.
+The old type projection increases the original exterior norm by at
+most the scalar $H^n$ from our choice of $w'$. The untwisted terminal
+exterior coordinates are algebraic by the bounded-orbit argument
+following Theorem~\ref{thm:algebraic-terminal}. The terminal
+translations and the character sums have algebraic coefficients.
+Thus $\langle z_1,z_1\rangle$ is algebraic in the rational Gram
+coordinates. Cauchy--Schwarz at $\sigma$ and
+$\sigma^\natural(z)=\overline{\sigma(\bar z)}$ adds at most
+$2n\log H$ to the logarithmic bound for the original squared norm.
+
+At a finite embedding let $L$ be the saturated terminal image lattice
+and $L_P=L\cap\Theta_\xi V_P$. The map
+\[
+            L\longrightarrow\bigoplus_P L_P,\qquad
+                     z\longmapsto(He_Pz)_P
+\]
+is integral by the finite-group transfer. Its $n$th exterior power,
+followed by the chosen multidegree projection on the direct sum,
+lands integrally in $\bigotimes_P\bigwedge^{r_P}L_P$. Wedge
+multiplication from this tensor lattice back to the ambient exterior
+lattice is integral. Its value on the original lifted wedge after
+these operations is exactly $z_\xi$. Thus the original wedge allowance
+$p^{e_p-nh_p}$ applies already on the tensor lattice. The same
+argument applies separately at $\iota$ and $\widehat\iota$ for their
+common allowed twist. Applying $\bigwedge^n E_\xi$ in the second slot
+costs at most the product of its packet exterior norms there. This
+argument pays the original index once in each pairing slot, even when
+$L$ contains integral vectors outside $\bigoplus_P L_P$.
+
+The fixed compression $e_P C_{j,1}|_{V_P}$ is positive definite for
+the original metric. Its determinant is algebraic and bounded at
+$\sigma$ by $\exp(D_P\tau_j)$. Indeed the sum of the auxiliary ambient
+character projectors belonging to $P$ restricts to $e_P$ on the true
+image. Compose that algebraic projector with the algebraic comparison
+used in Lemma~\ref{critical-integrality-c-bound}. The composition
+preserves the packet, and the projector is a contraction for each
+conjugate norm by the same spherical adjoint argument. This proves
+the assertions by restriction, even when $C_{j,1}$ mixes packets.
+
+At $v$, apply the actual integral $\lambda_jC_{j,\xi_v}$ on the
+auxiliary image, then the integral $He_P$, and restrict to its
+saturated packet lattice. The resulting determinant has valuation
+at least zero. Since the scalar tuples commute with $e_P$, summing
+over $j$ gives
+\[
+ v_\pi(\det(\mu|_P))+v_\pi(\det(\lambda|_P))
+             +v_\pi(\Gamma_P)+mD_Pv_\pi(H)\ge0 .
+\]
+Apply \eqref{projective-exterior-gap} on each packet at rank $r_P$,
+with zero exterior cost at rank zero. The proof of
+\eqref{projective-width-bound} applies to $B_P$, since every element
+of $B_P$ lifts to $B$ and acts integrally on $L_P$. Hence on $S'$ the
+sum of the packet log norms is bounded above by the integrand in
+\eqref{projective-old-types-budget} before weighting, plus
+\[
+  \sum_P\frac{r_P}{D_P}
+    \left(\log|\det(\lambda|_P)|_p^{-1}+\log|\Gamma_P|_p^{-1}\right)
+                          +mn\log|H|_p^{-1}.
+\]
+Outside $S'$, both $\lambda$ and $\lambda\mu$ act integrally on each
+$L_P$, and the determinant allowances there sum to at most $A_v$.
+On $S'$ the nonnegative clearing terms also sum to at most $A_v$.
+Use the signed product formula for each fixed $\Gamma_P$, with
+coefficient $r_P/D_P$. Their combined archimedean bound is
+$\sum_P r_P\sum_j\tau_j=O(nfaL)$. The finite integer contribution
+$mn\log H$ and the archimedean $2n\log H$ are $o(nfaL)$ by
+$H\mid g_*$, $\log g_*\le x^{38}$ and the constructed scales.
+The proof of Proposition~\ref{average-finite-criterion} now applies
+to the displayed scalar identity for $z_\xi$.
+\end{proof}
+
+\begin{corollary}[Choosing how close the rank is to full]
+\label{projective-adjustable-rank}
+For the original near-full choice it suffices that the weighted sum
+on $S'$ of $\max_P q_v W_{B_P}(\mu_{\xi_v}|_P)$ be $O(x^{204}faL)$.
+With the same moment bounds another choice of short columns permits
+this sum to be as large as
+\begin{equation}\label{projective-adjustable-budget}
+                 O\!\left(faL\exp\!\left(\frac{L}{1+\log x_1}\right)\right).
+\end{equation}
+Both statements are sufficient conditions on the actual ratios.
+\end{corollary}
+\begin{proof}
+Cauchy--Schwarz gives $\sum_P r_P^2/D_P\ge n^2/D$, so the sum of the
+coefficients in \eqref{projective-old-types-budget} is at most
+$n(D-n)/D$. Apply (6.3) of \source\ for the first result. For the
+second choose $\eta=\exp[-L/(1+\log x_1)]$. The moment error
+$9b^{-4}\le\eta/12$ eventually since $\eta\ge b^{-1}$. Lemma 6.3 of
+\source\ gives $D-n\le\eta D$ and
+$|T|v=O(D(1+\log(1/\eta)))$. The same per-translate calculation as
+for (11.12) of \source\ now gives total index
+$O(Dfa(1+\log x_1)(1+\log(1/\eta)))=O(nfaL)$.
+Here $\eta\to0$ and $1+\log x_1=o(L)$ at the constructed scales.
+The independent columns retain the original individual shortness
+bound, and the coefficient sum is at most $n\eta$. Substitution proves
+\eqref{projective-adjustable-budget}.
+\end{proof}
+
+\subsection{Computing the denominator on one character}
+
+There is also a direct calculation of the exact fibre costs from
+Theorem~\ref{denopt-exact-witness}. It describes which congruences
+of the actual ratios the source order detects, including ratios with poles.
+
+\begin{proposition}[A quotient on the other characters]\label{projective-fibre}
+Fix $x\in X$. Let $N$ be the projection of $\ker(B\to R_x)$
+to $F^{X\setminus\{x\}}$, let $\mu'$ be the tuple with $x$ deleted,
+and set
+\[
+ b_x=(-v_\pi(\mu_x))_+,\qquad
+ d=\mu'-\mu_x\mathbf1,\qquad J=N+\operatorname{diag}(\mu')N .
+\]
+The least projected exponent of $I_\mu=B\cap\mu^{-1}B$ is
+\begin{equation}\label{projective-fibre-formula}
+          a_x(\mu)=b_x+
+                \length_R\big((J+R\pi^{b_x}d)/J\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+A tuple in $B$ of value $a$ at $x$ has other coordinates
+$a\mathbf1+z$, $z\in N$, because the constant tuple $a\mathbf1$ is
+in $B$. Its product with $\mu$ has value $a\mu_x$ at $x$.
+Membership in $B$ requires $a\mu_x\in R$ and
+$ad+\operatorname{diag}(\mu')z\in N$. Thus a witness with that
+coordinate exists exactly when $a\in\pi^{b_x}R$ and $ad\in J$.
+Writing $a=\pi^{b_x}t$, the permissible $t$ form the annihilator of
+the class of $\pi^{b_x}d$ modulo $J$. The cyclic module generated
+by this class has length equal to the exponent of its annihilator.
+It has finite length because $J$ spans the other coordinates.
+\end{proof}
+
+For example every two-character order has the form
+$B_h=\{(t_1,t_2)\in R^2:t_1-t_2\in\pi^hR\}$, since the possible
+differences form an ideal and all constant pairs belong to the order.
+Here $N=\pi^hR$ and $J=\pi^{h-b_2}R$ for the first coordinate.
+Writing $d_0=v_\pi(\mu_1-\mu_2)$ gives
+\[
+ a_i=b_i+[h-b_1-b_2-d_0]_+\quad(i=1,2).
+\]
+The width used in \eqref{projective-near-full-budget} is equally
+explicit. Put $l=\min_i v_\pi(\mu_i)$ and $h'=\max_i v_\pi(\mu_i)$.
+Membership in $\pi^kB_h$ gives $u_{B_h}(\mu)=\min(l,d_0-h)$.
+Applying the same formula to the reciprocals gives
+\[
+ W_{B_h}(\mu)=h'-l+2[h-(d_0-l)]_+ .
+\]
+In particular the source depth $h$ costs nothing for a common scalar.
+
+\begin{example}[A congruence invisible to every pair]\label{projective-three-characters}
+Let $p$ be odd, $R=\Z_p$, $h\ge1$, $t=p^h$, and
+$B=R[(0,t,2t)]\subset R^3$. Each two-coordinate projection of $B$
+has depth $h$. Consequently $\mu=(1,1,1+t)$ satisfies every pair
+congruence and all three entries are units. A polynomial vanishing at
+$0$ and $t$ is divisible by $T(T-t)$ in $R[T]$, so
+$B\cap Fe_3=2t^2R e_3=t^2R e_3$. For $z\in B$, the difference
+$z\mu-z=t z_3e_3$ belongs to $B$ exactly when $z_3\in tR$.
+The pair congruences then give $z_1,z_2\in tR$. The constant tuple
+$t\mathbf1$ attains all three minima. Hence $a_i(\mu)=h$ at every
+coordinate. Also $u_B(\mu)=-h$ by the same axis calculation, and
+$u_B(\mu^{-1})=-h$ because the third reciprocal differs from one by
+$-t/(1+t)$. Thus $W_B(\mu)=2h$. On the split auxiliary lattice
+$R^3$, $C_1=I$ and $C_\xi=\operatorname{diag}(\mu)$ have integral
+characteristic coefficients even after multiplying by any element of
+$B$. On the regular terminal lattice $B$ the smallest and largest Smith
+exponents are $-h$ and $h$. The determinant is a unit, so the middle
+exponent is zero and $d_{1,v}=h\log p$. Thus the higher congruence
+can also enter the exterior norm itself.
+Estimating it for the critical ratios of the actual source family
+remains an arithmetic question.
+\end{example}
+
+\subsection{A fixed character component and an exterior trace}
+\label{fixed-character-exterior}
+Let $d_x=\dim V_x$, $V=\bigoplus_{x\in X}V_x$. Fix the source
+and the original short vector $w=y_1\wedge\cdots\wedge y_n$.
+For $0\le r_x\le d_x$, $\sum_xr_x=n$, define
+\[
+ Q_r=[\boldsymbol T^r]\,\bigwedge^n\!\left(\sum_xT_xe_x\right),
+ \qquad R_r=\prod_x\binom{d_x}{r_x}.
+\]
+It is the projector onto the exterior component of ranks $(r_x)$,
+whose dimension is $R_r$. Their sum is the identity. Fix any $r$
+for which $w'=Q_rw\ne0$, independently of all twists and places.
+
+\begin{lemma}[The integral cost of an exterior component]
+\label{fixed-character-complement}
+Let $L$ be a rank-$D$ lattice over a discrete valuation ring, and let
+$e_x$ be orthogonal algebraic idempotents summing to the identity
+as endomorphisms over its fraction field. Assume $\pi^{s_x}e_x$
+preserves $L$. On $\bigwedge^n L$ the projector $Q_r$ has
+denominator exponent at most
+\[
+ B_{r,v}=\min\left(\sum_xr_xs_x,\ \sum_x(d_x-r_x)s_x\right)
+       \le \min(n,D-n)\max_xs_x .
+\]
+\end{lemma}
+\begin{proof}
+Expand the coefficient on a decomposable integral wedge. Each term
+uses $e_x$ exactly $r_x$ times, proving the first bound. Under the
+perfect wedge pairing
+$\bigwedge^n L\times\bigwedge^{D-n}L\to\det L$, the adjoint
+of $Q_r$ is the complementary projector $Q_{d-r}$, since different
+exterior components pair to zero unless their degrees sum to
+$(d_x)_x$. Integrality of $\pi^{\sum_x(d_x-r_x)s_x}Q_{d-r}$ on
+the second lattice now implies the same integrality for $Q_r$ on
+the first. Here orthogonality of the algebraic idempotents means
+$e_xe_y=0$ for $x\ne y$. The pairing used here takes values in $\det L$.
+\end{proof}
+
+At each $v$ take $s_x=s_{x,v}$ to be the full source axis depth in
+$\mathbb B_{p,v}$. The integral terminal and auxiliary transfer
+lemmas apply on all the actual saturated true-image lattices, so the
+preceding lemma holds there with the same $B_{r,v}$.
+
+\begin{theorem}[A sufficient bound using only the fixed source Hecke order]
+\label{fixed-character-source-only}
+For any fixed $r$ with $Q_rw\ne0$, the selected-column bound
+\eqref{eq:target} follows if
+\begin{equation}\label{fixed-character-source-budget}
+ (m+1)\sum_p\sum_{v\mid p} w_v q_v B_{r,v}=O(nfaL).
+\end{equation}
+The local exponent satisfies both
+\[
+ B_{r,v}\le \tfrac12\sum_x d_xs_{x,v},
+ \qquad B_{r,v}\le \min(n,D-n)\max_xs_{x,v}.
+\]
+In particular the new sufficient condition follows from
+\eqref{fixed-trace-depth-budget}. It uses only the untwisted source
+order, and its coefficient can decrease with the codimension.
+\end{theorem}
+\begin{proof}
+For each return set
+\[
+ G_{j,r}=\operatorname{tr}_{\wedge^n V}
+             (Q_r\bigwedge^n C_{j,1}),\qquad G_r=\prod_jG_{j,r}.
+\]
+They are positive nonzero algebraic numbers. In fact the algebraic
+ambient realization of the untwisted compression in
+Lemma~\ref{critical-integrality-c-bound} preserves the true image,
+and its ambient full spherical projectors restrict there to $e_x$.
+Their exterior powers and the coefficient expression for $Q_r$
+give an algebraic ambient realization preserving its exterior
+image. The restricted trace is a sum of ambient algebraic
+characteristic roots. On the exterior true image the untwisted
+compression is positive definite and $Q_r$ is an orthogonal
+projector of positive rank. The trace is the sum of the positive
+diagonal entries of this compression over an orthonormal basis of
+its $R_r$-dimensional sector. The conjugate spherical adjoint
+calculation in that same lemma makes the conjugate component
+projector orthogonal at every embedding. Thus
+\[
+       \log|\sigma G_{j,r}|\le n\tau_j+\log R_r .
+\]
+As $R_r\le\binom Dn\le 2^D$, the extra term after $m$ stages
+costs at most $mD\log2=o(nfaL)$ at ranks $n\ge D/2$.
+
+Write $a^r=\prod_x a(x)^{r_x}$ for a character tuple $a$.
+On the actual twisted auxiliary lattice
+$A_j=\lambda_j C_{j,\xi}=\lambda_j\mu_j C_{j,1}$ acts
+integrally. Taking the trace of the integral product
+$\pi^{B_{r,v}}Q_r\bigwedge^n A_j$ gives
+\[
+       v_\pi(\lambda_j^r\mu_j^rG_{j,r})\ge-B_{r,v}.
+\]
+Indeed $Q_r\bigwedge^n(\lambda_j\mu_j)=
+\lambda_j^r\mu_j^r Q_r$, even when $C_{j,1}$ mixes all the joint
+spherical spaces. In particular, with $q_v=\log p/e_v$,
+\[
+ \log|\iota_v\mu^r|_p
+ \le q_v\bigl(v_\pi(\det\lambda)+v_\pi(G_r)+mB_{r,v}\bigr).
+\]
+Here $v_\pi(\lambda^r)\le v_\pi(\det\lambda)$ by
+coordinatewise integrality of each Ribet tuple.
+
+Let $z_\xi=(\bigwedge^n\Theta_\xi)w'$. On its component the
+terminal exterior multiplier is exactly the scalar $\mu^r$.
+The global exterior identity gives
+\[
+ F_\xi=\langle z_\xi,(\bigwedge^n E_\xi)z_\xi\rangle
+ =\beta_\xi^n F_1,\qquad F_1=\|z_1\|^2>0 .
+\]
+This identity applies to every exterior vector. On the untwisted
+terminal space the full spherical eigenspaces are orthogonal for
+each conjugate metric by the same spherical adjoint calculation
+as in Lemma~\ref{critical-integrality-c-bound}. Projecting the
+original wedge thus retains its all-automorphism bound. The
+bounded-orbit argument for the original exterior coordinates
+gives algebraic coordinates for $z_1$. Cauchy--Schwarz at $\sigma$ and
+$\sigma^\natural$ to the rational exterior Gram metric gives
+$\log|\sigma F_1|\le c$.
+
+Only one projection is needed in the finite pairing. Write
+$z_\xi^0=(\bigwedge^n\Theta_\xi)w$ and let $Q$ be the transported
+$Q_r$ on the twisted terminal exterior space, so $z_\xi=Qz_\xi^0$.
+Its constituent spherical eigenspaces are mutually orthogonal for
+the ordinary metric, as in Theorem~\ref{thm:algebraic-terminal}.
+Consequently $Q=Q^*=Q^2$. Since
+$(\bigwedge^n E_\xi)Q=\mu^r Q$, with the first slot antilinear,
+\[
+       F_\xi=\mu^r\langle Qz_\xi^0,Qz_\xi^0\rangle
+             =\mu^r\langle z_\xi^0,Qz_\xi^0\rangle .
+\]
+This is an identity of scalars before applying a finite embedding.
+Use the original unprojected wedge in the slot read through
+$\widehat\iota_v=\iota_v\circ c$, and the projected wedge in the
+linear slot read through $\iota_v$, with the same allowed twist.
+Both original column allowances apply. The extra terminal projection
+cost is $q_v B_{r,v}$ in the linear slot alone. Integrality of the
+terminal exterior pairing and the auxiliary trace estimates give the
+additional local allowance
+\[
+              q_v\bigl(v_\pi(\det\lambda)+v_\pi(G_r)+(m+1)B_{r,v}\bigr)
+\]
+in Proposition~\ref{average-finite-criterion}. Take a number field
+containing $F_1,G_r$, the height witness and the fixed source splitting
+data. The product formula identifies the signed averaged cost of $G_r$
+with its normalized archimedean logarithm, at most
+$n\sum_j\tau_j+m\log R_r=O(nfaL)$.
+The Ribet determinant already has the required budget. Axis depths
+are zero off finitely many rational primes for each fixed datum,
+by the fixed source evaluation basis, and normalized depths are
+invariant under coefficient extension. This proves sufficiency of
+\eqref{fixed-character-source-budget}. The two bounds for $B_{r,v}$
+follow by taking the smaller of two complementary sums, and
+the first bound proves the comparison with
+\eqref{fixed-trace-depth-budget}.
+\end{proof}
+
+There is a further local saving in \eqref{fixed-character-source-budget}.
+At $v$, let $\mathcal P_v$ be the residual factors of $B$ itself.
+Their idempotents belong to $B$ and split every relevant lattice
+integrally. First project onto the packet totals
+$\sum_{x\in P}r_x$, an integral exterior operation on that direct sum.
+Apply Lemma~\ref{fixed-character-complement} inside each packet.
+This replaces $B_{r,v}$ in the theorem by the possibly smaller
+\[
+ \sum_{P\in\mathcal P_v}
+    \min\!\left(\sum_{x\in P}r_xs_{x,v},\
+                \sum_{x\in P}(d_x-r_x)s_{x,v}\right).
+\]
+A packet used in full or omitted entirely costs zero. These local
+decompositions only clear the fixed projector $Q_r$, so the same
+global $F_1$ and $G_r$ still enter the product formula.
+
+For the original selection (6.3) of \source, a uniform bound
+\begin{equation}\label{fixed-character-max-budget}
+  \sum_p\sum_{v\mid p} w_v q_v \max_x s_{x,v}
+                         =O\!\left(\frac{x^{204}faL}{m+1}\right)
+\end{equation}
+suffices. Indeed $D-n\le Dx^{-204}$ and $D\le2n$. For the selection
+in Corollary~\ref{projective-adjustable-rank} the same proof replaces
+$x^{204}$ by $\exp(L/(1+\log x_1))$. At $n=D$ the source projection
+cost is zero. One can also compute the finer
+\eqref{fixed-character-source-budget} for each supported $r$ before
+choosing which exterior component to test.
+
+The maximum in \eqref{fixed-character-max-budget} is the least
+integer $b_v$ for which $\pi^{b_v}R^X\subset B$. For a basis matrix
+$P_v$ of the order in its split character coordinates,
+\[
+       s_{x,v}=-\min_i v_\pi((P_v^{-1})_{ix}).
+\]
+This follows by solving for the coordinates of $\pi^{s_{x,v}}e_x$.
+Thus fixed evaluation matrices suffice to compute the proposed
+invariant. The remaining arithmetic problem is to bound its
+degree-weighted sum as the source data vary. Finiteness for each
+individual source does not supply such a bound.
+
 \appendix
 
 \section{Moving subspaces: exact saturation terms}
@@ -6019,6 +6611,20 @@ Theorem~\ref{joint-criterion}, or the degree-weighted estimate of
 Proposition~\ref{average-finite-criterion} would suffice. The height, nondegeneracy,
 short-column index and fixed untwisted bounds already have
 the required size.
+
+Theorem~\ref{projective-exceptional} pays the determinant mean by a
+signed product formula. The original near-full selection reduces one
+sufficient bound to \eqref{projective-near-full-budget}, involving
+only the width of the full relative tuple at the exceptional primes.
+Theorem~\ref{projective-old-types} removes differences of scale between
+old types by testing a fixed exterior component.
+Corollary~\ref{projective-adjustable-rank} gives the larger allowable
+width for a different near-full selection.
+Theorem~\ref{fixed-character-source-only} gives a fixed-source
+alternative. It requires only \eqref{fixed-character-source-budget},
+which weights the depths of the source axes by the smaller of two
+complementary exterior costs. Proposition~\ref{projective-fibre}
+gives an exact local test for the denominator of the ratio itself.
 
 The source-order route now has a precise sufficient arithmetic
 target. For every selected local twist, find an invertible

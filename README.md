@@ -21,9 +21,13 @@ The discussion of a selected subspace (pp. 25–26) identifies a possible route 
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 71 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 79 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
 
-**New in §12 (pp. 53–67):** For each fixed source, the existing Ribet clearing operator for each lift can be multiplied with the others to clear the full normalized return outside a finite set of primes independent of the chosen twist (Corollary 12.11). At the remaining primes, Theorem 12.13 reduces a sufficient bound to degree-weighted congruence depths of fixed, untwisted Hecke spaces. The total depth as the source varies is still unknown; the main manuscript retains the completed determinant.
+**New in §13 (pp. 68–75).** Theorem 13.8 replaces the sufficient condition in equation (123) with one involving only the fixed source Hecke order. Choose a nonzero character component of the original short exterior vector. Each of the $m$ auxiliary lifts pays once to project onto that component, and the terminal pairing pays once more. The projection can be cleared using the selected directions or the omitted directions, whichever costs less. Within an integral residual factor used in full or omitted entirely, the projection costs zero. Equations (141)–(142) give the resulting arithmetic targets. Their required uniform bound as the source varies remains open.
+
+For the original rank $D-n\le Dx^{-204}$, equation (142) permits a degree-weighted average of the maximum source congruence depth of order $x^{204}fa\log b/(m+1)$. Theorem 13.1 also gives a criterion in terms of the actual terminal Smith exponents, and Theorem 13.3 allows separate scalar normalizations for each old finite type. Proposition 13.5 computes the exact local denominator of the actual ratio. Example 13.6 shows how all two-character projections can miss a denominator involving three characters.
+
+**Section 12 (pp. 53–67).** For each fixed source, the existing Ribet clearing operator for each lift can be multiplied with the others to clear the full normalized return outside a finite set of primes independent of the chosen twist (Corollary 12.11). At the remaining primes, Theorem 12.13 reduces a sufficient bound to degree-weighted congruence depths of fixed, untwisted Hecke spaces. The total depth as the source varies is still unknown; the main manuscript retains the completed determinant.
 
 The note constructs a comparison on the actual terminal theta image:
 
