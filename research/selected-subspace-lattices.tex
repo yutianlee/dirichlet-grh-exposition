@@ -36,7 +36,7 @@
 \title{Exterior powers on selected theta columns\\
 \large Relative comparisons and the remaining finite denominator estimate}
 \author{Research note accompanying the Dirichlet GRH exposition}
-\date{4 December 2026}
+\date{5 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -64,8 +64,10 @@ of short columns gives a sufficient bound in terms of the mean and
 root mean square of the source depths. We also give a finite-level
 ray class bound and a rank test on the short columns. Surjectivity
 onto one eigenspace of an explicit involution would suffice. The
-uniform estimate remains open. The 664-page exposition uses its completed
-determinant.
+induced Bessel representation contains enough copies of every good
+old type, whose target multiplicity we compute exactly. The
+remaining period condition is full rank on one Whittaker line per
+copy of each type. The exposition uses its completed determinant.
 \end{abstract}
 
 \section{Scope, notation, and the half-rank choice}
@@ -7571,6 +7573,391 @@ available moments give a relative codimension bound. They supply
 neither the absolute inequality $k\le T/2$ on the whole family
 nor a surjectivity assertion for its actual Fourier projections.
 
+\section{Old finite types in the Bessel period}
+\label{sec:period-ranks}
+
+Let $k=\dim_E X_0$, $r=k+2\varrho+1$, and let $G$ be the product
+of the old residue groups from Section~\ref{sec:finite-old-rank}.
+The definite input of the period is $X$ of dimension $v$, its
+subspace ramified at the fine prime $N$ is $X_{\rm ram}$, and the
+good target is $V$ of dimension $D$. Write $B=U\rtimes H\subset G$
+for the reduced Bessel subgroup. Here $U$ is the reduced unipotent
+group and $H=\prod_w\mathrm{GL}_k(k_w)$ acts on the definite input.
+Write $\psi$ for the old Bessel character on $U$, extended trivially
+across $H$. We first compute the multiplicities permitted by this
+local symmetry. We then give a test for the multiplicities attained
+by the global period.
+
+\subsection{The period as a map from an induced representation}
+Use the original algebraic coordinates and put $F=e\Pi|_{X_{\rm ram}}$.
+The normalized coordinate map of \source, \emph{The Petersson block
+and its scale}, differs by the source isomorphism $C$ and one nonzero
+scalar. For $b=uh\in B$, let $R_h$ be right translation on the
+definite classes. One has
+\begin{equation}\label{period-old-equivariance}
+                 \rho(b)F=F\,\psi(u)R_h .
+\end{equation}
+Indeed, lift $b$ at the old places. In the period identity of
+\source, the source function is the adelic Bessel character times
+the coefficient of the definite form on the Levi projection.
+Consequently $\mathcal W_t(\phi;r'b)=\psi(u)\mathcal W_t(R_h\phi;r')$.
+Pair $\rho(b)\Pi\phi$ with a test form, translate that form by
+$b^{-1}$, and change the integration variable $r'$ to $r'b$.
+The real point $g_0$ commutes with the finite translate.
+The old principal levels make both sides independent of the lifts,
+the central projector $e$ commutes with $\rho(b)$, and the scalar
+translations defining ramification at $N$ commute with $R_h$.
+The source character and its triviality on the Levi are recorded in
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SeriesPeriod.lean\#L80-L176}{\texttt{SeriesPeriod}, lines 80--176}.
+
+Give $X_{\rm ram}$ the $B$-action in \eqref{period-old-equivariance}.
+For an irreducible good tuple $\tau$ define
+\[
+ m_\tau=\dim\operatorname{Hom}_G(\tau,V),\qquad
+ c_\tau=\dim\operatorname{Hom}_B(\tau|_B,X_{\rm ram}).
+\]
+All representations here are complex. The $G$-map from
+$\operatorname{Ind}_B^G X_{\rm ram}$ given by
+$g\otimes u\mapsto\rho(g)Fu$ has image
+$V_F=\sum_g\rho(g)\im F$. Frobenius reciprocity identifies $c_\tau$
+with the multiplicity of $\tau$ in its domain. In particular
+$m_\tau\le c_\tau$ is necessary for $V_F=V$. We establish this
+inequality uniformly, including for types of high multiplicity.
+
+\begin{lemma}[A local summand of the Bessel character space]
+\label{period-gg-summand}
+At an old place put $q=|k_w|$. Let $U_w\rtimes H_w$ be its Bessel
+subgroup and $N_j$ the upper unitriangular group in $\mathrm{GL}_j(\mathbf F_q)$.
+For any squarefree Green type $\tau_w$, the $\psi_w$-eigenspace
+of $U_w$ in $\tau_w$, as an $H_w$-module, contains
+$\operatorname{Ind}_{N_k}^{H_w}\lambda_k$, where $\lambda_k$ is a
+nondegenerate character of $N_k$.
+\end{lemma}
+\begin{proof}
+The squarefree type is parabolically induced from distinct cuspidal
+factors, as in \source, \emph{A mixed type determines inertia and
+zero monodromy}. It has a nonzero Whittaker space. This follows
+from the top derivative of a cuspidal and the product rule for
+derivatives over a finite field \cite[\S4, Proposition 4.1]{ggp-finite}.
+Thus its restriction to the mirabolic subgroup $P$ fixing the
+first basis vector contains $K=\operatorname{Ind}_{N_r}^P\lambda$
+for any nondegenerate character $\lambda$ of $N_r$. Indeed $K$ is
+the irreducible generic mirabolic representation (equivalently use
+the mirabolic filtration, \cite[\S4, Proposition 4.2]{ggp-finite});
+Frobenius reciprocity gives the inclusion. The fixed-vector and
+fixed-covector conventions are exchanged by inverse transpose and
+reversal of the ordered basis.
+
+For this assertion order the basis with the entire distinguished
+string first,
+\[
+ e_1,\ldots,e_\varrho,z,e_\varrho^\vee,\ldots,e_1^\vee,
+ \quad x_1,\ldots,x_k .
+\]
+In grade order $U_w$ is upper block unitriangular of block sizes
+$(1^\varrho,k+1,1^\varrho)$. The middle block is the line of $z$
+and the $k$-dimensional definite block. The Bessel character has
+nonzero coefficients on each adjacent pair of the displayed string
+and depends on none of the $x_j$. To check both halves, its defining
+simple-root sum is taken on $e_1,\ldots,e_\varrho,z$ at the two
+places of the split pair. In the chosen factor the two matrices
+are $u$ and $J^{-1}u^{-t}J$, with $J$ pairing opposite string
+indices. In consecutive grades the adjacent entry of $u^{-1}$ is
+the negative of the entry of $u$. Reversal therefore gives the
+successive entries on the other half, multiplied by ratios of
+Gram units. The middle norm $-N$ is an old unit and
+$-(M\delta_E)^{-1}$ gives a nontrivial residue additive character
+on either factor. These are the character of
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean\#L783-L792}{\texttt{Moments}, lines 783--792}
+and the frame coordinates of
+\href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/BesselLevelStructure.lean\#L203-L215}{\texttt{BesselLevelStructure}, lines 203--215}.
+
+Now $B_w\subset P$ and $N_r\cap B_w=(N_r\cap U_w)\rtimes N_k$:
+the definite diagonal block reads off the $H_w$ component. Choose
+$\lambda$ with the specified string coefficients, with a nonzero
+coefficient between the last string index and $x_1$, and with
+restriction $\lambda_k$ on $N_k$. The connecting entry is zero on
+$B_w$ since a definite vector cannot map into the last string row.
+Thus $\lambda|_{N_r\cap B_w}=\psi_w\lambda_k$ there.
+Mackey restriction of $K$ to $B_w$ contains the identity-double-coset
+summand $\operatorname{Ind}_{N_r\cap B_w}^{B_w}\lambda$.
+For each irreducible $H_w$-module $S$, its maps to $\psi_w\otimes S$
+have dimension $\dim\operatorname{Hom}_{N_k}(\lambda_k,S)$ by reciprocity.
+Taking the $\psi_w$-eigenspace in this summand therefore gives the
+claimed Gelfand--Graev module by semisimplicity.
+\end{proof}
+
+\begin{lemma}[Ramification and the old unipotent action]
+\label{period-ram-free}
+Put $A=\prod_w N_k(k_w)\subset H$, and let
+$T_N=(\mathbf F_N^\times)^f$ act by the fine scalar translations.
+As an $A$-module $X_{\rm ram}$ is a sum of
+$\dim X_{\rm ram}/|A|$ regular representations. In particular
+\[
+ c_\tau\ \ge\ \frac{\dim X_{\rm ram}}{|A|},\qquad
+ \dim X_{\rm ram}=v\left(\frac{N-2}{N-1}\right)^f .
+\]
+\end{lemma}
+\begin{proof}
+At a maximal definite class the finer coordinates are the old
+frames and the nonzero fine rows modulo its finite rational
+stabilizer. A class fixed by $(a,t)\in A\times T_N$ yields a
+stabilizer element $\gamma$ with old reductions conjugate to
+unipotents. At a place over $p_i$, the preimage of an upper
+unitriangular group is pro-$p_i$. The local embedding of the
+rational group is injective, so the order of $\gamma$ is both a
+$p_0$-power and a $p_1$-power. Hence $\gamma=1$. The old frames
+then force $a=1$ and every fine row is nonzero, forcing $t=1$.
+This proves freeness of the product action. Evaluation on its orbits
+identifies $X$ with copies of the regular representation of
+$A\times T_N$, with the definite coefficient space on each orbit.
+In the $T_N$ factor retain the characters nontrivial on each of
+the $f$ factors, exactly the definition of $X_{\rm ram}$ in
+\source, \emph{Ramification without denominators}. This proves the
+regularity and dimension formulas. Tensor Lemma~\ref{period-gg-summand}
+over the old places. The $\psi$-eigenspace of $\tau$ contains
+$\operatorname{Ind}_A^H\bigotimes_w\lambda_k^{(w)}$. Its maps to
+$X_{\rm ram}|_H$ extend by semisimplicity, and reciprocity gives
+the lower bound.
+\end{proof}
+
+\subsection{Exact target multiplicity}
+Let $Z_E=\mu(E)$ act by scalar matrices. Its image in the old
+group is understood in the chosen split frames. Write $\omega_\tau$
+for the resulting character on $\tau$ and $\omega_\lambda$ for the
+scalar character on the definite coefficient space. Use the convention
+$f(\gamma g)=\sigma_\lambda(\gamma)f(g)$ for its sections. Put
+$d_\tau=\dim\tau$.
+
+\begin{theorem}[Multiplicity at each good old type]\label{period-capacity}
+On the constructed scales, for every good tuple,
+\[
+ m_\tau=
+ \begin{cases}
+ |Z_E|e_B\,\mathrm{mass}_r\,d_\tau,&
+                      \omega_\tau=\omega_\lambda\text{ on }Z_E,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Uniformly over those with $m_\tau>0$, one has, as $x\to\infty$,
+\[
+ \frac{c_\tau}{m_\tau}\ \ge (1-o(1))\frac{C/I}{|Z_E|}
+ \ \ge\ b^{(11-o(1))kf}.
+\]
+Here $C=v^2/(e_B\,\mathrm{mass}_r)$ and $I=|B|v$ are the two
+normalizing quantities in \source, \emph{The ratio of the two moments}.
+\end{theorem}
+\begin{proof}
+The transfer to the definite terminal form in \source preserves the
+full finite module on each good tuple. For each maximal-level
+lattice class $c$ let $\Gamma_c$ be its automorphism group. The
+sections over this class form $\operatorname{Ind}_{\Gamma_c}^G
+\sigma_{\lambda,c}$, with $\Gamma_c$ embedded by the old frames.
+Its kernel acts trivially modulo two different residue characteristics
+and is trivial. The dimension of the coefficient space is $e_B$.
+Thus $m_\tau$ is the sum of the character inner products
+$\langle\chi_\tau|_{\Gamma_c},\chi_{\lambda,c}\rangle_{\Gamma_c}$.
+
+We show that only scalars contribute. A rational stabilizer element
+$\gamma$ has finite order. Each eigenvalue is a root of unity
+$\zeta_n$ with $[E(\zeta_n):E]\le r$. Thus $\varphi(n)\le2fr$
+and every prime power $\ell^a\mid n$ satisfies
+$\ell^a\le2\varphi(\ell^a)\le4fr$. Both old primes exceed $4fr$.
+Reduction therefore preserves semisimplicity and distinctness of
+all eigenvalues: reduction is injective on roots of unity of order
+prime to the residue characteristic. If the characteristic polynomial
+over $E$ has at least two distinct irreducible factors, they have
+integral coefficients and disjoint spectra after reduction. This
+gives at least two distinct rational primary subspaces at every old
+place.
+
+For the other case, write the characteristic polynomial as a power of
+one irreducible polynomial of degree $d'$. Then $[E(\zeta_n):E]=d'$
+divides the odd integer $r$. Recall the actual choices
+$E\subset\Q(\zeta_{q_1d})$, $\operatorname{rad}(q_1d)=
+\operatorname{rad}(Qd)$, $q_2=(Qd)^{s+6}$ and
+$p_i\equiv1\pmod{q_2^2}$ from \source, Proposition 5.2
+(the prime $d$ is fixed). If $\ell\mid n$ with $\ell\nmid Qd$,
+the coprime cyclotomic fields give $[E(\zeta_\ell):E]=\ell-1$.
+This even integer would divide $d'$, since $2\mid Q$. Thus every
+prime divisor of $n$ divides $Qd$. Moreover, $f\le x^{13}$,
+$r<3x^5$ and $2^{2s}=m^{44}\ge x^{22}$ give
+$\ell^a\le4fr<2^{2s}$ for sufficiently large $x$.
+It follows prime by prime that $n\mid q_2^2$. All eigenvalues
+in this case lie in $\mathbf F_{p_i}$ after reduction. If $\gamma$
+is nonscalar there are at least two of them, again giving two
+rational primary subspaces.
+
+A primitive slot of $\tau$ is cuspidal. At that slot choose a
+nonempty proper union of primary subspaces $E_1$, with complement
+$E_2$ of disjoint spectrum. For $g=\bar\gamma$, conjugation by
+$g$ on the additive radical $\operatorname{Hom}(E_2,E_1)$ has no
+eigenvalue $1$. Every $gu$ in this coset is conjugate to $g$. Averaging
+over the radical gives zero trace by cuspidality, as in
+Lemma~\ref{equal-fourier-ranks}. Thus $\chi_\tau(\gamma)=0$ for
+every nonscalar stabilizer element. The scalar subgroup of each
+$\Gamma_c$ is exactly $Z_E$: its elements are integral norm-one
+units with all archimedean absolute values one, and every root of
+unity preserves the lattice. Orthogonality of its characters in the
+sum over $\Gamma_c$ gives the asserted formula, since
+$\sum_c1/|\Gamma_c|=\mathrm{mass}_r$.
+
+For the estimate use
+$|A|=M^{fk(k-1)/2}$,
+$|U|=M^{f\varrho(2k+2\varrho+1)}$, and
+$|H|=(1+o(1))M^{fk^2}$ by the general linear group order formula.
+The uniform Green degree estimate of Section~\ref{sec:finite-old-rank}
+gives $d_\tau=(1+o(1))M^{fr(r-1)/2}$. The identity
+\[
+ k^2+\varrho(2k+2\varrho+1)
+       =\tfrac12k(k-1)+\tfrac12r(r-1)
+\]
+shows that $|B|/(|A|d_\tau)=1+o(1)$. Also
+$\dim X_{\rm ram}/v=1-o(1)$ by Lemma~\ref{period-ram-free}.
+Dividing its lower bound by the formula for $m_\tau$ proves the
+first inequality. The fitted estimate is $C/I\ge b^{11kf}$.
+The injection $Z_E\hookrightarrow\mathbf F_{p_0}^\times$ gives
+$|Z_E|\le p_0-1\le2b^{10}$, which proves the last inequality.
+\end{proof}
+
+In particular an equivariant map from $\operatorname{Ind}_B^G X_{\rm ram}$
+onto $V$ exists. In each isotypic component it amounts to a matrix
+with $m_\tau$ rows and $c_\tau$ columns. Full row rank in every
+component is a nonempty Zariski-open condition on the space of such
+maps. The period specifies a particular element of that space.
+
+\subsection{The rank of the actual period and the cost of filling it}
+\begin{proposition}[A Whittaker rank test]\label{period-actual-rank}
+Let $N_G=\prod_w N_r(k_w)$ and choose a nondegenerate character
+$\lambda_G$ at every slot. With the unitary structures on the period
+spaces, put
+\[
+ P=\frac1{|N_G|}\sum_{n\in N_G}\overline{\lambda_G(n)}\rho(n),\qquad
+ S_F=\frac1{|G|}\sum_{g\in G}\rho(g)FF^*\rho(g)^* .
+\]
+Then $V_F=V$ if and only if $P S_F P$ is positive definite on
+$PV$. The dimension of this test space is $\sum_\tau m_\tau$.
+For a test using only the unfolded return operators, write
+$R_g=F^*\rho(g)F$. The span equals $V$ if and only if the block matrix
+\begin{equation}\label{period-fourier-rank}
+       \frac{d_\tau}{|G|}\sum_{g\in G}
+                      \overline{\tau(g)}\otimes R_g
+\end{equation}
+has rank $m_\tau$ for every occurring $\tau$, in unitary bases.
+\end{proposition}
+\begin{proof}
+$S_F$ commutes with $G$ and its kernel is $V_F^\perp$, by its
+quadratic form. Each local squarefree type has Whittaker multiplicity
+one by the same top-derivative formula as in
+Lemma~\ref{period-gg-summand}. Thus $P$ retains one line in each
+copy of $\tau$. Every nonzero submodule of the kernel meets $PV$,
+and the dimension formula follows.
+
+More explicitly write the $\tau$-part of $V$ as
+$U_\tau\otimes M_\tau$ with $\dim M_\tau=m_\tau$, and write
+$e_\tau F=\sum_i e_i\otimes T_i$ in an orthonormal basis of $U_\tau$.
+The $\tau$-part of $V_F$ is $U_\tau\otimes\sum_i\im T_i$, since
+the group algebra acts there by all matrix units on $U_\tau$.
+Schur orthogonality identifies the $(i,j)$ block of
+\eqref{period-fourier-rank} with $T_i^*T_j$. This is the positive
+Gram operator of the row map $(u_i)_i\mapsto\sum_iT_i u_i$ and
+has the same rank. On $M_\tau$ the averaged operator $S_F$ acts as
+$d_\tau^{-1}\sum_i T_iT_i^*$, which gives the same test.
+\end{proof}
+
+For a good $\tau$ the Fourier sum can use the raw operators of the
+unprojected period, restricted to the ramified input: its other
+isotypic components disappear by orthogonality. For example in the
+coordinates of \source\ put $X'=C X_{\rm ram}$ and let
+$j:X'\hookrightarrow X_{\rm coord}$ be the isometric inclusion.
+Use $j^*L^*\rho(g)Lj$ in \eqref{period-fourier-rank}. The positive
+scale in $L$ and the invertible change of source coordinates preserve
+rank. The entries before restriction are the rational-return sums
+with both full Bessel functions and both class cutoffs in \source,
+\emph{The Petersson block and its scale}. Nonvanishing on each single
+automorphic constituent would still leave possible linear dependence
+among periods in the same multiplicity space. By the uniform degree
+estimate, $\dim PV=(1+o(1))D/M^{fr(r-1)/2}$. For a rigorous
+numerical test, suppose the raw restricted return at $g$ is known
+within operator norm $\epsilon_g$, in the same normalization.
+Form the Hermitian part of the corresponding approximate Fourier
+block. Its distance to the exact block is at most
+$d_\tau |G|^{-1}\sum_g\epsilon_g$, by unitarity.
+An $m_\tau$-th largest eigenvalue exceeding this bound certifies
+full rank on that type by the min--max principle.
+
+\begin{corollary}[Completing with individual short columns]
+\label{period-short-completion}
+If the equivalent rank conditions of Proposition~\ref{period-actual-rank}
+hold for a constructed datum, the columns of \source, (6.3), can be
+extended to a basis of $V$ using only short columns. The additional
+logarithmic clearing index is $O(Dx^{-203}fa\log b)$. In particular
+\eqref{eq:target} holds at $n=D$ for that datum.
+\end{corollary}
+\begin{proof}
+The original span has codimension $h\le Dx^{-204}$.
+The integral short vectors span $X_{\rm ram}$, so full translate
+span supplies exactly $h$ additional independent columns, allowing
+a different old translate for each. Each satisfies the existing
+archimedean bound of \source, Proposition 6.2. For the original
+list retain the simultaneous row operations of \source, \S11.
+
+For a single extra column at an exceptional prime $p<x_1$ the local
+module contains $p^{\lceil2mfa/p\rceil}\mathcal M_p$ by the explicit
+module in \source, \emph{Norms of the lifts of the short source
+forms}. At the fine prime $N$, every coordinate degree
+$d_\alpha\le fa$, so $N^{fa}\mathcal A_\vee\subseteq\mathcal A_L$,
+$\mathcal A_0\subseteq\mathcal A_\vee$, and the fine Fourier
+operator $U_N$ carries $\mathcal A_L$ into $\mathcal A_\vee$.
+Induction gives $U_N^j N^{(j+1)fa}\mathcal A_0\subseteq\mathcal A_L$,
+in particular for $j=m/2$. This is the preimage used in
+\source, \emph{The colength at the level prime $N$}. At all other
+primes the whole integral input is allowed. The seesaw and integral
+old translations give the same lifted valuation $h_p$ with these
+scalar row operations, simultaneously for all allowed twists.
+Since $\sum_{p<x_1}\log p/p\le2\log x_1$, $x_1\le a$ and
+$\log N\le25m\log b$, the logarithmic cost of one added column is
+\[
+ \sum_{p<x_1}\left\lceil\frac{2mfa}{p}\right\rceil\log p
+       +(m/2+1)fa\log N=O(m^2fa\log b).
+\]
+Here the ceiling terms cost at most $x_1\log x_1$.
+Use a block diagonal matrix containing the old row operations and
+the $h$ scalar operations. Since $m^2\le4x$, the extra index
+has the stated size. Hadamard's inequality applies to this entire
+short basis. The full determinant comparison of \source, \S7,
+now gives \eqref{eq:target} with these columns.
+\end{proof}
+
+There is also an unconditional estimate on the ranks attained by the
+actual period. Put $t=b^{-4}$, and form $S$ as in
+Proposition~\ref{period-actual-rank} using the normalized map $eLj$.
+The first moment for $X'$ gives
+$\tr S\ge\dim X_{\rm ram}-5tv\ge(1-6t)v$.
+The second moment gives $D\tr S^2\le(1+9t)v^2$:
+the ramified projection decreases the positive averaged operator
+before compression by $e$, and orthogonal compression decreases
+its Hilbert--Schmidt norm. Thus
+\begin{equation}\label{period-rank-defect}
+ \frac1D\tr\!\left[\left(\frac{D}{v}S-I_V\right)^2\right]\le21t,
+ \qquad
+ \frac1D\sum_{m_\tau>0}d_\tau(m_\tau-r_\tau)\le21t ,
+\end{equation}
+where $r_\tau$ is the rank in \eqref{period-fourier-rank}.
+Every kernel dimension contributes one to the squared norm.
+By Theorem~\ref{period-capacity}, the last expression is the mean
+of $1-r_\tau/m_\tau$ with weights proportional to $d_\tau^2$.
+The uniform Green degree estimate makes the ordinary mean at most
+$(21+o(1))b^{-4}$. For any $0<\eta\le1$, the fraction of occurring
+types missing at least an $\eta$-proportion of their copies is
+therefore at most $(21+o(1))b^{-4}/\eta$.
+
+For a uniform short basis one still needs $r_\tau=m_\tau$ at every
+occurring type. A single missing copy contributes only $d_\tau/D$
+to the defect in \eqref{period-rank-defect}. The modified-map
+example of Section~\ref{sec:finite-old-rank} explains why the two
+numerical moments can accommodate such losses simultaneously.
+
 \appendix
 
 \section{Moving subspaces: exact saturation terms}
@@ -7817,6 +8204,11 @@ the short span. Section~\ref{sec:geometric-source} computes the
 obstruction to the unrestricted residual test and imposes the local
 conditions at the coefficient prime. Section~\ref{sec:finite-old-rank}
 reduces another sufficient condition to the rank of projected short columns.
+Section~\ref{sec:period-ranks} proves that the induced Bessel module
+contains enough copies of every target type. Proposition~\ref{period-actual-rank}
+identifies the required rank for the actual period, and
+Corollary~\ref{period-short-completion} proves the clearing bound for
+the additional short columns if that rank is attained.
 Theorem~\ref{fixed-character-source-only} gives a fixed-source
 alternative. It requires only \eqref{fixed-character-source-budget},
 which weights the depths of the source axes by the smaller of two
@@ -7930,6 +8322,12 @@ subgroups}, appendix to J.~Thorne, \emph{On the automorphy of
 $l$-adic Galois representations with small residual image},
 J.~Inst. Math. Jussieu \textbf{11} (2012), 855--920,
 \href{https://www.math.toronto.edu/~herzig/appendix.pdf}{Theorem 9}.
+\bibitem{ggp-finite}
+W.~T.~Gan, B.~H.~Gross and D.~Prasad,
+\emph{Restrictions of representations of classical groups: examples},
+Ast\'erisque \textbf{346} (2012), 111--170,
+\href{https://www.numdam.org/item/AST_2012__346__111_0/}{\S4,
+Propositions 4.1 and 4.2}.
 \bibitem{minguez2011}
 A.~M\'inguez, \emph{Unramified representations of unitary groups},
 in \emph{On the Stabilization of the Trace Formula}, International
