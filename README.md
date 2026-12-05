@@ -1,17 +1,94 @@
 # Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet *L*-functions
 
-*A detailed exposition* by Yutian Li · 29 November 2026
+*A detailed exposition* by Yutian Li · 5 December 2026
 
-[Read the paper (PDF, 660 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
+[Read the paper (PDF, 664 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
 
 This paper gives a detailed exposition of Levent Alpöge’s argument for the generalized Riemann hypothesis (GRH) for Dirichlet *L*-functions. If χ is a Dirichlet character and L(s, χ) = 0 with 0 < Re(s) < 1, then Re(s) = 1/2 (Theorem 1.1). The character of conductor one gives the Riemann hypothesis for the Riemann zeta function (Corollary 1.2).
 
 ## How to read and check the proof
 
-- **Structure.** Parts I and II assemble the proof from numbered lemmas, propositions and theorems. The proof of Theorem 1.1 occupies **§7.4 (p. 25)**. Parts III–VI supply the supporting arithmetic results. A notation guide on p. 7 gives the symbols and their first uses.
-- **Written proofs.** The paper gives the arguments in mathematical prose and cites the published theorems it invokes. Theorem 7.4 and Proposition 7.5 (p. 24) turn a determinant inequality into an upper bound for a weighted sum of prime powers at every sufficiently large real cutoff. On p. 25, the proof applies Proposition 3.2 at the fixed character modulus to exclude zeros to the right of the critical line.
-- **Checking the moment estimates.** Equations (8.12) and (10.3) give the first and second moments. Section 6.2 (pp. 19–20) applies both to the same projected map and states how accurately they must hold to give the rank needed for the determinant.
-- **Traceability to Lean.** Each of the 623 written proofs ends with a reference to the corresponding Lean code or to the formal result it supports. Where the arguments differ, the paper explains the difference. For example, Proposition 7.5 selects one fourth power per interval for the determinant estimate. The cited Lean proof first bounds the remainder at every sufficiently large integer and then passes to real cutoffs. [Lean source for Proposition 7.5](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33)
+- **Structure.** Parts I and II assemble the proof from numbered lemmas, propositions and theorems. The proof of Theorem 1.1 occupies **§7.4 (pp. 26–27)**. Parts III–VI supply the supporting arithmetic results. A notation guide on p. 7 gives the symbols and their first uses.
+- **Written proofs.** The paper gives the arguments in mathematical prose and cites the published theorems it invokes. Theorem 7.4 (p. 25) and Proposition 7.5 (p. 26) turn a determinant inequality into an upper bound for a weighted sum of prime powers at every sufficiently large real cutoff. On pp. 26–27, the proof applies Proposition 3.2 at the fixed character modulus to exclude zeros to the right of the critical line.
+- **Checking the moment estimates.** Equations (8.12) and (10.3) give the first and second moments. Section 6.2 (pp. 20–21) applies both to the same projected map and states how accurately they must hold to give the rank needed for the determinant.
+- **Traceability to Lean.** Each of the 625 written proofs ends with a note identifying relevant Lean code or formal context. Where the arguments differ, the paper explains the difference. The new fourth-power interpolation and criterion are written mathematical additions; they are not formalized in the cited Lean revision. Proposition 7.5 selects one fourth power per interval for the determinant estimate. The cited Lean proof first bounds the remainder at every sufficiently large integer and then passes to real cutoffs. [Lean source for Proposition 7.5](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33)
+
+## Fourth-power averages and the determinant comparison
+
+The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting the fourth-power criterion in [Olga Holtz’s *The Riemann Hypothesis for humans*](https://arxiv.org/abs/2612.03144v1) to fixed character moduli. A one-sided signed average of the weighted remainders at the cutoffs j⁴ suffices for zero exclusion. Proposition 7.6 (pp. 27–28) gives the corresponding arithmetic sufficient condition. The main proof retains the stronger pointwise bound of Proposition 7.5.
+
+The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image. It gives sufficient conditions involving source Hecke congruences or projection onto a sign of an old-level involution. A third approach would extend the original list to a basis using short columns alone. The induced Bessel module has sufficient multiplicity at every good old type. The rank of the actual period remains open. The proof of Theorem 7.4 uses the completed determinant.
+
+### Research note: exterior powers on selected columns
+
+[Read the research note (PDF, 99 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 5 December 2026
+
+**Section 17 (pp. 90–95).** Theorem 17.3 computes the target multiplicity of each good old type. A type occurs exactly when its scalar character agrees with the coefficient character on the roots of unity of the CM field. Every occurring type has enough copies in the Bessel representation induced from the actual ramified input. Proposition 17.4 reduces the remaining spanning question to positivity of the actual period on one Whittaker line per copy. Equation (147) gives a test using the unfolded return operators. Corollary 17.5 shows that full rank would allow the missing short columns to be adjoined individually within the finite-place budget. Equation (148) bounds the mean fractional rank defect of the actual period by $(21+o(1))b^{-4}$ across the occurring types.
+
+**Sections 15–16 (pp. 81–90).** Proposition 15.1 corrects the suggested use of the unrestricted residual test. The global Euler characteristic forces its ambient strict cohomology group to have positive dimension at every actual source, so the two vanishings on pp. 77–78 cannot hold together. The Hecke deformations themselves occur in torsion quotients of crystalline lattices away from the old level. In the small-weight unramified range, this gives a smaller ray class modulus. The finite-image cohomology term vanishes for every coefficient prime $p\ge 2(r+1)$. Pages 83–85 give a test for an upper bound at finite torsion level and establish polarized descent at $p\nmid 2r$.
+
+Proposition 16.1 computes the multiplicity of each actual source character from its finite types. Proposition 16.2 permits discarding the upper tail of the source congruence depths. Proposition 16.5 gives an alternative using only an ordinary rank. The involution $s$ is represented by $\operatorname{diag}(1,-1,1,\ldots,1)$ at the chosen old places above $p_0$. If $W$ is an admissible short span and $Z$ is a matrix whose columns form a basis of $W^\perp$ in orthonormal coordinates, it suffices to show that one of $Z^*(I-\rho(s))Z$ and $Z^*(I+\rho(s))Z$ is nonsingular. Page 90 gives the proof and explains the limitation of the existing moment bounds.
+
+**Section 14 (pp. 75–81).** At fixed old type and determinant, Proposition 14.1 bounds the internal Hecke congruence depth by the length of a finite module of traceless adjoint Galois deformations. Its classes restrict to zero at a primitive old place. Proposition 14.2 shows that imposing unramified inertia at every other old place away from the coefficient prime costs an amount already within the budget. The residual calculation on pp. 77–78 is refined in §15 using the conditions at the coefficient prime.
+
+Theorem 14.3 chooses the short columns with the source depths as weights. Equation (145) gives a sufficient bound using their multiplicity-weighted mean and root mean square. A separate test on pp. 79–80 uses spanning families of integral Hecke evaluations of bounded height. Example 14.4 exhibits an arbitrarily large finite cost in a comparison of linear maps even with only one direction omitted. A uniform bound in the automorphic family remains open.
+
+**Section 13 (pp. 68–75).** Theorem 13.8 replaces the sufficient condition in equation (123) with one involving only the fixed source Hecke order. Choose a nonzero character component of the original short exterior vector. Each of the $m$ auxiliary lifts pays once to project onto that component, and the terminal pairing pays once more. The projection can be cleared using the selected directions or the omitted directions, whichever costs less. Within an integral residual factor used in full or omitted entirely, the projection costs zero. Equations (141)–(142) give the resulting arithmetic targets. Their required uniform bound as the source varies remains open.
+
+For the original rank $D-n\le Dx^{-204}$, equation (142) permits a degree-weighted average of the maximum source congruence depth of order $x^{204}fa\log b/(m+1)$. Theorem 13.1 also gives a criterion in terms of the actual terminal Smith exponents, and Theorem 13.3 allows separate scalar normalizations for each old finite type. Proposition 13.5 computes the exact local denominator of the actual ratio. Example 13.6 shows how all two-character projections can miss a denominator involving three characters.
+
+**Section 12 (pp. 53–67).** For each fixed source, the existing Ribet clearing operator for each lift can be multiplied with the others to clear the full normalized return outside a finite set of primes independent of the chosen twist (Corollary 12.11). At the remaining primes, Theorem 12.13 reduces a sufficient bound to degree-weighted congruence depths of fixed, untwisted Hecke spaces. The total depth as the source varies is still unknown; the main manuscript retains the completed determinant.
+
+The note constructs a comparison on the actual terminal theta image:
+
+$$
+\Theta_\xi^*E_\xi\Theta_\xi
+=\beta_\xi\Theta_1^*\Theta_1,\qquad E_1=I,\qquad
+h((\beta_{\theta_\iota}^{-1})_\iota)
+\le-\mathcal A_{\rm main}+O(fa\log b).
+$$
+
+The fixed form is positive, so any independent short list of rank $n\ge D/2$ is nondegenerate. Its clearing-index cost is $o(nfa\log b)$, and the untwisted identity contributes no operator cost at any coefficient embedding. Relative gluing maps and finite Hecke interpolation give algebraic ambient extensions without assuming that the true lift images are algebraic subspaces.
+
+The global arithmetic target now has an exact special-value form. For each first lift, let
+
+$$
+L_{j,\xi}(x)=L^{S_0}\!\left(\frac{5r+1}{2},\Pi_x\otimes\chi_{V,j,\xi}^{-1}\right).
+$$
+
+Here $S_0$ is the fixed old omission set, $q_\xi=\mathrm NQ_\xi$, and $t=5r$. The note proves
+
+$$
+\mu_{j,\xi}(x)=\rho_{j,\xi}q_\xi^{-rt}
+\frac{L_{j,1}(x)}{L_{j,\xi}(x)}.
+$$
+
+The omitted twist-place factors cancel against the original scalar $c_Q$. The explicit weights prove that the evaluation point is critical. In the main-row Galois normalization the same value is $L^{S_0}(t,T_{j,x}\otimes a_{\xi^j})=L^{S_0}(1,(T_{j,x}\otimes a_{\xi^j})^\vee)$. This last equality uses conjugation and polarization, with no inference about Selmer-group sizes.
+
+The finite-place calculations give the following results:
+
+- **The actual good types introduce no new clearing cost.** Each source spherical Hecke character determines exactly one good finite-type tuple, even when its multiplicity is greater than one. The existing Ribet clearers belong to a central order $\mathbb B_p$ that has integral terminal realizations at every coefficient prime. Away from the two old level primes it equals the original spherical order: an explicit degree-$r$ tame trace projector has denominator dividing the group-order factor already paid for in the manuscript. No additional factor of $c$, factorial in $D$, or spectral splitting cost is added.
+
+- **Integral transfer through the actual tower.** Integral source spherical Hecke expressions, including inverse central translations, have integral ambient terminal realizations. For the particular relative function $\mu_\xi=M_\xi^{-1}$, an invertible element $t$ with both $t$ and $t\mu_\xi$ in the integral source Hecke order gives $\|\bigwedge^n E_\xi\|_p\le|\det(t|_V)|_p^{-1}$. The determinant is charged once. Newton divided differences give a concrete membership test for this particular function.
+- **An explicit local Rallis calculation.** At one common off-level split place, the relative factor is $D_\xi D_1^{-1}$ for two explicit integral Hecke-polynomial expressions. A lattice-counting proof fixes the normalization. The actual evaluation arguments are global avatar values, and residual-identity Frobenius places show that multiplying all the uncanceled local denominators gives unbounded valuation at each coefficient prime. A global argument must retain cancellation or construct the normalized function arithmetically.
+- **The exact index for selected auxiliary columns.** The reverse map factors as $F_1^{-1}F_\xi$ through the common adjoint image. For $\Gamma=F_\xi X(R^n)$, the additional clearing index is the length of $\Gamma/(\Gamma\cap F_1L_1)$, computable from the maximal minors of an augmented matrix. The calculation can be restricted to the selected rank-$n$ carrier. Paired discriminants record the residual cost without assuming a valuation-preserving complex conjugation.
+- **A joint determinant multiplier.** The product formula only needs a bound for $\gamma\Delta_1$, not separate bounds for its two factors. For one lift a selected multiplier converts the relative determinant exactly into the direct integral gluing pairing. A mixed-chain identity identifies the additional endpoint transports and cross-carrier contractions required in the full tower. A correlated countermodel shows why the full determinant witness alone does not supply the selected finite estimate.
+
+The new trace calculation uses the fixed algebraic numbers $c_j(x)=\operatorname{tr}(e_xC_{j,1})$. On the actual auxiliary lattice, Proposition 12.10 proves $\lambda_{j,\xi}\mu_{j,\xi}c_j\in\mathbb B_p^\vee$. This is an integral functional on the entire source order. A finite module independent of the twist contains the residual denominator after multiplying the clearers. Theorem 12.3 gives the least determinant cost for the actual ratio from the character fibres of its denominator ideal, including multiplicities and cancellation between lifts.
+
+**How to test the remaining congruences.** Proposition 12.15 keeps only the joint Hecke eigenvalue tuples whose coordinates are all nonzero. The test contributes no local cost precisely when every such tuple has at least one unit coordinate. Equation (124) computes its exact exponent from evaluation matrices over a splitting valuation ring. For integer-coordinate examples, the [joint-root calculator](research/joint-root-ideal.py) computes the ideal over the integers. It accepts supplied eigenvalues; it does not generate spectra of the automorphic family. With Python and SymPy installed, run:
+
+```sh
+python research/joint-root-ideal.py '[[2,1],[1,2]]'
+```
+
+This example returns a joint ideal generator of 1 and separate generators of 2 and 2.
+
+A separate saturation argument retains the signed volume of the tested exterior product, which can be smaller than the cost of clearing its columns independently. Proposition 12.17 identifies the remaining defect with a quotient of an untwisted pairing discriminant; the required arithmetic transport to the terminal columns is open.
+
+Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
+
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–17 for the congruence estimate and the period rank tests. The additions are written classical proofs.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
@@ -24,10 +101,10 @@ The theorem numbers in the diagram are those of the paper. The original figure o
 | Part | Subject | First page |
 | --- | --- | ---: |
 | I | A prime-sum criterion for zeros | 8 |
-| II | The arithmetic proof of the prime-sum bound | 12 |
-| III | Auxiliary levels, automorphic periods and independent lifts | 26 |
-| IV | Congruences and integral Galois representations | 165 |
-| V | Hecke values, CM periods and theta derivatives | 409 |
-| VI | Global pairings and the height of the determinant | 500 |
+| II | The arithmetic proof of the prime-sum bound | 13 |
+| III | Auxiliary levels, automorphic periods and independent lifts | 28 |
+| IV | Congruences and integral Galois representations | 167 |
+| V | Hecke values, CM periods and theta derivatives | 412 |
+| VI | Global pairings and the height of the determinant | 504 |
 
-Appendix A (p. 655) lists the classical theorems used and identifies the exact revisions of the Lean sources. In the proof notes, *Lean, comparison* discusses a difference between the written and formal arguments. *Lean, formal context* identifies the formal result to which a written step contributes. [Luke Sernau’s Lean exposition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/d1a89786248472c61263785a6fe60d9fec66afc2)
+Appendix A (p. 659) lists the classical theorems used and identifies the exact revisions of the Lean sources. In the proof notes, *Lean, comparison* discusses a difference between the written and formal arguments. *Lean, formal context* identifies the formal result to which a written step contributes. [Luke Sernau’s Lean exposition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/d1a89786248472c61263785a6fe60d9fec66afc2)
