@@ -1,6 +1,6 @@
 # Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet *L*-functions
 
-*A detailed exposition* by Yutian Li · 4 December 2026
+*A detailed exposition* by Yutian Li · 5 December 2026
 
 [Read the paper (PDF, 664 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
 
@@ -17,13 +17,15 @@ This paper gives a detailed exposition of Levent Alpöge’s argument for the ge
 
 The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting the fourth-power criterion in [Olga Holtz’s *The Riemann Hypothesis for humans*](https://arxiv.org/abs/2612.03144v1) to fixed character moduli. A one-sided signed average of the weighted remainders at the cutoffs j⁴ suffices for zero exclusion. Proposition 7.6 (pp. 27–28) gives the corresponding arithmetic sufficient condition. The main proof retains the stronger pointwise bound of Proposition 7.5.
 
-The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image. It gives two sufficient conditions for using it. One bounds congruences of the source Hecke characters. The other asks whether short columns project onto an entire eigenspace of an explicit old-level involution. Their verification for the family remains open. The proof of Theorem 7.4 uses the completed determinant.
+The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image. It gives sufficient conditions involving source Hecke congruences or projection onto a sign of an old-level involution. A third approach would extend the original list to a basis using short columns alone. The induced Bessel module has sufficient multiplicity at every good old type. The rank of the actual period remains open. The proof of Theorem 7.4 uses the completed determinant.
 
 ### Research note: exterior powers on selected columns
 
-[Read the research note (PDF, 95 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 4 December 2026
+[Read the research note (PDF, 99 pages)](research/selected-subspace-lattices.pdf) · [LaTeX source](research/selected-subspace-lattices.tex) · 5 December 2026
 
-**New in §§15–16 (pp. 81–90).** Proposition 15.1 corrects the suggested use of the unrestricted residual test. The global Euler characteristic forces its ambient strict cohomology group to have positive dimension at every actual source, so the two vanishings on pp. 77–78 cannot hold together. The Hecke deformations themselves occur in torsion quotients of crystalline lattices away from the old level. In the small-weight unramified range, this gives a smaller ray class modulus. The finite-image cohomology term vanishes for every coefficient prime $p\ge 2(r+1)$. Pages 83–85 give a test for an upper bound at finite torsion level and establish polarized descent at $p\nmid 2r$.
+**Section 17 (pp. 90–95).** Theorem 17.3 computes the target multiplicity of each good old type. A type occurs exactly when its scalar character agrees with the coefficient character on the roots of unity of the CM field. Every occurring type has enough copies in the Bessel representation induced from the actual ramified input. Proposition 17.4 reduces the remaining spanning question to positivity of the actual period on one Whittaker line per copy. Equation (147) gives a test using the unfolded return operators. Corollary 17.5 shows that full rank would allow the missing short columns to be adjoined individually within the finite-place budget. Equation (148) bounds the mean fractional rank defect of the actual period by $(21+o(1))b^{-4}$ across the occurring types.
+
+**Sections 15–16 (pp. 81–90).** Proposition 15.1 corrects the suggested use of the unrestricted residual test. The global Euler characteristic forces its ambient strict cohomology group to have positive dimension at every actual source, so the two vanishings on pp. 77–78 cannot hold together. The Hecke deformations themselves occur in torsion quotients of crystalline lattices away from the old level. In the small-weight unramified range, this gives a smaller ray class modulus. The finite-image cohomology term vanishes for every coefficient prime $p\ge 2(r+1)$. Pages 83–85 give a test for an upper bound at finite torsion level and establish polarized descent at $p\nmid 2r$.
 
 Proposition 16.1 computes the multiplicity of each actual source character from its finite types. Proposition 16.2 permits discarding the upper tail of the source congruence depths. Proposition 16.5 gives an alternative using only an ordinary rank. The involution $s$ is represented by $\operatorname{diag}(1,-1,1,\ldots,1)$ at the chosen old places above $p_0$. If $W$ is an admissible short span and $Z$ is a matrix whose columns form a basis of $W^\perp$ in orthonormal coordinates, it suffices to show that one of $Z^*(I-\rho(s))Z$ and $Z^*(I+\rho(s))Z$ is nonsingular. Page 90 gives the proof and explains the limitation of the existing moment bounds.
 
@@ -86,7 +88,7 @@ A separate saturation argument retains the signed volume of the tested exterior 
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
-The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–16 for the congruence estimate and the rank test. The additions are written classical proofs.
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–17 for the congruence estimate and the period rank tests. The additions are written classical proofs.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
