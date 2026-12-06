@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The determinant on the visible spherical systems incurs a finite cost from congruences with systems on which the period vanishes. With the tenth-power bound for the invisible fraction, the total cost of packets containing at most $b^{10-\epsilon}$ visible systems is $o(nfa\log b)$ for every fixed $\epsilon>0$. For larger packets we condition on all wholly visible or wholly invisible classes of the residual Hecke order. If a single pair remains mixed at a coefficient prime, four fixed principal minors decide whether the characteristic polynomial allows a denominator there. For several mixed classes a submodular inequality gives a bound from such four-minor ratios. A family of rational positive matrices with a common integral lattice at every prime shows why the prime sum still matters when every collision is a single pair. We also give a comparison on the common gluing space whose cost is measured in the invisible codimension. The uniform finite estimate for the remaining automorphic packets is open.
+The determinant on the visible spherical systems incurs a finite cost from congruences with systems on which the period vanishes. With the tenth-power bound for the invisible fraction, the total cost of packets containing at most $b^{10-\epsilon}$ visible systems is $o(nfa\log b)$ for every fixed $\epsilon>0$. For larger packets we condition on all wholly visible or wholly invisible classes of the residual Hecke order. If a single pair remains mixed at a coefficient prime, four fixed principal minors decide whether the characteristic polynomial allows a denominator there. For several mixed classes a submodular inequality gives a bound from such four-minor ratios. Factoring the full Gram determinant gives a second criterion involving only forward ratios of critical standard $L$-values on the invisible systems. A signed bound at the exceptional primes suffices after including the support of the scalar height witness. Examples with two fixed rational returns exhibit unbounded signed loss under placewise selection. We also give a comparison on the common gluing space whose cost is measured in the invisible codimension. The two criteria can be used on different blocks of each lift. The uniform bound for the actual critical values on the remaining blocks is open.
 \end{abstract}
 \section{Setting and scope}
 Write $V=\bigoplus_{z\in\mathscr Z}V_z$ for the good rank-$r$ automorphic space, decomposed by spherical Hecke system. Write $D=\dim V$ and $d_z=\dim V_z$. The fixed normalized Bessel period is $F$. A system $z$ is visible if the projection of $F$ onto $V_z$ is nonzero. Let $W$ be the sum of the visible systems, $U$ the sum of the others, $n=\dim W$ and $h=\dim U$. The bounded basis constructed in Theorem 1.1 of \cite{continuation} gives
@@ -31,7 +31,7 @@ We use $a=xb$, $L=\log b$, $[E:\mathbb Q]=2f$, $m\asymp\sqrt x$ and $r\asymp x^5
 
 At a coefficient place $v\mid p$, the height witness specifies a twist $\xi_v$, shared by the two slots of the terminal pairing. On the true image of the $j$th auxiliary lift, Section 12 of \cite{companion} supplies a saturated lattice $L_{j,v}$ on which the cleared return $T_j=\lambda_j C_{j,\xi_v}$ is integral. In common source coordinates the identity is $C_{j,\xi_v}=\mu_{j,\xi_v}C_{j,1}$. Each Ribet clearer $\lambda_j$ is invertible and has integral spherical coordinates. Each $\mu_{j,\xi_v}$ is scalar on every $V_z$. The fixed untwisted returns give positive compressions in their untwisted auxiliary metrics with logarithmic conjugate norm at most $\tau_j=O(fmb\log b)$. Transport to the common source is used for identities of endomorphisms. Integrality and norm estimates are applied in their specified realizations. All estimates use a number field containing the fixed determinant and trace factors, the source splitting data and the height witness. If the family height is an infimum, the required constants are uniform along the chosen witnesses, as in Proposition 12.1 of \cite{companion}. The original exposition \cite{exposition} uses its completed determinant. The results here concern its proposed replacement on the short columns.
 
-Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open. Section~\ref{sec:small-mixed-packets} proves that mixed packets with few visible systems are already within budget. Theorem~\ref{thm:combined} isolates the remaining primes using a second calculation on the same compressed determinant. Section~\ref{sec:one-carrier-insertion} gives a geometric alternative in terms of the height of a fixed subspace of the gluing tuples. Its complementary-minor form uses only the omitted rank. Section~\ref{sec:residual-conditioned} retains the integral projectors of the residual Hecke order in the same determinant calculation.
+Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open. Section~\ref{sec:small-mixed-packets} proves that mixed packets with few visible systems are already within budget. Theorem~\ref{thm:combined} isolates the remaining primes using a second calculation on the same compressed determinant. Section~\ref{sec:one-carrier-insertion} gives a geometric alternative in terms of the height of a fixed subspace of the gluing tuples. Its complementary-minor form uses only the omitted rank. Section~\ref{sec:residual-conditioned} retains the integral projectors of the residual Hecke order in the same determinant calculation. Section~\ref{sec:forward-values} gives a separate sufficient estimate on the invisible systems alone, using the forward ratios of critical values at the prescribed twists.
 
 \section{The two summands of a local lattice}
 \subsection{The integral lattice on the two spectral summands}
@@ -1835,39 +1835,429 @@ visible systems. As $k$ increases it approaches the identity in
 real operator norm and is positive definite. Its nonzero off-diagonal
 entries connect all the systems and $m_A=1$.
 
-At $p_i$ take $\alpha_i=1+p_i^{-1}$, $\alpha_0=1-p_i^{-1}$ and
-$\alpha_l=1$ at every other label. On the pair $0,i$ the two-by-two principal submatrix
-$T_2$ of
-$T=\operatorname{diag}(\alpha)C$ has trace $2$ and integral determinant
-$\alpha_0\alpha_i(1-r_i^2)$. By Cayley--Hamilton
-$L_2=\mathbb Z_{p_i}^2+T_2\mathbb Z_{p_i}^2$ is stable under $T_2$.
-It lies between $\mathbb Z_{p_i}^2$ and $p_i^{-1}\mathbb Z_{p_i}^2$,
-so $p_i e_i$ preserves it. Take its direct sum with the ordinary
-lattices on the other axes. Each $r_l$ for $l\ne i$ is divisible by
-$p_i^2$. This makes the entries from those axes into the pair
-integral and sends the pair lattice integrally back to those axes.
-The whole lattice is stable under the prescribed return and order.
-
-At every other prime $q\nmid M$ take $\alpha=1$ and the coordinate
-lattice. For $q\mid M$ set $d=v_q(M)$ and take the coordinate lattice
-with the central basis vector replaced by $q^d e_0$. Leave all visible
-$\alpha_l=1$ and choose $\alpha_0$ positive rational with
-$v_q(\alpha_0)=2d$, for example $q^{2d}/(q^{2d}+1)$.
-In this basis both off-diagonal blocks of $T$ are integral and the
-order still preserves the lattice. Thus common stable lattices exist
-at every prime. The signed selected loss is
+Two globally defined returns can be made integral on one lattice. Put $P=\prod_i p_i$ and $S=P^N$.
+For $1\le i\le s$ define
 \[
- -\sum_q v_q(\det T_{A,A})\log q=\sum_{i=1}^s\log p_i .
+  a_i=S,\qquad b_i=S+p_i^{-1}.
 \]
-At $p_i$ the only mixed residual class is $\{0,i\}$ and its
-congruence depth is one. At every other prime the order splits.
-Hence the example attains the entire sum of the cross-pair congruence
-depths. The invisible fraction is $1/(s+1)$ and the real norm of
-$C-I$ may be made arbitrarily small. The diagonal parameters vary
-with the prime, just as in a placewise lattice test. This construction
-does not impose the special-value identities of the automorphic family.
-It shows why controlling the size of each individual mixed residual
-class leaves an arithmetic question about the sum over its primes.
+Choose $a_0$ to be a positive multiple of $M^2$ nearest to $S$.
+Choose $c$ with
+\[
+ c\equiv-P/p_i\pmod {p_i}\quad(1\le i\le s),\qquad
+ |M^2c/P-S|\le M^2/2,
+\]
+which is possible by the Chinese remainder theorem, and put
+$b_0=M^2c/P$. For sufficiently large $N$ every entry is positive.
+The two rational returns are $T_0=\operatorname{diag}(a) C$ and
+$T_1=\operatorname{diag}(b) C$. With $M$ fixed,
+\[
+  \max_{i}\big\{|a_i/S-1|,|b_i/S-1|\big\}\longrightarrow0,
+  \qquad
+  T_1T_0^{-1}=\operatorname{diag}(b_i/a_i)\longrightarrow I .
+\]
+
+We construct a common integral lattice. At $p=p_i$ the two coordinates
+$0,i$ of $\operatorname{diag}(b)$ have simple poles, and
+$p b_i\equiv 1$, $p b_0\equiv-1\pmod p$, since $M\equiv1\pmod{p^2}$.
+All other $b_l$ are units there. The principal $2\times2$ submatrix
+$B$ of $T_1$ has integral trace and determinant, since
+$\det B=b_0 b_i(1-r_i^2)$ and $r_i\equiv1\pmod{p^2}$.
+Writing $R=\mathbb Z_p$, the lattice $L_2=R^2+BR^2$ is stable under
+$B$ by Cayley--Hamilton. The image of $pB$ modulo $p$ is the line
+spanned by $e_i-e_0$. Thus $L_2=R^2+Rp^{-1}(e_i-e_0)$.
+The central pair block of $T_0$ is integral and annihilates
+$e_i-e_0$ modulo $p$, because its two columns agree there.
+The remaining axes may be adjoined with their coordinate lattices. For $l\ne i$ we have $p^2\mid r_l$ in $R$, which makes all cross
+maps integral even on $p^{-1}R^2$. The order preserves the resulting
+lattice, since on the pair its generators other than the identity
+are either zero or $p e_i e_i^{\mathsf t}$.
+
+At $q\mid M$ put $d=v_q(M)$ and replace the central coordinate vector
+by $q^d e_0$. The two central multipliers are divisible by $q^{2d}$,
+the visible multipliers are integral, and $v_q(r_l)\ge-d$.
+The transformed cross entries in each return are therefore integral.
+At all other $q\nmid MP$ use the coordinate lattice. Taking the
+intersection in $\mathbb Q^{s+1}$ of these prescribed local lattices
+gives a full $\mathbb Z$-lattice with these completions. Indeed, the
+intersection is sandwiched between two integral scalar multiples of
+the coordinate lattice and its rational dilation, and the Chinese
+remainder theorem recovers the prescribed subgroup at each exceptional
+prime. Both returns and the order preserve this one lattice.
+
+Select $T_1$ at $p\mid P$ and $T_0$ elsewhere. Since the visible
+principal block of $C$ is $I_s$, the selected determinant at $p_i$ is
+$\prod_l b_l$ of valuation $-1$. At $q\nmid P$ it is
+$S^s$, a $q$-unit. Hence the signed loss equals $\log P$.
+One can also take $T_0$ itself as the fixed reference return. It is
+positive and self-adjoint for the rational inner product of matrix
+$\operatorname{diag}(a)^{-1}$, and then the second relative multiplier
+is $\operatorname{diag}(b_i/a_i)$. Its entries approach $1$ uniformly.
+In that normalization the reference return has real norm of order $S$
+for fixed $C$. The example imposes neither an automorphic height budget
+on that norm nor the special-value identities. It shows that the number
+of distinct returns, simultaneous integral realization and ordinary
+archimedean closeness of relative multipliers alone do not control the
+signed sum.
+
+\section{The contribution of the invisible critical values}
+\label{sec:forward-values}
+\subsection{The forward critical values on the invisible systems}
+\label{sec:forward-invisible}
+Write $Q_\xi$ for the auxiliary modulus and $q_\xi=\mathrm N Q_\xi$.
+Let $Z_W(\xi)$ be the Gram determinant (the squared exterior norm) of the actual full
+chain on a fixed basis of $W$. Define $Z_U(\xi)$ on the invisible
+space $U$ in the same way. Each ratio is independent of the basis.
+With $L_{j,\xi}(z)$ denoting the partial standard value at
+$(5r+1)/2$ in Section~4, put
+\[
+ F_I(\xi)=\prod_{z\in I}\prod_{j=1}^m
+       \left(\frac{L_{j,\xi}(z)}{L_{j,1}(z)}\right)^{d_z}.
+\]
+Here $t=5r$ and $\xi$ stands for the base character, so the $j$th value uses its
+prescribed $j$th power. Write $\mathcal A$ for the nonnegative
+arithmetic main term in Section~6 of \cite{exposition}. We use
+$h_{\rm fam}$ for the family height defined in Section~7 of that
+reference, reserving $h=D-n$ for dimension.
+
+\begin{proposition}[Forward ratios on the omitted systems]
+\label{prop:invisible-forward}
+For the twists $\xi_\iota$ chosen in the original height argument,
+\[
+ h_{\rm fam}\!\left(\left(\frac{Z_W(1)}{Z_W(\xi_\iota)}\right)_\iota\right)
+ \le -D\mathcal A+O_{Q,d}(Dfa\log b)
+             +h_{\rm fam}\big((F_I(\xi_\iota))_\iota\big).
+\]
+In particular it suffices that the last height be at most
+$h\mathcal A+O(nfa\log b)$. A uniform upper bound
+$O(b^{11-\varepsilon})$ on the family height of the forward product
+over $j$ for each invisible system suffices for any fixed
+$\varepsilon>0$.
+\end{proposition}
+\begin{proof}
+Set $c_\xi^+=c(\xi)/c(1)>0$ for the relative scalar in the full
+chain Gram formula. Its positivity and inverse-family-height bound
+$h_{\rm fam}(((c_{\xi_\iota}^+)^{-1})_\iota)\le b$ follow from
+Lemma~8.2 of \cite{companion} and the scalar estimate in the proof of (7.5) in
+\cite{exposition}. The relative Gram operator on each
+spherical system $z$ is scalar, with eigenvalue
+\[
+       c_\xi^+\,q_\xi^{mrt}
+                   \prod_{j=1}^m L_{j,\xi}(z)/L_{j,1}(z).
+\]
+Indeed the relative terminal identity in Section~9 of \cite{companion}
+gives the eigenvalue $c_\xi^+\prod_j\rho_{j,\xi}/\mu_{j,\xi}(z)$,
+and its Rallis special-value formula in Section~10 cancels every
+$\rho_{j,\xi}$. Taking the relative determinant on $U$ gives
+$Z_U(\xi)/Z_U(1)=(c_\xi^+)^h q_\xi^{mrth} F_I(\xi)$.
+For instance, if $Y$ is a basis matrix of $U$ and $B_\xi$ is
+the relative Gram operator, then $B_\xi Y=Y(B_\xi|_U)$ and the
+twisted Gram matrix on $Y$ is the untwisted one times $B_\xi|_U$.
+The same argument applies on $W$.
+
+Let $Z_j$ denote the full Gram determinant of the $j$th auxiliary
+first lift in the original normalization. Multiply the full
+determinant ratio by $Z_U(\xi)/Z_U(1)$. The full determinant
+factorization gives the exact identity
+\[
+ \frac{Z_W(1)}{Z_W(\xi)}
+   =(c_\xi^+)^{-n}\, q_\xi^{mrth} F_I(\xi)
+        \prod_{j=1}^m\frac{Z_j(1)}{Z_j(\xi^j)} .
+\]
+The positive rational $q_{\xi_\iota}$ is a unit at the chosen
+coefficient prime, so this power has family height at most zero.
+The summed full single-lift estimate (7.4) of \cite{exposition}
+is $-D\mathcal A+O_{Q,d}(Dfa\log b)$. Multiplying its witnesses
+with those for the other three factors proves the height inequality.
+With the stated hypothesis this is at most
+$-n\mathcal A+O(nfa\log b)$, since $D\le2n$.
+Apply the arithmetic-degree lemma in Section~7 of \cite{exposition}
+directly to the untwisted exterior vector of the selected columns,
+with local factor $Z_W(1)/Z_W(\xi_\iota)$.
+At the prescribed twist the quotient of its squared norm by this
+factor is exactly the squared norm of the twisted exterior vector.
+The original two row clearings therefore give the required finite
+inequality. Finally, $h\,b^{11-\varepsilon}\le
+D b^{1-\varepsilon+o(1)}=o(nfa\log b)$ by Proposition~2.2 of
+\cite{continuation}. The arithmetic main term is nonnegative.
+\end{proof}
+
+One scalar formulation of the input is as follows. For each invisible
+$z$ and each $j$ choose a twist-independent period $\Omega_{j,z}$.
+Suppose $u_{j,z}=L_{j,1}(z)/\Omega_{j,z}$ is nonzero algebraic,
+$\log|\sigma u_{j,z}|\le B_{j,z}$ for all $\sigma$, and
+\[
+ \log\left|\iota\big(L_{j,\xi_\iota}(z)/\Omega_{j,z}\big)\right|_p
+           \le b_{p,j,z}\log p,\qquad b_{p,j,z}\ge0 .
+\]
+Then $u_{j,z}$ is a witness for the forward ratio, with height at
+most $B_{j,z}+\sum_p b_{p,j,z}\log p$. The product of these witnesses
+with multiplicity $d_z$ bounds the height in
+Proposition~\ref{prop:invisible-forward}. This tests a scalar lower
+valuation bound on the twisted numerator and an archimedean upper
+bound on the fixed normalized value. It requires neither divisibility
+between distinct spherical systems nor an integral inverse for the
+twisted value. This version of the criterion uses all coefficient primes.
+
+\subsection{A signed sum over the exceptional primes}
+\label{sec:localized-forward}
+
+There is also a finite-set version of Proposition~\ref{prop:invisible-forward}.
+It uses the Ribet determinant on the full space at the exceptional
+places and the integral relative return at the other places. The
+exceptional set must account for the witness that pays the scalar
+$\rho_\xi=\prod_j\rho_{j,\xi}$. Fix the same prescribed twists as
+in the terminal height comparison. From the single-lift scalar
+estimates choose an algebraic witness $u\ne0$, a real $\alpha$ and
+allowances $\eta_p\ge0$ such that, for every embedding in question,
+\[
+ \log|\sigma u|\le\alpha,\qquad
+ \log|\iota(u/\rho_{\xi_\iota})|_p\le\eta_p\log p,\qquad
+ \alpha+\sum_p\eta_p\log p\le-\mathcal A+O_{Q,d}(fa\log b).
+\]
+Take the coefficient field $K$ to contain $u$, the terminal scalar
+height witness, and the fixed data of Proposition~\ref{prop:slopes}.
+Let $S$ contain the exceptional rational primes of Corollary~12.11
+of \cite{companion} and all primes below zeros or poles of $u$ and
+$\Gamma=\prod_j\det C_{j,1}$. Fix an extension $\iota_v$ for each
+place as in the averaged comparison, and put $\xi_v=\xi_{\iota_v}$.
+Local absolute values extend $|p|_p=p^{-1}$, and
+$w_v=[K_v:\mathbb Q_p]/[K:\mathbb Q]$.
+
+\begin{theorem}[A localized bound on forward critical values]
+\label{thm:localized-forward}
+Write $D_v=\sum_jv_\pi(\det T_j)$ for the full integral return at
+the prescribed twist, and $q_v=\log p/v_\pi(p)$ as in Section~4.
+The selected determinant comparison on $W$ follows if
+\[
+ \sum_{p\in S}\sum_{v\mid p} w_v
+  \bigl(\log|\iota_v F_I(\xi_v)|_p-q_vD_v\bigr)
+       \le h\mathcal A+O_{Q,d}(nfa\log b).
+\]
+One may drop the nonnegative credit $q_vD_v$. This test involves
+one signed sum and is valid for the twists supplied by the original
+construction. The field and the set are fixed before the local
+embeddings are chosen.
+\end{theorem}
+\begin{proof}
+At $v$ abbreviate $\lambda=\prod_j\lambda_j$ and
+$\mu=\prod_j\mu_{j,\xi_v}$. The full determinant identity is
+$D_v=v_\pi(\det\lambda)+v_\pi(\Gamma)+v_\pi(\det\mu)$.
+On $U$ the special-value identity gives
+$\det(\mu|_U)=\rho_{\xi_v}^{h}q_{\xi_v}^{-mrth}/F_I(\xi_v)$.
+The modulus is a unit at $p$. Subtracting the invisible determinant
+therefore gives, on $S$,
+\[
+ \begin{split}
+ -q_vv_\pi(\det(\mu|_W))
+   ={}&q_vv_\pi(\det\lambda)+q_vv_\pi(\Gamma)-q_vD_v\\
+      &{}+h\log|\iota_v(\rho_{\xi_v}^{-1})|_p
+                       +\log|\iota_v F_I(\xi_v)|_p .
+ \end{split}
+\]
+Outside $S$ the integral realization of $\lambda\mu$ gives directly
+$-v_\pi(\det(\mu|_W))\le v_\pi(\det\lambda)$; each omitted
+clearer eigenvalue is integral. Its full determinant over all primes
+has the Ribet allowance. The signed sum for $\Gamma$ equals its
+archimedean mean logarithm, at most $D\sum_j\tau_j$.
+For the scalar specific to the prescribed twist we have
+\[
+ \sum_{p\in S}\sum_{v\mid p}w_v
+        \log|\iota_v(\rho_{\xi_v}^{-1})|_p
+ \le \sum_{p\in S}\eta_p\log p
+       -\sum_{p\in S}\sum_{v\mid p}w_v\log|u|_v
+ \le -\mathcal A+O_{Q,d}(fa\log b).
+\]
+The second inequality uses the product formula on $u$ and its
+unit valuations outside $S$. Thus the stated hypothesis pays for
+the visible determinant in the averaged terminal pairing of
+Section~4, with its original two finite row clearings. Only an
+upper bound on its signed logarithmic cost is needed there.
+Equivalently one may take finite prime sums containing $S$, the
+support of the fixed terminal scalar and the finite divisibility
+data, and use the nonnegative clearer allowances on the additional
+primes.
+\end{proof}
+
+For example, let $f_z(\xi)=\prod_j L_{j,\xi}(z)/L_{j,1}(z)$.
+A sufficient certificate at an invisible system $z$ is an integral
+ideal $\mathfrak b_z$ of $K$ such that, for the chosen $v\mid p$
+with $p\in S$,
+\[
+ \log|\iota_v f_z(\xi_v)|_p
+       \le \frac{\log p}{e(v/p)}\operatorname{ord}_v(\mathfrak b_z).
+\]
+Here the ideal valuation is in $K$, even when the value on the
+left is evaluated in a local extension. Then the uncredited sum is
+at most $[K:\mathbb Q]^{-1}\sum_{z\in I}d_z\log N\mathfrak b_z$.
+A per-system bound $[K:\mathbb Q]^{-1}\log N\mathfrak b_z
+=O(b^{11-\varepsilon})$ suffices for each fixed $\varepsilon>0$.
+The inequality on the signed product can be smaller than this
+sum of denominator bounds. Neither test requires inequalities
+for the forward values outside $S$, where the proof uses the
+relative return instead. The required bounds for the actual
+invisible systems over $S$ remain open.
+
+\subsection{Using the forward estimate only on the large mixed blocks}
+\label{sec:hybrid-forward}
+
+One may combine the local determinant bounds with the forward
+estimate on different blocks of the same lift. For lift $j$, use the
+old packets, or their connected blocks from Section~7. Each block $B$
+is fixed independently of the coefficient place. Write $A_B$ and
+$I_B$ for its visible and invisible systems and $d_B$ for their common
+multiplicity. Its untwisted matrix $C_B$ and its integral return
+$T_{j,B}$ are those of Section~7, with the same integer $s_0=H'H_G$.
+Thus $T_{j,B}=s_0\operatorname{diag}(\lambda_j\mu_{j,\xi_v})C_B$
+on one multiplicity copy. Let $\mathcal B_j$ consist of mixed blocks
+to be treated by their full determinants, and put
+\[
+ \delta_j=\sum_{B\in\mathcal B_j}d_B |I_B|,\qquad
+ \bar\delta=m^{-1}\sum_{j=1}^m\delta_j,\qquad
+ F_{\mathcal B}(\xi)=\prod_{j=1}^m\prod_{B\in\mathcal B_j}
+          \prod_{z\in I_B}\left(\frac{L_{j,\xi}(z)}{L_{j,1}(z)}\right)^{d_B}.
+\]
+For each other block set $S_{j,B}=(T_{j,B})_{A_B,A_B}$, with empty
+determinant one. Suppose the total of $d_B[-v_\pi(\det S_{j,B})]_+$
+over these other blocks, lifts and places, with weights $w_vq_v$,
+is $O(nfa\log b)$. This holds when those blocks are the pure ones
+and the mixed ones with $|A_B|\le b^{10-\varepsilon}$ for any fixed
+$\varepsilon>0$, by Section~7. One may also include packets already
+paid for by Proposition~\ref{prop:galois-axis}.
+
+\begin{corollary}[Forward values on the remaining mixed blocks]
+\label{cor:block-forward}
+Choose witnesses $u_j$ for the single-lift bounds
+$h_{\rm fam}((\rho_{j,\xi_\iota}^{-1})_\iota)
+\le-\mathcal A/m+O_{Q,d}(fmb\log b)$.
+Form the fixed scalar $G_*$ by multiplying, for all $j,B$,
+the $d_B$th power of $\det C_B$ on $\mathcal B_j$ and of
+$\det (C_B)_{A_B,A_B}$ on the other blocks. In the setup of
+Theorem~\ref{thm:localized-forward}, take $K$ to contain these data
+and $S$ to contain the exceptional primes, the primes dividing
+$s_0$, and the primes below the zeros and poles of $G_*$ and all
+$u_j$ with $\delta_j>0$. Define
+\[
+ D_{\mathcal B,v}=\sum_j\sum_{B\in\mathcal B_j}
+                         d_B v_\pi(\det T_{j,B})\ge0 .
+\]
+For the full visible space $W$, it suffices to prove
+\[
+ \sum_{p\in S}\sum_{v\mid p} w_v
+ \bigl(\log|\iota_v F_{\mathcal B}(\xi_v)|_p-q_v D_{\mathcal B,v}\bigr)
+         \le \bar\delta\mathcal A+O_{Q,d}(nfa\log b).
+\]
+In particular one needs forward ratios only at the individual lifts
+and invisible systems in the remaining large mixed blocks.
+\end{corollary}
+\begin{proof}
+On a block outside $\mathcal B_j$ take the determinant on
+$A_B$, using $\det S_{j,B}$; on a block in $\mathcal B_j$ take the
+full determinant, using $\det T_{j,B}$. The latter computes
+$-v_\pi\det(\mu_j|_B)$, with all $d_B$ copies understood.
+To recover the visible determinant add
+$v_\pi\det(\mu_j|_{I_B})$. In logarithmic units this addition is
+\[
+ d_B|I_B|\log|\iota_v(\rho_{j,\xi_v}^{-1})|_p
+    +d_B\sum_{z\in I_B}
+                  \log\left|\iota_v\frac{L_{j,\xi_v}(z)}{L_{j,1}(z)}\right|_p ,
+\]
+since the norm of the twist modulus is a $p$-unit. Thus each of the
+$\delta_j$ occurrences of the scalar is summed over the complete
+fibres above $S$. The witness calculation of
+Theorem~\ref{thm:localized-forward} bounds their combined cost by
+$-\bar\delta\mathcal A+O(hfm^2b\log b)$. The $L$-value terms give
+exactly the logarithm of $F_{\mathcal B}(\xi_v)$ at the one prescribed
+twist. The negative full valuations give the displayed credit.
+
+At each $j,v$ the charged clearer eigenvalues are disjoint and
+integral, so their total cost is bounded by that of the full
+$\lambda_j$. The signed valuation of $G_*$ over $S$ has cost at
+most $\sum_j(n+\delta_j)\tau_j$ by the conjugate bounds on its
+principal minors and the product formula. The integer $s_0$ costs
+at most $mD\log s_0$. All three charges have the budgets of
+Theorem~\ref{thm:combined}. The other compressed determinants have
+the allowance in the hypothesis. At primes outside $S$ use the
+integral relative return on the full space as in
+Theorem~\ref{thm:localized-forward}. This proves the assertion
+without projecting the terminal lattice onto any of the blocks.
+\end{proof}
+
+\subsection{Two globally defined twists with fixed integral spectra}
+\label{sec:two-global-twists}
+The example in Section~\ref{sec:actual-star} pairs one invisible system with different visible systems
+at different primes. An independent obstruction concerns the choice of twist.
+Even a menu of two fixed rational returns can have large signed loss. Both
+returns in the following example have eigenvalues $1,2$ and admit integral
+realizations with the same Hecke order at every prime.
+
+Let $u,v\in\mathbb Q$ satisfy $u^2+v^2=1$. Put
+\[
+ Q=\begin{pmatrix}u&-v\\ v&u\end{pmatrix},\qquad
+ C=Q\begin{pmatrix}1&0\\0&2\end{pmatrix}Q^{\mathsf t}
+   =\begin{pmatrix}c&r\\ r&d\end{pmatrix}.
+\]
+Thus $c=1+v^2$, $d=1+u^2$, $c+d=3$ and $cd-r^2=2$.
+Take the two rational returns
+\[
+ T_1=C,\qquad T_2=\operatorname{diag}(d/c,c/d)C .
+\]
+Both have trace $3$ and determinant $2$.
+The relative multiplier is positive at the real place, and $T_2$
+is similar to the positive symmetric matrix
+$\operatorname{diag}(d/c,c/d)^{1/2} C
+ \operatorname{diag}(d/c,c/d)^{1/2}$.
+
+Write $c=a/M$ in lowest terms and $d=b/M$. Then $a+b=3M$ and
+$\gcd(a,b)=\gcd(a,3)\le3$. Use the order generated over
+$\mathbb Z$ by $1$ and $P=M e_1$, where $e_1$ is the first coordinate
+projector. The numbers $\operatorname{tr}(P T_1)=a$ and
+$\operatorname{tr}(P T_2)=b$ are integers. For either $T=T_1$ or
+$T=T_2$, the polarized two-by-two Cayley--Hamilton identity used
+in Section~7 shows that the ring generated by $P,T$ lies in the
+$\mathbb Z$-span of $1,P,T,PT$. Applying the ring to $\mathbb Z^2$
+gives a full lattice stable under both $P$ and the chosen $T$.
+The two twists each admit a global lattice with the fixed order. Their
+lattices may differ, as in the comparison at a prescribed twist.
+
+Let the first system be visible. At every prime choose the return
+with smaller valuation of its visible diagonal entry, resolving ties
+in favor of $T_1$. These entries are $c$ and $d$, respectively. Thus
+\[
+ -\sum_p\min\{v_p(c),v_p(d)\}\log p
+              =\log\frac{M}{\gcd(a,b)}.
+\]
+For the relative multipliers on the visible system the same choices give
+\[
+ -\sum_p\min\{0,v_p(d/c)\}\log p
+              =\log\frac{a}{\gcd(a,b)}.
+\]
+The distinction between separate and simultaneous integral lattices can
+also be read from a trace. Direct multiplication gives
+\[
+ \operatorname{tr}(T_1T_2)=9-2(c/d+d/c).
+\]
+At any odd prime where $v_p(c)\ne v_p(d)$, this trace has valuation
+$-|v_p(c)-v_p(d)|$. In that case the two returns cannot preserve
+one lattice there, since their product would have integral trace.
+
+These losses are unbounded even when the relative multiplier tends to
+the identity at the real place. Indeed, take coprime integers $s,t$
+of opposite parity with $s/t\to 1+\sqrt2$ from distinct rationals and
+set $u=(s^2-t^2)/(s^2+t^2)$, $v=2st/(s^2+t^2)$.
+Such fractions exist by taking $t$ through odd primes and choosing the
+nearest even $s$ to $(1+\sqrt2)t$. Then
+$\gcd(2st,s^2+t^2)=1$, so $M=(s^2+t^2)^2\to\infty$, while
+$u^2,v^2\to1/2$. In particular $d/c,c/d\to1$.
+
+For instance $s=70$ and $t=29$ give $M=32959081$, $a=49442681$
+and $b=49434562$. Here $\gcd(a,b)=1$, so the signed loss on the
+compressed determinant is exactly $\log 32959081$.
+
+The order in this construction varies with $M$. Its congruence depth
+between the two systems at $p$ is $v_p(M)$. The example concerns globally
+defined candidate twists and their complex and integral constraints.
+The prescribed Rallis ratios in the automorphic family impose additional
+relations.
 
 \begin{thebibliography}{9}
 \bibitem{exposition} Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions: a detailed exposition}, 666-page draft, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/0a1458c72049c7d395bdf3f18841fc6af0ffffc2/dirichlet_grh_exposition.pdf}{revision \texttt{0a1458c}}, 6 December 2026.
