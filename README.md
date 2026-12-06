@@ -1,15 +1,15 @@
 # Alpöge’s proof of the generalized Riemann hypothesis for Dirichlet *L*-functions
 
-*A detailed exposition* by Yutian Li · 5 December 2026
+*A detailed exposition* by Yutian Li · 6 December 2026
 
-[Read the paper (PDF, 664 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
+[Read the paper (PDF, 666 pages)](dirichlet_grh_exposition.pdf) · [LaTeX source](dirichlet_grh_exposition.tex)
 
 This paper gives a detailed exposition of Levent Alpöge’s argument for the generalized Riemann hypothesis (GRH) for Dirichlet *L*-functions. If χ is a Dirichlet character and L(s, χ) = 0 with 0 < Re(s) < 1, then Re(s) = 1/2 (Theorem 1.1). The character of conductor one gives the Riemann hypothesis for the Riemann zeta function (Corollary 1.2).
 
 ## How to read and check the proof
 
-- **Structure.** Parts I and II assemble the proof from numbered lemmas, propositions and theorems. The proof of Theorem 1.1 occupies **§7.4 (pp. 26–27)**. Parts III–VI supply the supporting arithmetic results. A notation guide on p. 7 gives the symbols and their first uses.
-- **Written proofs.** The paper gives the arguments in mathematical prose and cites the published theorems it invokes. Theorem 7.4 (p. 25) and Proposition 7.5 (p. 26) turn a determinant inequality into an upper bound for a weighted sum of prime powers at every sufficiently large real cutoff. On pp. 26–27, the proof applies Proposition 3.2 at the fixed character modulus to exclude zeros to the right of the critical line.
+- **Structure.** Parts I and II assemble the proof from numbered lemmas, propositions and theorems. The proof of Theorem 1.1 occupies **§7.4 (p. 27)**. Parts III–VI supply the supporting arithmetic results. A notation guide on p. 7 gives the symbols and their first uses.
+- **Written proofs.** The paper gives the arguments in mathematical prose and cites the published theorems it invokes. Theorem 7.4 (p. 25) and Proposition 7.5 (p. 26) turn a determinant inequality into an upper bound for a weighted sum of prime powers at every sufficiently large real cutoff. On p. 27, the proof applies Proposition 3.2 at the fixed character modulus to exclude zeros to the right of the critical line.
 - **Checking the moment estimates.** Equations (8.12) and (10.3) give the first and second moments. Section 6.2 (pp. 20–21) applies both to the same projected map and states how accurately they must hold to give the rank needed for the determinant.
 - **Traceability to Lean.** Each of the 625 written proofs ends with a note identifying relevant Lean code or formal context. Where the arguments differ, the paper explains the difference. The new fourth-power interpolation and criterion are written mathematical additions; they are not formalized in the cited Lean revision. Proposition 7.5 selects one fourth power per interval for the determinant estimate. The cited Lean proof first bounds the remainder at every sufficiently large integer and then passes to real cutoffs. [Lean source for Proposition 7.5](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Reduction/OneSidedBound.lean#L33)
 
@@ -17,7 +17,21 @@ This paper gives a detailed exposition of Levent Alpöge’s argument for the ge
 
 The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting the fourth-power criterion in [Olga Holtz’s *The Riemann Hypothesis for humans*](https://arxiv.org/abs/2612.03144v1) to fixed character moduli. A one-sided signed average of the weighted remainders at the cutoffs j⁴ suffices for zero exclusion. Proposition 7.6 (pp. 27–28) gives the corresponding arithmetic sufficient condition. The main proof retains the stronger pointwise bound of Proposition 7.5.
 
-The discussion of a selected subspace (pp. 25–26) identifies a possible route to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image. It gives sufficient conditions involving source Hecke congruences or projection onto a sign of an old-level involution. A third approach would extend the original list to a basis using short columns alone. The induced Bessel module has sufficient multiplicity at every good old type. The rank of the actual period remains open. The proof of Theorem 7.4 uses the completed determinant.
+The discussion after Theorem 7.4 identifies possible routes to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image and gives sufficient conditions involving source Hecke congruences or projection onto a sign of an old-level involution. The new continuation fills every spherical component on which the period is nonzero by bounded, integral Hecke operations. Nonvanishing on every component would therefore supply a full short basis. An arithmetic estimate for removing invisible components would also suffice. These remaining assertions are open in the notes. The exposition's proof of Theorem 7.4 uses the completed determinant.
+
+### 6 December: the height of Hecke completion
+
+[Read the continuation (PDF, 23 pages)](research/period-rank-continuation.pdf) · [LaTeX source](research/period-rank-continuation.tex)
+
+**Theorem 1.1 and Sections 2–6.** The actual old-translate period span has relative defect at most $b^{-5+o(1)}$, uniformly on determinant-character fibres for unramified twisting groups of order prime to $r$. A Rankin–Selberg Gram matrix proves that Schur Hecke products with logarithmic support $O(x^{30})$ span all spherical eigenvalue tuples in the source family. The full theta-transfer polynomial gives integral realizations at every finite coefficient embedding, including the operators' support primes and the actual auxiliary first-lift spaces. Each added normalized operator has logarithmic norm $O(bx^{30})$.
+
+Let $V_F$ be the span of the original period columns and all their old translates, and let $W$ be the sum of the spherical systems on which the period is nonzero. Retain the original near-full short list, extend it to a basis of $V_F$ using old translates, and then complete it to $W$ by bounded Hecke images of the original columns. The additional Hecke height is $O(D b^{-4+o(1)}x^{30})=o(Dfa\log b)$, and the finite clearing index remains within the existing budget. This closes the quantitative height condition for completion to the visible support. It does not prove that every system is visible.
+
+**Section 7.** A full short basis now requires only nonzero periods on each spherical system, rather than full rank of the original period in every old-type multiplicity space. Alternatively, enough fully visible packets or a suitable integral source-order annihilator would yield the selected determinant. The complementary-compound construction charges the annihilator's height in proportion to the invisible dimension. A conductor–index estimate gives a coarse unconditional projection-depth bound, but that bound is still insufficient for the required budget. The note includes the precise sufficient inequalities and an example showing why a small rank defect alone does not control annihilator height.
+
+**Expository changes.** The paragraph immediately after Theorem 7.4 now derives the choice $m\asymp\sqrt{x}$ from the linear gain $mS$ and quadratic error $O(fm^2b\log b)$. In Section 11, the valuation and transfer estimates display the same removed-column term, which cancels at each lift and leaves $(g_p-2\lambda_p)/m$; the source-module colength is then treated separately.
+
+The continuation is self-contained relative to the pinned 664-page exposition and 99-page companion at revision `a1a3de85eb41`. The new arguments are written mathematical proofs and have not been formalized in the cited Lean revision.
 
 ### Research note: exterior powers on selected columns
 
@@ -88,7 +102,7 @@ A separate saturation argument retains the signed volume of the tested exterior 
 
 Earlier results in the note include the one-determinant exterior bound for the existing single-lift clearing operators, selection by pairwise sums for general invertible forms, exact two-arrow insertion formulas, cleared-commutator and cleared-left-inverse criteria, and exponentially small ordinary exterior distortion for the full theta tower.
 
-The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this note. Page 26 of the 664-page manuscript points to §§13–17 for the congruence estimate and the period rank tests. The additions are written classical proofs.
+The scalar identity, nondegeneracy, scalar height, and untwisted bounds are proved. The quantitative global finite estimate remains open in this companion. The revised exposition points to §§13–17 for the congruence estimate and the period rank tests, and to the new continuation for bounded Hecke saturation and the remaining support conditions. The additions are written classical proofs.
 
 ## Figure 1. The arithmetic and analytic estimates in the proof of Theorem 1.1
 
@@ -103,8 +117,8 @@ The theorem numbers in the diagram are those of the paper. The original figure o
 | I | A prime-sum criterion for zeros | 8 |
 | II | The arithmetic proof of the prime-sum bound | 13 |
 | III | Auxiliary levels, automorphic periods and independent lifts | 28 |
-| IV | Congruences and integral Galois representations | 167 |
-| V | Hecke values, CM periods and theta derivatives | 412 |
-| VI | Global pairings and the height of the determinant | 504 |
+| IV | Congruences and integral Galois representations | 169 |
+| V | Hecke values, CM periods and theta derivatives | 414 |
+| VI | Global pairings and the height of the determinant | 506 |
 
-Appendix A (p. 659) lists the classical theorems used and identifies the exact revisions of the Lean sources. In the proof notes, *Lean, comparison* discusses a difference between the written and formal arguments. *Lean, formal context* identifies the formal result to which a written step contributes. [Luke Sernau’s Lean exposition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/d1a89786248472c61263785a6fe60d9fec66afc2)
+Appendix A (p. 661) lists the classical theorems used and identifies the exact revisions of the Lean sources. In the proof notes, *Lean, comparison* discusses a difference between the written and formal arguments. *Lean, formal context* identifies the formal result to which a written step contributes. [Luke Sernau’s Lean exposition](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207) · [Lean formalization](https://github.com/leanprover-community/riemann-hypothesis/tree/d1a89786248472c61263785a6fe60d9fec66afc2)

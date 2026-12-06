@@ -61,7 +61,7 @@ for Dirichlet \(L\)-functions\\[0.45em]
 {\large\normalfont A detailed exposition}}
 \author{Yutian Li\\
   {\small\href{mailto:yutianlee@gmail.com}{\nolinkurl{yutianlee@gmail.com}}}}
-\date{\small 5 December 2026}
+\date{\small 6 December 2026}
 \makeatletter
 \def\ps@grh{\def\@oddhead{\normalfont\footnotesize\itshape\leftmark\hfil}
   \let\@evenhead\@oddhead\def\@oddfoot{\hfil\normalfont\thepage\hfil}
@@ -1890,6 +1890,35 @@ block index to every selected translate at the cutoff in
 using \src{New/Reduction/PrimeSums}{295}{mainAmount_nonneg}}
 \end{proof}
 
+\paragraph{Why the chain has length of order $\sqrt{x}$.}
+Each theta lift contributes the same remainder $S$ to the determinant
+comparison, so the gain in \eqref{eq:arith} is $mS$.
+The accumulated errors include terms quadratic in $m$.
+For example, the loss $2mfb$ at the fine prime $N$ contributes
+$2mfb\log N=O(fm^2bL)$, since $\log N\le25mL$.
+The single-lift determinant estimate
+\eqref{lift37-single-height} has error $O(DfmbL)$, whose sum over
+$m$ lifts is $O(Dfm^2bL)$. After division by the determinant
+rank, both contributions fit the allowance $O(faL)$ because
+\[
+                 fm^2bL\le4fxbL=4faL.
+\]
+Thus the choice of a power of two with $\sqrt{x}\le m<2\sqrt{x}$
+in Proposition~\ref{prop:scales} gives a linear gain of order
+$\sqrt{x}$ while keeping these quadratic costs within the allowance.
+This balance is also described in
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{Rubinstein's outline, \S10}.
+
+More explicitly, combine \eqref{eq:arith} with \eqref{eq:fibre} to obtain
+\[
+ R_Q(x)\le R_Q(x_1)-\frac AB R_1(x_1)
+                  +C_{Q,d}\frac{fL}{mB}.
+\]
+The chosen second cutoff makes the first two terms together at most
+$x^{-2}$. Since $f=A\varphi(Q)$, $A/B=x^{o(1)}$ and $L=x^{o(1)}$,
+the last term is $x^{-1/2+o(1)}$. Proposition~\ref{prop:rbound}
+passes this estimate to every sufficiently large real cutoff.
+
 \paragraph{Comparison on a selected subspace.}
 Let \(W=\operatorname{span}\{y_1,\ldots,y_n\}\subseteq V\).
 The bound \(c\) in \eqref{eq:c} and the index \(\delta\) in
@@ -1915,12 +1944,19 @@ would then give
 \]
 The companion note constructs the relative pairing on the terminal image.
 A bound on source Hecke congruences, or surjectivity of the short columns
-onto one sign of an old-level involution, would suffice. Another approach
-uses all old translates of the Bessel period. The induced Bessel module
-contains enough copies of every good finite type. If the actual period
-attains their target multiplicities, the missing columns can all be
-chosen short. The rank of the period on the Whittaker lines remains open.
-See \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/905eba6a23a65cdd6def2058376662ad4f417bed/research/selected-subspace-lattices.pdf}{\emph{Exterior powers on selected theta columns}, \S\S13--17}.
+onto one sign of an old-level involution, would suffice; see
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{\emph{Exterior powers on selected theta columns}, \S\S13--17}.
+The continuation sharpens the old-translate period defect to
+$b^{-5+o(1)}D$ and proves that integral Schur Hecke products of
+logarithmic support $O(x^{30})$ fill every spherical system on which
+the period is nonzero, within the required height budget. Thus a full
+short basis would follow from nonvanishing on every source system;
+independence of the original periods within each old type is unnecessary.
+For a proper visible support, the continuation gives a sufficient
+height bound on an integral source-order element vanishing exactly
+on that support.
+These nonvanishing and arithmetic bounds remain open. See
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/2c079b1c9cc6aa624d88da2c50d25c4a0e99b394/research/period-rank-continuation.pdf}{\emph{Hecke saturation and the remaining period-support condition}, Theorem~1.1 and \S7}.
 The proof of Theorem~\ref{thm:arith} uses Proposition~\ref{prop:lower}.
 
 \subsection{The one-sided estimate at every scale}
@@ -10951,6 +10987,40 @@ Its proof is not supplied by the coordinate argument above.
 \Slink{New/UpperBound/Divisibility/HeckeEdges}{L769-L868}{Actual Hecke action and the edge operator};
 \Slink{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}{L1158-L1214}{Frobenius-cycle theorem}.
 
+\paragraph{The divisibility left after marked Hecke transfer.}
+Fix an exceptional prime $p$ and a full mark $\Lambda$. Let
+$S_\Lambda$ be the embeddings inducing a prime of $\Lambda$, as in
+Proposition~\ref{local20-cycle}. In the weight diagram at these embeddings, the marked
+construction removes the height-one columns belonging to $\Phi_a$.
+Write $D_{p,j}(S_\Lambda)$ for the resulting jet valuation before
+the neighbor charge, as defined before
+Lemma~\ref{local20-only-collisions}. The prime $p$ is inert, a full
+mark removes every collision, and that lemma gives
+\[
+ D_{p,j}(S_\Lambda)\ge\frac{g_p}{m}
+       +|\Phi_a\cap S_\Lambda|\frac a{x_1}
+       -\frac{5fa}{mp}.
+\]
+Transferring the marked operators through the first $j+1$ lifts
+costs, by Lemma~\ref{local20-marked-budget}, at most
+\[
+       \frac{\lambda_p}{m}
+                  +|\Phi_a\cap S_\Lambda|\frac a{x_1}.
+\]
+The term from the removed columns therefore cancels in the
+valuation estimate. Every stage retains at least
+\[
+ \frac{g_p}{m}-\frac{5fa}{mp}-\frac{\lambda_p}{m}
+       \ge\frac{g_p-2\lambda_p}{m},
+       \qquad \lambda_p=\frac{16fa}{p}.
+\]
+The finite class expansion preserves this estimate on each
+jointly invariant sum of transferred kernels. Consequently the
+$m$ stages add to $g_p-2\lambda_p$, uniformly in the allowed twist
+and chain datum, as proved in Theorem~\ref{local20-nonsplit-module}.
+The cost of choosing the source module is its colength, obtained
+below from \eqref{short37-exceptional-input}.
+
 The passage from \eqref{short37-exceptional-input} to the local
 colength is elementary.  Set
 \(j=\lceil2mfa/p\rceil\) and \(Y=\prod_{\mathfrak p\in\Lambda}
@@ -10968,11 +11038,11 @@ composition argument above.  Since
 Indeed \(14fa+p/m\le15fa\), since \(p<x_1\le a\).
 Thus one may take
 \(\mathcal S_p=Y^m\mathcal M_p+p^j\mathcal M_p\).
-The local theta valuation proves
-\(v_p(B_{\xi,\Psi}\phi)\ge g_p-2\lambda_p\) on this module,
-uniformly in the allowed twist and chain datum; it uses the
-marked Hecke-transfer identity as well as the single-jet
-divisibility estimate.
+Theorem~\ref{local20-nonsplit-module} gives the same valuation
+bound on the scalar summand $p^j\mathcal M_p$. Together with the
+marked-transfer calculation above, this proves
+$ v_p(B_{\xi,\Psi}\phi)\ge g_p-2\lambda_p$ on $\mathcal S_p$,
+uniformly in the allowed twist and chain datum.
 \Slink{New/UpperBound/Divisibility/LocalDivisibility}{L183-L355}{Valuation and product of marked operators}.
 
 Take the basis \(y_1,\ldots,y_n\) selected in \eqref{eq:rank}
