@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The short period columns admit a bounded completion to their spherical Hecke span $W$. On the determinant line of $W$, the extra finite cost can be measured on each twisted auxiliary lattice by the image of the cleared return in a finite congruence module. Its length is computed by maximal minors of a matrix with $\operatorname{codim}W$ rows. The determinant on the omitted systems supplies a further valuation credit. An alternative uses a centered moment of the valuations of the relative critical-value ratios. We prove both criteria, reduce the first to multiplicity lattices in packets of fixed old type and determinant, and give examples and a support count delineating the remaining uniform estimate.
+We study the determinant on the span of the spherical systems on which the normalized Bessel period is nonzero. In the auxiliary returns the extra finite cost is measured by a map to a finite congruence module. We prove that all mixed packets with at most $b^{5-\epsilon}$ visible systems together cost $o(nfa\log b)$ for every fixed $\epsilon>0$, at the full visible rank $n$. A bound on the Galois orbit index of the invisible systems also suffices, with no restriction on packet size. Inside larger packets the denominator of each compressed return is bounded by two quantities determined before twisting. One uses congruences of bounded Schur Hecke eigenvalues between visible and invisible systems. The other uses the principal minors of a positive untwisted multiplicity matrix. The bounds can be combined at each prime. We compute their common bound exactly for the two-system local lattice problem and give a polynomial calculation in arbitrary rank. A uniform estimate on the remaining large mixed blocks is open.
 \end{abstract}
 \section{Setting and scope}
 Write $V=\bigoplus_{z\in\mathscr Z}V_z$ for the good rank-$r$ automorphic space, decomposed by spherical Hecke system. Write $D=\dim V$ and $d_z=\dim V_z$. The fixed normalized Bessel period is $F$. A system $z$ is visible if the projection of $F$ onto $V_z$ is nonzero. Let $W$ be the sum of the visible systems, $U$ the sum of the others, $n=\dim W$ and $h=\dim U$. The bounded basis constructed in Theorem 1.1 of \cite{continuation} gives
@@ -31,7 +31,7 @@ We use $a=xb$, $L=\log b$, $[E:\mathbb Q]=2f$, $m\asymp\sqrt x$ and $r\asymp x^5
 
 At a coefficient place $v\mid p$, the height witness specifies a twist $\xi_v$, shared by the two slots of the terminal pairing. On the true image of the $j$th auxiliary lift, Section 12 of \cite{companion} supplies a saturated lattice $L_{j,v}$ on which the cleared return $T_j=\lambda_j C_{j,\xi_v}$ is integral. In common source coordinates the identity is $C_{j,\xi_v}=\mu_{j,\xi_v}C_{j,1}$. Each Ribet clearer $\lambda_j$ is invertible and has integral spherical coordinates. Each $\mu_{j,\xi_v}$ is scalar on every $V_z$. The fixed untwisted returns give positive compressions in their untwisted auxiliary metrics with logarithmic conjugate norm at most $\tau_j=O(fmb\log b)$. Transport to the common source is used for identities of endomorphisms. Integrality and norm estimates are applied in their specified realizations. All estimates use a number field containing the fixed determinant and trace factors, the source splitting data and the height witness. If the family height is an infimum, the required constants are uniform along the chosen witnesses, as in Proposition 12.1 of \cite{companion}. The original exposition \cite{exposition} uses its completed determinant. The results here concern its proposed replacement on the short columns.
 
-Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open.
+Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open. Section~\ref{sec:small-mixed-packets} proves that mixed packets with few visible systems are already within budget. Theorem~\ref{thm:combined} isolates the remaining primes using a second calculation on the same compressed determinant. Section~\ref{sec:one-carrier-insertion} gives a geometric alternative in terms of the height of a fixed subspace of the gluing tuples.
 
 \section{The two summands of a local lattice}
 \subsection{The integral lattice on the two spectral summands}
@@ -416,6 +416,89 @@ The centered mean in \eqref{eq:means} is an identity for the actual
 family. Equation \eqref{eq:moment-target} is a further distribution
 estimate on its critical-value ratios. The usual complex absolute-value
 bounds at the indicated point supply no estimate in these finite valuations.
+\subsection{Summing the signed valuations before taking a moment}
+
+Let $P$ range over the packets of fixed old type and base-change determinant.
+Put $A_P=A\cap P$, $I_P=I\cap P$, and let $n_P,h_P,D_P=n_P+h_P$
+be their visible, invisible and total dimensions. Set $\alpha_P=n_P/D_P$.
+Let $H'$ be the common integer clearing all packet projectors in
+the auxiliary realizations. Fix the splitting field and height witness
+as in the averaged comparison, enlarging the field in advance to
+contain the following fixed nonzero determinants:
+\[
+ C_{j,P}=e_P C_{j,1}|_{V_P},\qquad
+ \Gamma_P=\prod_j\det C_{j,P}.
+\]
+Compression in the untwisted auxiliary metric gives positivity and
+$\log|\sigma\Gamma_P|\le D_P\sum_j\tau_j$. Include in $S$ the rational
+primes below zeros and poles of all $\Gamma_P$, the primes dividing
+$H'$, and the exceptional primes of Corollary 12.11 of \cite{companion}.
+For a local valuation $v_\pi$ put $q_v=\log p/v_\pi(p)$, using the
+ramification index of the field on which the valuation is calculated.
+The averaging weight $w_v$ is the local degree weight for the fixed
+global field. Write $u_{z,v}=v_\pi(\prod_j\mu_{j,\xi_v}(z))$ and set
+\[
+ U_z=\sum_{p\in S}\sum_{v\mid p}w_vq_v u_{z,v},\qquad
+ \overline U_P=D_P^{-1}\sum_{z\in P}d_zU_z .
+\]
+The packet total
+\[
+ B_P=\sum_{p\in S}\sum_{v\mid p}w_vq_v
+     \sum_j v_\pi\det(H'e_P T_j|_{V_P})
+\]
+is nonnegative. Indeed $H'e_PT_j$ acts integrally on
+$L_{j,v}\cap V_P$.
+
+\begin{proposition}
+The selected determinant comparison follows from
+\[
+ \left[\sum_P\left\{\sum_{z\in I_P}d_z(U_z-\overline U_P)
+                            -\alpha_P B_P\right\}\right]_+
+                     =O(nfa\log b).
+\]
+In particular one can discard every $B_P$ and bound the signed sum
+from above. Writing $\sigma^2=D^{-1}\sum_P\sum_{z\in P}
+d_z(U_z-\overline U_P)^2$, the absolute value of the centered sum $\sum_P\sum_{z\in I_P}d_z(U_z-\overline U_P)$ is at most
+\[
+             \Big(D\sum_P n_Ph_P/D_P\Big)^{1/2}\sigma .
+\]
+Thus $\sigma=O(bx^C)$ for a fixed $C$ suffices at the established
+scales. Pure packets make zero contribution to the signed sum.
+\end{proposition}
+\begin{proof}
+On $V_P$ the cleared packet operator is the product of
+$H' (\lambda_j\mu_{j,\xi_v})|_{V_P}$ with $C_{j,P}$. Taking its
+determinant, multiplying over $j$, and subtracting the visible sum gives
+\begin{align*}
+ -\sum_{z\in A_P}d_z u_{z,v}
+ &=\alpha_P\{v_\pi(\det(\lambda|_{V_P}))+v_\pi\Gamma_P\}
+       +m n_Pv_\pi(H')\\
+ &\quad+\sum_{z\in I_P}d_z(u_{z,v}-\bar u_{P,v})
+       -\alpha_P\sum_jv_\pi\det(H'e_PT_j|_{V_P}),
+\end{align*}
+where $\bar u_{P,v}=D_P^{-1}\sum_{z\in P}d_z u_{z,v}$.
+Sum this identity over $P$ and the places above $S$. The signed fixed
+factors have total cost bounded by $n\sum_j\tau_j$ by the product
+formula. The common clearer costs $mn\log H'$. Each $\alpha_P\le1$,
+and each clearer valuation is nonnegative, so the Ribet contribution
+is bounded by the full determinant allowance. Outside $S$, use
+integrality of $\lambda\mu$ and $\lambda$ as in the full-space
+criterion. This proves the first claim without a terminal packet
+projector. For the second, subtract $h_P/D_P$ from the invisible
+indicator on each packet. Its squared norm with masses $d_z$ equals
+$\sum_P n_Ph_P/D_P\le h$. Cauchy--Schwarz gives the displayed
+estimate. Use $h/D\le b^{-5+o(1)}$ and $n\ge D/2$ for the scale claim.
+\end{proof}
+
+These sums allow cancellation between coefficient places before taking
+a moment. For example, take the two places over $7$ in
+$\mathbb Q(\sqrt2)$ and $c=(3+\sqrt2)/(3-\sqrt2)$. The valuations
+of $c^N$ are $N$ and $-N$, with equal weights. In a two-system model
+assign slopes from $1$ to one system and from $c^N$ to the other.
+Both $U_z$ are zero, although the sum of the local absolute deviations
+grows linearly with $N$. This example concerns the criterion and
+makes no assertion about which slopes the prescribed theta twists realize.
+
 \section{Selecting a smaller visible set and bounding the Hecke support}
 \subsection{Choosing a common visible subset at all coefficient places}
 
@@ -577,10 +660,712 @@ bound $\log X=O(x^{30})$ is compatible with the necessary packet
 cutoff $\log X\gg fr^2L$. The denominator of a projector and the
 signed size of an evaluation minor can both be smaller than the
 normalization charge in the Hadamard estimate.
+\section{The contribution of mixed packets with few visible systems}
+\label{sec:small-mixed-packets}
+
+For a packet $P$ of fixed old type and base-change determinant let
+$A_P$ and $I_P$ be its visible and invisible systems, and let
+$d_P$ be the dimension of its old type. Each system in $P$ has
+multiplicity $d_P$ in the determinant. Put $a_P=|A_P|$ and
+$h_P=d_P|I_P|$. In particular $a_P$ counts systems, and $h_P$ counts dimensions. Use the finite family $\mathcal T$ of integrally
+normalized Schur tuples from Sections~3--6 of the period continuation,
+at the cutoff established there. The tuples span the full algebra
+of complex-valued functions on the systems. Their eigenvalues are
+algebraic integers, and
+\[
+          |\sigma T(z)|\le e^H,\qquad H=O(bx^{30}),
+          \qquad T\in\mathcal T
+\]
+for every system and every embedding. These facts follow from
+the continuation's bounded-height spanning theorem, integral
+auxiliary transfer, and conjugate norm bound. Fix a coefficient
+field containing all these eigenvalues before choosing the extensions
+at its finite places.
+
+\begin{proposition}[A uniform bound for the cost of small mixed packets]
+\label{prop:small-mixed-packets}
+Use the integral packet returns and their multiplicity lattices from
+the packet reduction. Let $t_{j,P,v}$ denote the length of the
+congruence image on one multiplicity copy at lift $j$. For any union
+of packets $\mathcal C$ one has
+\[
+ \sum_{p}\sum_{v\mid p}w_vq_v\sum_{j=1}^m
+       \sum_{P\in\mathcal C}d_P t_{j,P,v}
+ \ \le\ m(H+\log 2)\sum_{P\in\mathcal C}h_P a_P .
+\]
+Consequently, for every fixed $\epsilon>0$, all mixed packets with
+$a_P\le b^{5-\epsilon}$ contribute $o(nfa\log b)$, uniformly in the
+prescribed twists. This includes every mixed packet with
+$|P|\le b^{5-\epsilon}$. The determinant keeps its full visible rank $n$.
+\end{proposition}
+\begin{proof}
+Fix distinct systems $z\in I_P$ and $a\in A_P$.
+Some $T_{za}\in\mathcal T$ has $T_{za}(z)\ne T_{za}(a)$, since
+the family spans the function algebra. On $V_P$ define
+\[
+ y_z=\prod_{a\in A_P}\bigl(T_{za}-T_{za}(a)\,1\bigr),\qquad
+ c_z=y_z(z).
+\]
+Every scalar subtracted is integral at all finite places. The product
+kills $A_P$ and $c_z$ is a nonzero algebraic integer. Moreover
+$|\sigma c_z|\le(2e^H)^{a_P}$ at every archimedean embedding.
+A pure packet has zero congruence image. An empty product has value one.
+
+For each prescribed twist the normalized Schur operators admit
+integral actions on the actual saturated auxiliary lattice. They
+preserve $V_P$ and hence $L_P=L_{j,v}\cap V_P$. The operators also
+preserve $\widetilde L_P=\sum_{i,k}E_{ik}L_P$ since each is scalar on
+every Hecke system and commutes with the matrix units of the old
+action. They therefore act integrally on the single copy
+$M_P=E_{11}\widetilde L_P$. The cleared averaged return commutes
+with the same units and is integral on $M_P$ by the packet reduction.
+This argument requires no commutation between the return and the
+spherical operators. The algebra generated by the restrictions of
+$\mathcal T$ and the identity is a full local order in the functions
+on $P$. Indeed, it lies in the product of valuation rings and spans the
+full function algebra over the splitting field.
+
+Let $a_z(A_P)$ be the least valuation attainable at $z$ by an
+element of this order vanishing on $A_P$. The element $y_z$
+just constructed shows $a_z(A_P)\le v_\pi(c_z)$. The relative-depth
+bound for the gluing of $M_P$, and the inclusion of the congruence
+image in the full gluing module, now give
+\[
+       t_{j,P,v}\le g(M_P)\le
+       \sum_{z\in I_P}a_z(A_P)\le\sum_{z\in I_P}v_\pi(c_z).
+\]
+Pass to $d_P$ copies. The determinant identity of the packet reduction uses this lattice
+with no index charge. The product formula for
+the fixed $c_z$ gives
+\[
+ \sum_{p,v\mid p}w_v q_v v_\pi(c_z)
+  =\frac1{[K:\mathbb Q]}\sum_{\sigma:K\hookrightarrow\mathbb C}
+      \log|\sigma c_z|\le a_P(H+\log2).
+\]
+When an auxiliary extension is used, $q_v=\log p/v_\pi(p)$ is taken
+there, with the local degree weight $w_v$ for the fixed global field.
+Summing proves the first assertion. Since $\sum_P h_P=h\le
+Db^{-5+o(1)}$, the contribution at the stated cutoff is
+$O(D b^{1-\epsilon+o(1)}x^{30}m)$. Its ratio to $nfa\log b$
+tends to zero, as $a=xb$, $n\ge D/2$, $m\le2\sqrt x$, and $b$
+dominates every fixed power of $x$. The same terminal wedge is used
+throughout.
+\end{proof}
+
+One can retain more arithmetic information in the bound. Let
+$\mathfrak d_{za}$ be the nonzero integral ideal of the fixed
+coefficient field generated by $T(z)-T(a)$ for $T\in\mathcal T$.
+At each place choose a minimizing nonzero difference separately
+for each $a$ in the product defining $y_z$. This proves
+\[
+ \sum_{p,v\mid p}w_vq_v\sum_j\sum_{P\in\mathcal C}d_Pt_{j,P,v}
+ \ \le\ \frac{m}{[K:\mathbb Q]}\sum_{P\in\mathcal C}d_P
+   \sum_{z\in I_P,\,a\in A_P}\log N_{K/\mathbb Q}\mathfrak d_{za}.
+\]
+Indeed the valuation of the ideal is the least valuation of its
+generators. Each ideal divides the principal ideal of any one
+of its nonzero differences, recovering the preceding bound.
+For a cutoff $X$, the same ideal is generated using only the
+normalized elementary coefficients
+$q_w^{C_*k}e_k(\beta_z(w))-q_w^{C_*k}e_k(\beta_a(w))$
+at single allowed places, with $1\le k\le r$ and $q_w^k\le X$.
+Indeed these coefficients occur as the Schur tuples of shape $(1^k)$.
+Conversely every normalized Schur tuple below the cutoff is an integer
+polynomial in these coefficients, with the identity included. The
+difference of its evaluations belongs to the ideal of their differences.
+Pairs separated by the Schur eigenvalues modulo every prime have
+unit ideal and make zero contribution. The estimate for packets
+above the cutoff is thus an aggregate of congruences between
+visible and invisible systems in those packets.
+
+\begin{corollary}[A cutoff with an explicit rank factor]
+\label{cor:two-system-cutoff}
+In the preceding proposition one can replace the factor
+$m(H+\log2)$ by $O(r^2fa\log b)$. In particular a set of packets
+satisfying $r^2\sum_{P\in\mathcal C}h_Pa_P=O(n)$ is within budget.
+Write $m_0$ for the order of the forbidden residue characters in
+the continuation's sharper defect proposition. All packets with
+\[
+      a_P\le \frac{b^5}{r^2\sqrt{f(1+m_0+2r)}}
+\]
+are within budget, and multiplying this cutoff by a positive factor
+tending to zero gives a negligible contribution.
+\end{corollary}
+\begin{proof}
+For the separating tuple for $z,a$, apply the effective spanning
+theorem to precisely these two systems with the original forbidden
+places. The common cutoff $X_2$ for all such pairs can be evaluated
+at the common upper bounds for their conductors. The explicit
+logarithmic cutoff in the continuation is bounded by an absolute
+constant times
+\[
+ \log(2s_0)+\log(2\mathcal Q)+fr^2\log(fr^2+2)
+       +r^2\log(2Q_S)+2fr\log(4fr R_S).
+\]
+Here $s_0=2$, $\log\mathcal Q=O(fr^2\log b)$,
+$\log Q_S=O(fm\log b)$, $\log R_S=O(m\log b)$, and
+$\log(fr^2+2)=O(\log b)$. Thus $\log X_2=O(fr^2m\log b)$.
+Multiplication by the common nonzero normalization of each Schur
+tuple preserves separation of this pair. Its two normalized
+eigenvalues have all conjugates bounded by $\exp(O(b\log X_2))$.
+These operators belong to the same transferable integral family.
+Consequently the cost per pair over $m$ lifts is
+$O(m^2 bfr^2\log b)=O(r^2fa\log b)$.
+
+For the stated numerical cutoff use the explicit defect proof in
+Section~2 of the period continuation. Its two rejected-label errors
+satisfy
+\[
+ E_i\le f(1+m_0+2r)b^{-10}+\exp(-c_{Q,d}x/\log b).
+\]
+Since $x/(\log b)^2\to\infty$, the exponential term is at most
+$b^{-12}$ eventually. The other errors there are $O(b^{-6})$
+in the moments and $O(b^{-8})$ from the fine level. Expanding
+$1-a_b^2/c_b$ in that proposition gives
+\[
+            h/D\ll b^{-5}\sqrt{f(1+m_0+2r)} .
+\]
+Insert this bound in
+$\sum_{P\in\mathcal C}h_Pa_P\le h\max_{P\in\mathcal C}a_P$,
+and use $D\le2n$.
+\end{proof}
+
+The packet-size estimate in the selected-subspace companion, in its
+paragraph on the sizes of fixed old-type and determinant packets, limits
+what a count alone can settle. Write $G$ for the old finite group.
+The total dimension in packets with $|P|\le |G|^{1/4}$ is
+$D\exp[-\Omega(fr^2\log b)]$. If $|P|>|G|^{1/4}$ and
+$a_P\le B<|G|^{1/4}$, its invisible fraction is at least
+$1-B/|G|^{1/4}$. The total dimension in all packets with $a_P\le B$
+is consequently at most
+\[
+ D\exp[-\Omega(fr^2\log b)]+
+           \frac{h}{1-B/|G|^{1/4}}.
+\]
+The displayed cutoff is far below $|G|^{1/4}$. Wholly visible packets
+of arbitrary size already have zero congruence image. Controlling the
+mixed packets with many visible systems requires further arithmetic
+information or a different estimate.
+
+\subsection{Averaging the axis depths over conjugate systems}
+
+In a packet $P$ with $s=|P|$ choose a finite list $\mathcal T_P$ of
+normalized transferable Schur tuples whose restrictions span $K^P$.
+For instance take all tuples below the explicit cutoff for the $s$
+systems in $P$. Choose one finite normal number field $K$ containing
+the eigenvalues for all these lists and all fixed data for the
+averaged comparison. For $z\in P$ let
+$R_z=(T(z))_{T\in\mathcal T_P}$. These rows are distinct.
+Let $\mathscr G_P$ be the subgroup of $\operatorname{Gal}(K/\mathbb Q)$
+preserving the unordered set of rows $\{R_z:z\in P\}$. It acts by
+permutations of $P$. Let $o_{P,z}$ be the cardinality of the orbit
+of $R_z$. This definition is applicable even when the periods
+used to decide visibility have no Galois equivariance.
+
+\begin{proposition}\label{prop:galois-axis}
+Suppose $|\sigma T(z)|\le e^{H_P}$ for every tuple in the list,
+every system in $P$, and every embedding. Put
+$J_P=H_P+\tfrac12\log s$. The contribution to the unsigned
+congruence image bound from any set of packets $\mathcal C$ is at most
+\[
+  2m\sum_{P\in\mathcal C}d_P sJ_P
+                 \max_{O\subset P}\frac{|I_P\cap O|}{|O|},
+\]
+where $O$ ranges over the row orbits. It is also at most
+\[
+  2m\sum_{P\in\mathcal C}d_P J_P
+                       \sum_{z\in I_P}\frac{s}{o_{P,z}} .
+\]
+With lists at the bounded cutoffs above, packets in which every invisible row has
+$s/o_{P,z}\le b^{5-\epsilon}$ contribute $o(nfa\log b)$
+for every fixed $\epsilon>0$, regardless of $s$. This includes every
+packet transitive on its rows. All quantities in the orbit test
+involve the fixed source and its visibility data.
+\end{proposition}
+\begin{proof}
+Use the order $B_P$ over $\mathcal O_K$ generated by the tuples
+$(T(z))_{z\in P}$, and by $1$. For a finite place $v$ let
+$c_{z,v}$ be the full-axis depth of its completed order, and put
+$C_z=\sum_vw_vq_vc_{z,v}$. Completion or a further local splitting
+extension preserves the corresponding log-normalized depths by
+flat base change. The previous packet lattice argument gives
+$t_{j,P,v}\le\sum_{z\in I_P} c_{z,v}$ on one multiplicity copy.
+
+For $\sigma\in\mathscr G_P$ let $\pi_\sigma$ act on $P$ by
+$R_{\pi_\sigma z}=\sigma R_z$. The semilinear map with coordinates
+$a_z\mapsto\sigma(a_z)$ at $\pi_\sigma z$ sends the order at
+$v$ to the order at $\sigma v$. It fixes every generating tuple
+in these transported coordinates. Therefore
+$c_{z,v}=c_{\pi_\sigma z,\sigma v}$ with the valuations normalized
+on $K$ itself. Local degrees and $q_v$ are preserved. Thus $C_z$
+is constant on each orbit.
+
+Write $\delta_{P,v}$ for the index length of the local order in
+the full product of valuation rings. The axis conductor--index
+inequality of the period continuation gives
+$\sum_{z\in P}c_{z,v}\le2\delta_{P,v}$. Take $s$ linearly independent
+generating tuples from the spanning list and form their $s$ by $s$
+matrix $M$. The order contains the lattice generated by these columns,
+so $\delta_{P,v}\le v_\pi(\det M)$. The determinant is a fixed nonzero
+algebraic integer and every conjugate is at most
+$s^{s/2}e^{sH_P}$ by Hadamard's inequality. The product formula gives
+$\sum_{z\in P}C_z\le2sJ_P$. Since its summands are nonnegative
+and constant on each orbit, summing them on $I_P$ gives the first
+bound and individually $C_z\le 2sJ_P/o_{P,z}$ gives the second.
+Multiply by $m d_P$ and sum over packets. The uniform choice
+$J_P=O(bx^{30})$ is available by the period continuation and
+$\log s\le 2x^{30}$. Using $h\le Db^{-5+o(1)}$ proves the assertion
+at the stated orbit-index cutoff.
+\end{proof}
+
+For a transitive packet the first bound is $2m h_PJ_P$, with
+the same saving as if its averaged axes were all equally expensive.
+The argument establishes no transitivity or lower bound for
+$o_{P,z}$ in the actual large mixed packets.
+
+\section{The characteristic polynomial on a mixed packet}
+\label{sec:diagonal}
+Fix an arrow $j$ and a packet $P$ with $s=|P|$ systems and old type
+of dimension $d_P$. In Proposition~\ref{prop:mult} the untwisted averaged
+return is the identity on the old type tensored with an $s$ by $s$
+matrix $C$. Label its multiplicity coordinates by the systems. Changing
+a basis in each multiplicity line amounts to diagonal conjugation and
+preserves every principal minor. Set
+\[
+ c_i=C_{ii},\qquad m_J=\det C_{J,J},\qquad
+ D_J=\frac{m_J}{\prod_{i\in J}c_i},\qquad D_\varnothing=m_\varnothing=1 .
+\]
+These numbers are fixed before the local twists are chosen.
+Indeed, $m_J^{d_P}$ is the determinant of the compression of the
+averaged return to the systems in $J$. In the untwisted image their
+spherical summands are orthogonal, and this compression is positive
+definite. Schur's lemma identifies its determinant with the indicated
+power. Its ambient algebraic realization and conjugate bound, as in
+Section~\ref{sec:packets}, give $m_J>0$ at the given embedding and
+$|\sigma m_J|\le e^{|J|\tau_j}$ at every embedding.
+Thus all $m_J$ are algebraic, even if the chosen bases on the individual
+multiplicity lines have no specified number-field model. Enlarge the fixed
+coefficient field to contain them.
+
+Write $s_0=H'H_G$. At an allowed local twist the actual multiplicity
+return is $T=\operatorname{diag}(s_0\lambda_j(i)\mu_{j,\xi_v}(i))C$.
+Its characteristic polynomial is integral by Proposition~\ref{prop:mult}.
+Put $X_i=s_0\lambda_j(i)\mu_{j,\xi_v}(i)c_i$ and $X_J=\prod_{i\in J}X_i$.
+Expansion by principal minors gives
+\begin{equation}\label{eq:forms}
+ \det(ZI-T)=Z^s+\sum_{k=1}^s(-1)^k F_k(X)Z^{s-k},\qquad
+ F_k(X)=\sum_{|J|=k}D_JX_J .
+\end{equation}
+In particular $F_1=\sum_i X_i$, and each $F_k(X)$ lies in the valuation ring.
+The next calculation extracts exactly the bound for a selected product
+that these integral coefficients imply over an algebraic closure.
+
+\subsection{A two-system calculation}
+When $P$ contains one visible system and one invisible system, order
+them in that order. Write $\Delta=\det C/(c_1c_2)$. The trace and
+determinant of $T$ are
+\[
+ t_1=X_1+X_2,\qquad t_2=\Delta X_1X_2 .
+\]
+If $v(X_1)<0$, trace integrality forces $v(X_2)=v(X_1)$. Hence
+$2v(X_1)=v(t_2)-v(\Delta)$. At the prescribed twist this gives
+\begin{equation}\label{eq:two}
+ [-v(X_1)]_+\le \tfrac12[v(\Delta)-v(t_2)]_+
+                    \le \tfrac12[v(\Delta)]_+ .
+\end{equation}
+For the second bound, equality is attainable over a finite extension
+when $v(\Delta)>0$. Choose $X_2=-X_1$ with $v(X_1)=-v(\Delta)/2$.
+The trace vanishes and the determinant is a unit.
+When $v(\Delta)\le0$, trace and determinant already imply $X_1$ is
+integral. These statements concern the information in the characteristic
+polynomial. The prescribed twist can give a smaller loss.
+
+For example, fix an odd prime $p$, take $M=1+p^{2k}$ with $k\ge1$,
+and use the rational positive matrix with diagonal entries $1$ and
+off-diagonal entries $1/M$. Here $v_p(\Delta)=2k$ and the two real
+eigenvalues are $1\pm 1/M$. The positive rational choices
+$X_1=p^{-k}$ and $X_2=1-p^{-k}$ give trace $1$ and unit determinant
+over $\mathbb Z_p$. The selected pole of this local example is $k$ even though the untwisted matrix
+approaches the identity in the real norm. Uniform archimedean norm
+bounds alone therefore allow arbitrary losses at one finite prime.
+
+\subsection{A fixed polynomial for the visible product}
+Let $K$ be a number field containing the normalized principal minors.
+In the next proposition the symbols $X_i$ are indeterminates. For
+$A\subseteq P$ let $Q_A(Y,\mathbf t)$ be the characteristic polynomial of
+multiplication by $X_A$ in $K[X_1,\ldots,X_s]$ regarded as a module
+over $K[t_1,\ldots,t_s]$ via $t_k=F_k(X)$. The diagonal inverse
+eigenvalue problem with nonzero principal minors was studied by
+Friedland~\cite{friedland}. We give the algebra and the finite valuation
+argument needed for the selected product.
+
+\begin{proposition}\label{prop:inverse}
+This module is free of rank $N=s!$. Write
+$Q_A=Y^N+\sum_{i=1}^N a_i(\mathbf t)Y^{N-i}$.
+At a finite place $v$, with its valuation extended to an algebraic
+closure, let $v_{\rm G}(a)$ be the smallest valuation of a nonzero
+coefficient of $a$ and $v_{\rm G}(0)=+\infty$. Then
+\begin{equation}\label{eq:local-pole}
+ B_v(A)=\max\!\left(0,\max_{1\le i\le N}
+             \frac{-v_{\rm G}(a_i)}{i}\right)
+\end{equation}
+is the maximum of $[-v(X_A)]_+$ over geometric points with all
+$X_i\ne0$ and all $F_k(X)$ integral. If every $D_J$ is a $v$-unit
+then $B_v(A)=0$. In particular the bound has finite support for
+each fixed packet and arrow.
+\end{proposition}
+\begin{proof}
+Over an algebraic closure, a nonzero point with support $J$ has
+$F_{|J|}(X)=D_JX_J\ne0$. Thus the homogeneous forms have only the
+origin as a common zero. They form a homogeneous system of parameters
+in a polynomial ring, hence a regular sequence. Its zero-dimensional
+quotient has Hilbert series
+$\prod_{k=1}^s(1+u+\cdots+u^{k-1})$. Lift a homogeneous basis of
+the quotient. Induction on degree shows these lifts generate the ring
+as a module over $K[F_1,\ldots,F_s]$. Finiteness and dimension give
+algebraic independence of the $F_k$. Comparing the Hilbert series of
+the free module on the lifts with $1/(1-u)^s$ proves freeness and
+the rank formula.
+
+For any integral specialization $\mathbf t$, one has
+$v(a_i(\mathbf t))\ge v_{\rm G}(a_i)$. A root of the specialized
+monic polynomial with valuation less than $-B_v(A)$ would make the
+leading term uniquely smallest in valuation. Cayley--Hamilton gives
+the upper bound for $X_A$. For sharpness choose integral parameters
+whose residues avoid the zero sets of the reductions of all nonzero
+$a_i$, each divided by a coefficient of smallest valuation. Also
+require $t_s$ to be a unit. This is possible over a finite residue
+extension since there are finitely many nonzero polynomials and the
+algebraic closure of the residue field is infinite. Then every
+nonzero $a_i(\mathbf t)$ has valuation $v_{\rm G}(a_i)$.
+
+For a monic polynomial with nonzero constant coefficient, the
+smallest root valuation is $\min_i v(a_i(\mathbf t))/i$.
+Indeed, if exactly $k$ roots have smallest valuation $u$, the product
+of those $k$ roots is the unique term of valuation $ku$ in their
+$k$th elementary symmetric function, and all the other coefficient
+ratios are at least $u$. In the finite fibre algebra the roots of the
+multiplication polynomial are the values of $X_A$ at its geometric
+points, repeated with their local lengths. This follows by triangularizing
+multiplication on each local Artinian factor modulo successive powers
+of its maximal ideal. Since $F_s=D_PX_P=t_s\ne0$, all coordinates
+are nonzero. This proves sharpness, including the case $B_v(A)=0$.
+
+Finally, if $D_J$ are all units and $J$ is the nonempty set of
+coordinates of negative valuation, $D_J X_J$ is the unique term of
+smallest valuation in $F_{|J|}(X)$. It has negative valuation, contrary
+to integrality. Thus every $X_i$ is integral at such a place.
+\end{proof}
+
+\subsection{Three systems and two visible coordinates}
+\label{sec:three-eliminant}
+
+Suppose the first of three systems is omitted and the other two are visible.
+Write $x,y,z$ for their respective diagonal variables, normalized so that the
+one-by-one principal minors are one. Put $A=D_{23}$, $B=D_{12}$,
+$C=D_{13}$ and $D=D_{123}$ for the normalized principal minors.
+All four constants are nonzero. The three integral characteristic parameters
+and the tested monomial are
+\[
+ t_1=x+y+z,\qquad t_2=Ayz+Bxy+Cxz,\qquad t_3=Dxyz,\qquad q=yz.
+\]
+Set $r=t_3/D$, and for a constant $E$ define
+\[
+ H_E(Y)=Y^2(t_2-AY)-Er(t_1Y-r).
+\]
+\begin{proposition}\label{prop:three-eliminant}
+The characteristic polynomial of multiplication by $q$ in the universal
+rank-six algebra over $K[t_1,t_2,t_3]$ is
+\[
+ P(Y)=A^{-2}\bigl(H_B(Y)H_C(Y)+(B-C)^2r^2Y^3\bigr).
+\]
+In particular it is monic of degree six. When $D_{12}=D_{13}$ it equals
+$(-H_B(Y)/A)^2$.
+\end{proposition}
+\begin{proof}
+Over $K(t_1,t_2,t_3)$ one has $q,r\ne0$. Set
+$U=y+z=t_1-r/q$ and $L=By+Cz=(t_2-Aq)q/r$.
+Then $(L-BU)(L-CU)=-(B-C)^2q$.
+Multiplying by $(rq)^2$ gives $P(q)=0$.
+If $B\ne C$, $y=(L-CU)/(B-C)$, $z=(BU-L)/(B-C)$ and $x=r/q$.
+The constant term $BC r^4/A^2$ is nonzero, so $q^{-1}$ is a polynomial
+in $q$ over the generic parameter field. Consequently $q$ alone generates
+the generic algebra. Its dimension is six, forcing the monic annihilating
+polynomial $P$ to be the multiplication characteristic polynomial.
+If $B=C$, define the monic cubic $H=-H_B/A$. The generic algebra is
+generated by $q$ and $y$, and satisfies $H(q)=0$ and
+$y^2-(t_1-r/q)y+q=0$. The constant coefficient of $H$ is nonzero, so
+$q$ is a unit in $K(t_1,t_2,t_3)[q]/(H)$. The displayed monic quadratic
+gives a free rank-two algebra over this cubic algebra. Its surjection
+onto the generic algebra is an isomorphism by dimension. Multiplication
+by $q$ thus has characteristic polynomial $H^2$. The coefficients of
+the universal multiplication characteristic polynomial lie in the
+parameter ring, so the generic identities specialize also at $t_3=0$.
+\end{proof}
+
+For a finite place let $v$ be its uniformizer valuation, let $v(0)=+\infty$,
+and let $g_i$ be the Gauss valuation of the coefficient of $Y^{6-i}$ in
+$P$. In each of the following lists the minimum is taken over distinct
+parameter monomials after collecting like terms.
+\[
+\begin{aligned}
+ g_1&=v(2/A),\qquad
+ g_2=\min\{v(1/A^2),\ v((B+C)/(AD))\},\\
+ g_3&=\min\{v(((B-C)^2-A(B+C))/(A^2D^2)),\ v((B+C)/(A^2D))\},\\
+ g_4&=\min\{v((B+C)/(A^2D^2)),\ v(BC/(A^2D^2))\},\\
+ g_5&=v(2BC/(A^2D^3)),\qquad g_6=v(BC/(A^2D^4)).
+\end{aligned}
+\]
+The sharp nonnegative pole exponent allowed by the three integral
+parameters is the largest of zero and the six numbers $-g_i/i$. In particular
+when all four principal minors are units this exponent vanishes,
+including at residue characteristics two and three. In a packet
+with old multiplicity $d$, the visible determinant monomial is $q^d$
+and the exponent is multiplied by $d$. On one multiplicity copy the actual compressed determinant is $D_{23}q$. The product of the two diagonal multipliers of $C$ is $q/(c_2c_3)$.
+
+\subsection{An estimate from the ordered valuations}
+For $1\le k\le s$ denote the largest and smallest $v(D_J)$ with
+$|J|=k$ by $M_k$ and $m_k$, and set $e_k=M_k-m_k$. Define
+\[
+ U(C)=\max_{1\le k\le s}
+ \left\{\frac{M_k}{k}+\sum_{\ell<k}
+                   \left(1-\frac{\ell}{k}\right)e_\ell\right\}.
+\]
+Then $v(X_i)\ge-U(C)$ for every $i$. Indeed, sort the valuations as
+$u_1\le\cdots\le u_s$. Choose the first $k<s$ with
+$u_{k+1}-u_k>e_k$, taking $k=s$ if no such index exists. In $F_k$
+the product of the first $k$ coordinates is the unique term of
+lowest valuation after inserting the principal-minor coefficients.
+For $k=s$ it is the only term. Integrality gives
+$\sum_{i\le k}u_i\ge-M_k$, while the earlier gaps give
+$\sum_{i\le k}u_i\le k u_1+\sum_{\ell<k}(k-\ell)e_\ell$. This proves
+the claim. In particular $[-v(D_AX_A)]_+\le[|A|U(C)-v(D_A)]_+$.
+
+If just one system $i$ is invisible, there is also the bound
+$[-v(\det S_{j,P})]_+\le U(C^{-\mathsf t})$, without the multiplier
+$|A|$. The transpose of the adjugate of $T$ has integral characteristic
+coefficients, because its eigenvalues are the products of all but one
+of the eigenvalues of $T$. Over the fraction field it equals
+$(\det T)\operatorname{diag}((s_0\lambda_j\mu_j)^{-1})C^{-\mathsf t}$,
+and its $i$th diagonal entry is precisely the desired cofactor.
+The preceding single-coordinate bound applies to it. By Jacobi's
+complementary minor identity the data for this calculation are
+\[
+ D_J(C^{-\mathsf t})=
+ \frac{m_{P\setminus J}\,m_P^{|J|-1}}{\prod_{i\in J}m_{P\setminus\{i\}}}.
+\]
+This estimate needs only valuations of fixed principal minors.
+
+\subsection{Intersecting the two finite bounds}
+For $A=A_P$ let
+\[
+ \mathcal B_{j,P,v}=
+ \max\!\left(0,\max_{1\le i\le s!}
+         \frac{-v_{\rm G}(a_i)}{i}-v(D_A)\right),\qquad
+ J_{P,v}=\sum_{z\in I_P,\,a\in A_P}v(\mathfrak d_{za}).
+\]
+Here the coefficients $a_i$ belong to $Q_A$ for this fixed arrow and
+packet, and $v(\mathfrak d)$ is the minimum valuation of its generators
+in the chosen local extension. Multiplication by $D_A$ scales the $i$th
+coefficient of the monic multiplication polynomial by $D_A^i$.
+Consequently $\mathcal B_{j,P,v}$ is the sharp bound of
+Proposition~\ref{prop:inverse} for the product $D_AX_A$.
+This scaling matters when $A$ contains more than one system.
+For wholly visible packets $D_AX_A=t_s$ and for wholly invisible
+packets $D_AX_A=1$. Both have zero exponent.
+
+\begin{theorem}\label{thm:combined}
+Let $S_{j,P}=p_{A_P}T|_{V_{A_P}^{\rm mult}}$, where $V_{A_P}^{\rm mult}$ is the span of the visible multiplicity lines. Use the
+valuation of Proposition~\ref{prop:inverse}. At each prescribed twist,
+\[
+ [-v(\det S_{j,P})]_+
+    \le \min\{J_{P,v},\mathcal B_{j,P,v}\}.
+\]
+Fix $\epsilon>0$. A sufficient estimate for the selected determinant
+on the full visible space is
+\begin{equation}\label{eq:remaining-large}
+ \sum_{p,v\mid p}w_v q_v
+ \sum_{j=1}^m \ \sum_{\substack{P\ {\rm mixed}\\ |A_P|>b^{5-\epsilon}}}
+  d_P\min\{J_{P,v},\mathcal B_{j,P,v}\}
+                 =O(nfa\log b).
+\end{equation}
+Packets meeting the orbit condition of Proposition~\ref{prop:galois-axis} can also be omitted. Every remaining term is determined by the fixed visibility data, source Schur tuples, and untwisted averaged auxiliary comparisons.
+\end{theorem}
+\begin{proof}
+The identity $\det S_{j,P}=D_{A_P}X_{A_P}$ gives the characteristic
+polynomial bound. On the same multiplicity lattice
+$-v(\det S_{j,P})=t_{j,P,v}-u_{j,P,v}$ by Proposition~\ref{prop:image}.
+The congruence-ideal calculation of Section~\ref{sec:small-mixed-packets}
+bounds $t_{j,P,v}$ by $J_{P,v}$. Both inequalities use the same
+compressed determinant and can therefore be combined at each place.
+
+Put $G=\prod_{j,P}m_{A_P}^{d_P}$ with the principal minors taken at
+their respective arrows. This is one fixed positive algebraic number.
+Writing $\lambda=\prod_j\lambda_j$ and $\mu=\prod_j\mu_{j,\xi_v}$ gives
+\[
+ -v(\det(\mu|_W))
+ = v(\det(\lambda|_W))+mnv(s_0)+v(G)
+            -\sum_{j,P}d_P v(\det S_{j,P}).
+\]
+The signed sum of $v(G)$ costs at most $n\sum_j\tau_j$ by the
+product formula. Coordinatewise integrality of the omitted clearer gives $v(\det(\lambda|_W))\le v(\det\lambda)$, within the Ribet determinant allowance. The second term costs $mn\log s_0$. Pure packets incur zero positive loss.
+Proposition~\ref{prop:small-mixed-packets} pays for all mixed packets
+below the cutoff. Proposition~\ref{prop:galois-axis} separately pays for the indicated row orbits. The stated estimate therefore suffices in the
+averaged terminal comparison, with the original wedge in $\det W$.
+All positive excess bounds have finite support for each datum.
+\end{proof}
+
+In particular an arithmetic estimate at a place can be dispensed with
+if either every cross-pair ideal there has valuation zero or all
+normalized principal minors at that arrow and packet are units.
+One can also restrict the outer sum in \eqref{eq:remaining-large} to a
+finite set containing the exceptional primes of Corollary 12.11 of
+\cite{companion} and those under the zeros and poles of $G$. Outside
+this set the integral order realization of $\lambda\mu$ gives the
+bound directly, as in Proposition~\ref{prop:slopes}. The sizes and
+overlap of the two sets of bad primes as the data vary are still unknown.
+
+\paragraph{Exact overlap for two systems.}
+For one visible and one invisible system let $\delta=v(\mathfrak d_{12})$.
+In that case $D_A=1$, and the common bound becomes
+\[
+ \min\{\delta,\tfrac12[v(\Delta)]_+\}.
+\]
+Over a fixed coefficient field $K$ its weighted logarithmic sum for
+one multiplicity copy and one arrow is
+\[
+ \frac1{2[K:\mathbb Q]}\log N_{K/\mathbb Q}
+       \bigl(\mathfrak d_{12}^{\,2}+(\Delta)_+\bigr).
+\]
+Here $(\Delta)_+=\prod_{\mathfrak p}\mathfrak p^{[v_{\mathfrak p}(\Delta)]_+}$
+is the numerator ideal of the fixed ratio. The valuation of a sum
+of ideals is the smaller of the two valuations.
+
+This local bound is sharp even if one requires a common stable
+lattice for the return and the order generated by the Schur tuples,
+and allows the diagonal variables to vary over finite extensions.
+Indeed this two-coordinate order, including valuation-ring scalars,
+is $R\mathbf1+R P_0$ with $P_0=u e_1$, $v(u)=\delta$. Subtracting
+the second coordinate of each generator gives its difference times
+$e_1$. Products of tuples introduce no smaller difference. If the
+displayed minimum is $k>0$, choose $X_1=-X_2$ of valuation $-k$
+after a finite extension. Then $\tr T$, $\det T$, and
+$\tr(P_0 T)=uX_1$ are integral. The polarized two-by-two
+Cayley--Hamilton identity gives
+\[
+ TP_0+P_0T=(\tr T)P_0+(\tr P_0)T+
+          \big(\tr(TP_0)-(\tr T)(\tr P_0)\big)I .
+\]
+Together with Cayley--Hamilton for $T$ and $P_0$, it reduces every
+word to the $R$-span of $I,P_0,T,P_0T$ by moving $P_0$ to the left
+and reducing powers. This finite algebra applied to any full lattice
+produces a common stable lattice. For $k=0$, sufficiently divisible
+nonzero diagonal entries give a stable example with zero pole.
+This sharpness statement varies the lattice and the diagonal variables.
+The arithmetic twists in the exposition prescribe both.
+
+\paragraph{Invariant subspaces within a large packet.}
+There is a refinement when the untwisted multiplicity matrix is sparse.
+For each $j,P$, join $i$ and $k$ precisely if $D_{\{i,k\}}\ne1$.
+In an orthonormal basis of the untwisted spherical lines,
+\[
+  1-D_{\{i,k\}}=\frac{|C_{ik}|^2}{c_i c_k}.
+\]
+In other line bases the numerator is $C_{ik}C_{ki}$.
+Thus the connected components $S$ give a block decomposition of $C$,
+defined by the fixed algebraic two-by-two principal minors.
+Each $S$ is preserved by the prescribed return at every place,
+since its left multiplier is diagonal. The normalized Schur tuples
+preserve it as well. Intersecting the multiplicity lattice with the
+block gives a full lattice there stable under both actions. The
+compressed determinant on $A_P$ is the product of those on $A_P\cap S$.
+Consequently the proof of Theorem~\ref{thm:combined} applies to these
+blocks, with no factor clearing their projectors. In
+\eqref{eq:remaining-large} it suffices to sum over mixed blocks with
+$|A_P\cap S|>b^{5-\epsilon}$ and use the two bounds internal to each
+such block. Indeed, for every $j$ the total invisible dimension of
+all its blocks is $h$. This pays for all the smaller blocks as before.
+The polynomial degree for a block is $|S|!$. Deciding whether these
+source-specific matrices split, and estimating the exceptional primes
+in the remaining large blocks, requires further arithmetic input.
+
+\section{A single exterior insertion on the gluing tuples}
+\label{sec:one-carrier-insertion}
+
+Fix an auxiliary arrow and suppress its index $j$. Write $Z_\xi$ for its true image and $\mathcal H$ for its common tuple space. In the notation of Theorem 8.3, Lemma 9.2, Proposition 9.3, and Lemma 10.22 of the selected-subspace companion, put $D_0=u^\circ J_j$, $H^\circ=D_0 V$, and $I^\circ=D_0 U$. The two images $D_0W$ and $I^\circ$ need not be orthogonal. Write $S_\xi=\operatorname{im}e_{0,\xi}\cap\ker H_w(X_{*,\xi})$ and $A_\xi=P_{S_\xi}G_\xi$. The common adjoint identity and Corollary 21.41 of the exposition give
+\[
+ A_\xi H^\circ=Z_\xi,\quad
+ A_\xi^*|_{Z_\xi}=G_\xi^*|_{Z_\xi},\quad
+ c_\xi G_\xi^*u_\xi J_j=D_0 .
+\]
+The ambient maps $A_\xi$ are algebraic, even when $H^\circ$ has no specified number-field model.
+
+\begin{proposition}
+There is an algebraic subspace $B\subseteq\mathcal H$ with an orthogonal decomposition $B=I^\circ\oplus B_0$ and $B_0\perp H^\circ$. For $k=\dim B$ take any nonzero algebraic $\eta\in\bigwedge^k B$. Define
+\[
+ K=(\eta\wedge -)^*(\eta\wedge -)
+       \quad\hbox{on }\bigwedge^n\mathcal H.
+\]
+This algebraic positive operator preserves $\bigwedge^nH^\circ$. The pullback
+\[
+               (\bigwedge^n D_0)^*K(\bigwedge^n D_0)
+\]
+is positive with image $\det W$ and rank one.
+\end{proposition}
+
+\begin{proof}
+On the full untwisted target let $E_I$ project orthogonally onto all ambient spherical systems with the labels of invisible true systems. Theorem 24.8 of the exposition identifies the lifted polynomials. Lemma 9.4 and the proof of Theorem 9.5 of the companion recover the original source labels by division by the known tail and recovery at omitted places. Thus no visible true system is selected. The ambient commuting normal Hecke matrices are algebraic. Simultaneous algebraic spectral interpolation gives $E_I$. It commutes with $P_{S_1}$ and preserves both $Z_1$ and $S_1\cap Z_1^\perp$. Take $B=A_1^*(E_I S_1)$. On $E_I Z_1$ the common adjoint gives image $I^\circ$; on the complementary false part the image is perpendicular to $H^\circ$ because $A_1H^\circ\subseteq Z_1$. This proves the decomposition and algebraicity.
+
+An orthonormal basis adapted to $B$ gives $K=\|\eta\|^2\bigwedge^nP_{B^\perp}$. The projection preserves $H^\circ$ and its restriction there has kernel $I^\circ$ and rank $n$. Consequently $P_{B^\perp}D_0$ has kernel $U$ and restricts to an isomorphism from $W$ onto its image. Taking its top exterior Gram operator gives the last assertion. If $U=0$ one can take $B=0$ and $\eta=1$.
+\end{proof}
+
+At every archimedean embedding let $b_\sigma=\log\|\sigma K\|_{\rm op}$ in the prescribed tuple metric. At a coefficient place $v$, put $b_v=\log\|K\|_v$ on the full exterior tuple lattice in its prescribed gauge. These bounds allow either sign. The number field contains the algebraic insertion, its fixed untwisted trace and the common height witness. Use local degrees divided by the global degree, the normalization of companion Proposition 12.1. If several extensions of a place are used, take the corresponding weighted sum, or a common upper bound for them. Write $H_j(K)=\sum_{v\mid\infty}w_v b_v+\sum_{v\nmid\infty}w_v b_v$, with $b_v=b_\sigma$ at an archimedean place, using the average of the two embeddings of a complex place if needed. Equivalently take the archimedean sum over all embeddings with weight $1/[K_0:\mathbb Q]$ for a coefficient field $K_0$. The local allowances must be absolutely summable and the bound uniform over the witnesses in that proposition. Fixed algebraic tuple data with their standard lattice models have only finitely many non-unit gauges. The product formula makes the displayed sum invariant under multiplication of $K$ by a nonzero algebraic scalar when its actual operator norms are used.
+
+\begin{proposition}
+If fixed choices as above satisfy $\sum_j H_j(K_j)=O(nfa\log b)$, the selected determinant comparison follows.
+\end{proposition}
+
+\begin{proof}
+Write $t=g_*h_j^2$. On the true exterior image form the modified return
+\[
+ T_\xi^{K}=t^n\bigwedge^n(P_{Z_\xi}G_\xi)\,K\,
+                   \bigwedge^n(G_\xi^*|_{Z_\xi}).
+\]
+Put $L_\xi^{(n)}=\bigwedge^n(u_\xi J_j)$, and denote conjugation by this isomorphism by a tilde on the resulting source operator. The common adjoint gives the exact identity
+\[
+ (L_\xi^{(n)})^*T_\xi^K L_\xi^{(n)}
+ =t^n |c_\xi|^{-2n}(\bigwedge^n D_0)^* K(\bigwedge^n D_0).
+\]
+The source operator $\widetilde T_\xi^K$ is obtained from this pullback by left multiplication by the inverse of $(L_\xi^{(n)})^*L_\xi^{(n)}=\bigwedge^n(A_jc_QR_{j,\xi})$. The spherical Gram factors preserve $W$ and $U$. As in Theorem 8.3 of the companion, division by the untwisted Gram therefore gives
+\[
+ \widetilde T_\xi^K=(\bigwedge^n\mu_{j,\xi})\widetilde T_1^K.
+\]
+It acts by $\det(\mu_{j,\xi}|_W)G_j^K$ on $\det W$ and vanishes on its orthogonal complement, where $G_j^K=\operatorname{tr}T_1^K>0$.
+
+The fixed scalar $G_j^K$ is the nonzero eigenvalue of the restriction to the true image, and hence an eigenvalue of the algebraic ambient operator $t^n(\bigwedge^n A_1)K(\bigwedge^n A_1^*)$. Indeed $K$ preserves the true carrier exterior space and $A_1$ maps that carrier to the true image. Theorem 21.26 and Lemma 21.27 of the exposition, with the rational Gram adjoint formula in the proof of Theorem 21.26, give
+\[
+ \log|\sigma G_j^K|\le n\tau_j+b_\sigma,\qquad \tau_j=O(fmb\log b).
+\]
+For the local estimate write $N=H^\circ\cap\Lambda_{\mathcal H}$ and $L=Z_\xi\cap\Lambda_\xi$ at the chosen embedding. Lemmas 10.21 and 10.22 of the companion and Lemma 21.21 of the exposition give $g_*h_jG_\xi^*:L\to N$. By Lemma 21.21 and Corollary 21.41 of the exposition, $G_\xi N$ is integral and orthogonal to all false lifts at every relevant split place. The denominator assertion in Section 25.3 of the exposition (Theorem 25.7) therefore gives that $\lambda_jP_{Z_\xi}G_\xi:N\to L$ is integral. Saturation implies $(\bigwedge^nH^\circ)\cap(\bigwedge^n\Lambda_{\mathcal H})=\bigwedge^nN$. The two exterior integral maps, with the remaining integer $h_j^n$, give
+\[
+ \log\bigl|\det(\lambda_j|_W)\det(\mu_{j,\xi}|_W)G_j^K\bigr|_v
+ \le b_v
+\]
+by taking the trace. Summing over arrows and finite places, the fixed traces are paid by the product formula and their archimedean bounds. The clearer determinants on $W$ cost at most their full Ribet determinant allowance, since their coordinates on $U$ are integral. The original terminal exterior columns span $\det W$. Proposition 12.1 of the companion gives the asserted comparison with additional allowance $\sum_jH_j(K_j)$.
+\end{proof}
+
+The size in this criterion is intrinsic to the exterior insertion. In archimedean rational Gram coordinates, $c$ denoting complex conjugation and $\sigma^\#=c\sigma c$,
+\[
+ \|\sigma K\|_{\rm op}\le
+ \|\sigma\eta\|\,\|\sigma^\#\eta\|.
+\]
+Exterior multiplication by a decomposable vector has norm its exterior norm, and the conjugate adjoint is computed at $\sigma^\#$. In tuple coordinates the contraction by $\eta^\flat$ uses minors of the prescribed Gram matrix, with their actual finite valuations. Thus $\|K\|_v\le\|\eta\|_v\|\eta^\flat\|_v$ for the corresponding primal and dual exterior gauges. The degree $n$ incurs no exponent on these two factors. The construction gives an algebraic separator for each fixed arrow. A uniform bound for its adelic height, or for a smaller separator satisfying the same decomposition, remains to be proved.
+
 \begin{thebibliography}{9}
 \bibitem{exposition} Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions: a detailed exposition}, 666-page draft, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/0a1458c72049c7d395bdf3f18841fc6af0ffffc2/dirichlet_grh_exposition.pdf}{revision \texttt{0a1458c}}, 6 December 2026.
 \bibitem{companion} \emph{Exterior powers on selected theta columns}, 99-page companion, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{revision \texttt{a1a3de85}}, 5 December 2026. Sections 10 and 12--17.
 \bibitem{continuation} \emph{Hecke saturation and the remaining period-support condition}, 23-page continuation, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/2c079b1c9cc6aa624d88da2c50d25c4a0e99b394/research/period-rank-continuation.pdf}{revision \texttt{2c079b1}}, 6 December 2026.
 \bibitem{ars} A. Agashe, K. Ribet and W. Stein, \emph{The modular degree, congruence primes, and multiplicity one}, \href{https://wstein.org/papers/ars-congruence/current.pdf}{author's manuscript}, Definition 4.10.
+\bibitem{friedland} S. Friedland, \emph{On inverse multiplicative eigenvalue problems for matrices}, Linear Algebra Appl. \textbf{12} (1975), 127--137. \href{https://doi.org/10.1016/0024-3795(75)90061-0}{doi:10.1016/0024-3795(75)90061-0}.
 \end{thebibliography}
 \end{document}

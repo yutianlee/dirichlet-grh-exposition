@@ -21,11 +21,15 @@ The discussion after Theorem 7.4 identifies possible routes to a shorter determi
 
 ### Congruence modules for the visible period space
 
-[Research note (PDF, 10 pages)](research/visible-support-congruences.pdf) · [LaTeX source](research/visible-support-congruences.tex) · [Local image-length calculator](research/visible-congruence-image.py)
+[Research note (PDF, 22 pages)](research/visible-support-congruences.pdf) · [LaTeX source](research/visible-support-congruences.tex) · [Local image-length calculator](research/visible-congruence-image.py)
 
 The completed visible basis spans a single determinant line. Theorem 3.2 computes the extra finite allowance from the image of each cleared auxiliary return in the congruence module joining the visible and invisible lattices. The computation uses a matrix with one row per omitted dimension. It retains the valuation credit from the Ribet determinant on the invisible summands. Proposition 3.3 averages the auxiliary comparison within each packet of fixed old type and determinant. One matrix on the multiplicity space suffices, now with one row per invisible system in that packet.
 
 Proposition 4.1 gives a separate criterion in terms of the mean valuation of the normalized critical-value ratios on the invisible systems. Corollary 4.2 gives a sufficient higher-moment estimate. A finite count of the systems above each valuation threshold computes the centered mean exactly. The uniform estimate across the actual family remains open. Section 5 constructs a split order where a single invisible system produces a large denominator for every supported exterior component of half rank or more, and quantifies the support needed for a full Schur spanning family on large packets.
+
+Proposition 6.1 (p. 12) pays for every mixed packet with at most $b^{5-\epsilon}$ visible systems, for any fixed $\epsilon>0$, while retaining the full visible rank. The proof separates an invisible system from each visible neighbour by a bounded, integrally transferable Schur Hecke coefficient. Corollary 6.2 sharpens the height per pair using Rankin–Selberg on those two systems. Proposition 6.3 also covers arbitrarily large packets when the invisible systems have sufficiently large Galois orbits of Hecke eigenvalue rows. The proof sums valuations over places before using the row symmetry.
+
+Theorem 7.3 (p. 18) bounds the same compressed determinant in two ways. The first uses the ideals of differences between visible and invisible Hecke eigenvalues. The second uses the characteristic polynomial of the actual twisted integral return and the principal minors of its fixed untwisted multiplicity matrix. Their minimum can be taken prime by prime. For one visible and one invisible system it is the smaller of the Hecke congruence depth and half the positive valuation of the determinant divided by the two diagonal entries. The note proves sharpness for the local common-lattice problem and gives the degree-six calculation for three systems. A uniform estimate on the remaining large mixed blocks is open. Section 8 gives an alternative sufficient bound on the height of a fixed exterior operator in the gluing construction.
 
 ### 6 December: the height of Hecke completion
 
