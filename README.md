@@ -19,6 +19,14 @@ The 3 December revision adds Lemma 3.3 and Corollary 3.4 (pp. 12–13), adapting
 
 The discussion after Theorem 7.4 identifies possible routes to a shorter determinant argument. The companion constructs the relative pairing on the terminal theta image and gives sufficient conditions involving source Hecke congruences or projection onto a sign of an old-level involution. The new continuation fills every spherical component on which the period is nonzero by bounded, integral Hecke operations. Nonvanishing on every component would therefore supply a full short basis. An arithmetic estimate for removing invisible components would also suffice. These remaining assertions are open in the notes. The exposition's proof of Theorem 7.4 uses the completed determinant.
 
+### Congruence modules for the visible period space
+
+[Research note (PDF, 10 pages)](research/visible-support-congruences.pdf) · [LaTeX source](research/visible-support-congruences.tex) · [Local image-length calculator](research/visible-congruence-image.py)
+
+The completed visible basis spans a single determinant line. Theorem 3.2 computes the extra finite allowance from the image of each cleared auxiliary return in the congruence module joining the visible and invisible lattices. The computation uses a matrix with one row per omitted dimension. It retains the valuation credit from the Ribet determinant on the invisible summands. Proposition 3.3 averages the auxiliary comparison within each packet of fixed old type and determinant. One matrix on the multiplicity space suffices, now with one row per invisible system in that packet.
+
+Proposition 4.1 gives a separate criterion in terms of the mean valuation of the normalized critical-value ratios on the invisible systems. Corollary 4.2 gives a sufficient higher-moment estimate. A finite count of the systems above each valuation threshold computes the centered mean exactly. The uniform estimate across the actual family remains open. Section 5 constructs a split order where a single invisible system produces a large denominator for every supported exterior component of half rank or more, and quantifies the support needed for a full Schur spanning family on large packets.
+
 ### 6 December: the height of Hecke completion
 
 [Read the continuation (PDF, 23 pages)](research/period-rank-continuation.pdf) · [LaTeX source](research/period-rank-continuation.tex)

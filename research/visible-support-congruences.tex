@@ -1,0 +1,586 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathrsfs,microtype}
+\usepackage[a4paper,margin=27mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black,citecolor=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Congruence modules for the visible period space}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\DeclareMathOperator{\length}{length}\DeclareMathOperator{\rank}{rank}\DeclareMathOperator{\tr}{tr}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\title{Congruence modules for the visible period space\\[3pt]\large Auxiliary returns and the selected determinant}
+\author{Research note accompanying the Dirichlet GRH exposition}
+\date{6 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The short period columns admit a bounded completion to their spherical Hecke span $W$. On the determinant line of $W$, the extra finite cost can be measured on each twisted auxiliary lattice by the image of the cleared return in a finite congruence module. Its length is computed by maximal minors of a matrix with $\operatorname{codim}W$ rows. The determinant on the omitted systems supplies a further valuation credit. An alternative uses a centered moment of the valuations of the relative critical-value ratios. We prove both criteria, reduce the first to multiplicity lattices in packets of fixed old type and determinant, and give examples and a support count delineating the remaining uniform estimate.
+\end{abstract}
+\section{Setting and scope}
+Write $V=\bigoplus_{z\in\mathscr Z}V_z$ for the good rank-$r$ automorphic space, decomposed by spherical Hecke system. Write $D=\dim V$ and $d_z=\dim V_z$. The fixed normalized Bessel period is $F$. A system $z$ is visible if the projection of $F$ onto $V_z$ is nonzero. Let $W$ be the sum of the visible systems, $U$ the sum of the others, $n=\dim W$ and $h=\dim U$. The bounded basis constructed in Theorem 1.1 of \cite{continuation} gives
+\[
+ n=D-h,\qquad h/D\le b^{-5+o(1)},\qquad n\ge D/2
+\]
+for sufficiently large data. Its terminal wedge spans the line $\det W$, with the short-column norm and finite clearing estimates of that theorem.
+
+We use $a=xb$, $L=\log b$, $[E:\mathbb Q]=2f$, $m\asymp\sqrt x$ and $r\asymp x^5$. Here $b$ dominates every fixed power of $x$. The determinant comparison permits a total additional logarithmic cost $O(nfaL)$. The symbol $L$ also denotes a lattice when it occurs as the argument of a lattice index. The logarithmic scale is written $\log b$ in the main estimates below.
+
+At a coefficient place $v\mid p$, the height witness specifies a twist $\xi_v$, shared by the two slots of the terminal pairing. On the true image of the $j$th auxiliary lift, Section 12 of \cite{companion} supplies a saturated lattice $L_{j,v}$ on which the cleared return $T_j=\lambda_j C_{j,\xi_v}$ is integral. In common source coordinates the identity is $C_{j,\xi_v}=\mu_{j,\xi_v}C_{j,1}$. Each Ribet clearer $\lambda_j$ is invertible and has integral spherical coordinates. Each $\mu_{j,\xi_v}$ is scalar on every $V_z$. The fixed untwisted returns give positive compressions in their untwisted auxiliary metrics with logarithmic conjugate norm at most $\tau_j=O(fmb\log b)$. Transport to the common source is used for identities of endomorphisms. Integrality and norm estimates are applied in their specified realizations. All estimates use a number field containing the fixed determinant and trace factors, the source splitting data and the height witness. If the family height is an infimum, the required constants are uniform along the chosen witnesses, as in Proposition 12.1 of \cite{companion}. The original exposition \cite{exposition} uses its completed determinant. The results here concern its proposed replacement on the short columns.
+
+Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open.
+
+\section{The two summands of a local lattice}
+\subsection{The integral lattice on the two spectral summands}
+\label{sec:joint-partition-lattice}
+
+Put $A=\mathscr Z^+$, $I=\mathscr Z\setminus A$ and
+$U=\bigoplus_{z\in I}V_z$. Thus $V=W\oplus U$, with
+$n=\dim W$ and $h=\dim U$. At a coefficient embedding choose a
+finite extension of $\mathbb Q_p$ containing the local matrices, as
+in the companion's full-image exterior bound. Let $R$ be its valuation
+ring, $F_0$ its fraction field and $v_\pi$ its valuation, with
+$v_\pi(\pi)=1$. The same letters $W,U$ denote their local images.
+
+\begin{lemma}[The denominator of the top exterior projection]
+\label{lem:joint-lattice-gluing}
+For a full $R$-lattice $L\subset W\oplus U$, let $p_W,p_U$ be the two
+projections and set $L_W=L\cap W$, $L_U=L\cap U$. The smallest
+integer $k\ge0$ such that $\pi^k\wedge^n p_W$ preserves
+$\wedge^n L$ is
+\begin{align*}
+ g(L)&=\length_R(p_W L/L_W)=\length_R(p_U L/L_U)\\
+     &=\length_R\bigl(L/(L_W\oplus L_U)\bigr).
+\end{align*}
+Choose arbitrary fraction-field bases on $W$ and $U$. Let $T$ be
+the square matrix of any $R$-basis of $L$ in the resulting coordinates
+and $T_W,T_U$ its two row blocks. For a full-row-rank matrix $M$ write
+$\nu(M)$ for the least valuation of a nonzero maximal minor, with
+$\nu(M)=0$ for zero rows. Then
+\begin{equation}\label{eq:joint-lattice-minors}
+ g(L)=v_\pi(\det T)-\nu(T_W)-\nu(T_U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Projection induces isomorphisms from $L/(L_W\oplus L_U)$ to each of
+$p_W L/L_W$ and $p_U L/L_U$. The image of $\wedge^n L$ under the
+top exterior projection is $\det(p_W L)$. The intersection of
+$\wedge^n L$ with $\det W$ is $\det L_W$, since $L_W$ is saturated
+and its basis extends to one of $L$. The index between these two
+rank-one lattices has valuation $\length_R(p_W L/L_W)$. For the
+minor formula take the quotient $(p_W L\oplus p_U L)/L$. It is
+isomorphic to $p_W L/L_W$: every class has a representative supported
+on $W$, obtained by subtracting an element of $L$ with the same
+$U$-projection. Its length is the difference of the determinant
+valuations. The determinant ideals of $p_W L$ and $p_U L$ are generated
+by the respective maximal minors.
+\end{proof}
+
+\subsection{Separating the two sets of systems in the source order}
+\label{sec:joint-partition-order}
+
+Let $B\subset R^{\mathscr Z}$ be a full transferable order containing
+the identity. For $J\subset\mathscr Z$ let $B_J$ be its projection
+to $R^J$ and set $\delta(J)=\length_R(R^J/B_J)$, with
+$\delta(\varnothing)=0$. For an invisible system $z$ put
+\[
+ a_z(A)=\min\{v_\pi(b_z): b\in B,\ b|_A=0,\ b_z\ne0\}.
+\]
+The ideal is the projected kernel used in the definition of a congruence ideal, as in \cite[Definition 4.10]{ars}. These integers measure the cost of separating $z$ from the visible
+systems. Writing $c_z$ for its full axis depth, one has
+$a_z(A)\le c_z$ because an element supported on $z$ vanishes on $A$.
+
+\begin{proposition}[Relative depths and joint separation]
+\label{prop:joint-depths}
+For $z\in I$ one has
+\begin{equation}\label{eq:joint-depth-increment}
+ a_z(A)=\delta(A\cup\{z\})-\delta(A),\qquad
+ \sum_{z\in I} a_z(A)\le\delta(\mathscr Z)-\delta(A).
+\end{equation}
+If $M$ is an additive generating matrix of $B$ with generators in
+its columns, then $\delta(J)=\nu(M_J)$, where $M_J$ consists of the
+rows indexed by $J$. After a finite unramified extension, one element
+$y\in B$ vanishing on $A$ satisfies $v_\pi(y_z)=a_z(A)$ simultaneously
+for all $z\in I$. For every $B$-stable full lattice $L$ one has
+\begin{equation}\label{eq:joint-depth-gluing-bound}
+ g(L)\le\sum_{z\in I}d_z a_z(A),\qquad d_z=\dim V_z.
+\end{equation}
+The sum on the right is the least possible value of
+$v_\pi(\det(y|_U))$ among such separating elements after the extension.
+The corresponding bound with $A$ and $I$ interchanged also holds.
+\end{proposition}
+\begin{proof}
+The kernel of $B_{A\cup\{z\}}\to B_A$ projects on the last coordinate
+as the ideal $\pi^{a_z(A)}R$. The exact sequence obtained by taking
+indices in $R^{A\cup\{z\}}\to R^A$ proves the difference formula.
+If $K_I=\ker(B\to B_A)$ is regarded as a lattice in $R^I$, then
+$\length_R(R^I/K_I)=\delta(\mathscr Z)-\delta(A)$. The inclusion
+$K_I\subset\bigoplus_{z\in I}\pi^{a_z(A)}R$ gives the sum bound.
+Smith reduction gives the formula in maximal minors.
+
+On $K_I/\pi K_I$ each map $b\mapsto\pi^{-a_z(A)}b_z\bmod\pi$
+is a nonzero linear functional. A residue-field extension of cardinality
+larger than $|I|$ furnishes a vector outside the union of their kernels.
+Lift this vector to $K_I$ over the corresponding unramified extension.
+Flat base change preserves the projection kernels, and the lengths and
+normalized valuations in the formulas are unchanged. The resulting
+$y$ satisfies $y(p_U L)=yL\subseteq L_U$, as $y|_W=0$. Hence
+$\length_R(p_U L/L_U)\le v_\pi(\det(y|_U))$
+$=\sum_{z\in I}d_z a_z(A)$. Every other choice has valuation at least
+this sum. Applying the same argument on the other summand proves the
+last assertion. For an empty summand the relevant sum and gluing length
+are zero.
+\end{proof}
+
+For an example with different costs, choose $0<r_0<N_0$ and $k\ge2$.
+In $R^{k+1}$ take the order of tuples $(a,u_1,\ldots,u_k)$ satisfying
+$u_i\equiv u_1\pmod{\pi^{N_0}}$ and $a\equiv u_1\pmod{\pi^{r_0}}$.
+Take the first coordinate visible and all $k$ others invisible, with
+multiplicity one. Isolating an invisible axis costs $N_0$ at each coordinate.
+Annihilating only the visible coordinate costs $a_i(A)=r_0$, attained
+simultaneously by $(0,\pi^{r_0},\ldots,\pi^{r_0})$. On the regular lattice
+of the order the exact projection exponent is $g(L)=r_0$, since
+$p_W L=R$ and $L_W=\pi^{r_0}R$. Thus the summed axis bound, the relative
+annihilator bound and the actual lattice exponent are $kN_0$, $kr_0$
+and $r_0$. Adjoining $k-1$ visible split coordinates puts the visible
+space at half rank with the same three costs.
+
+\paragraph{The auxiliary traces for the visible basis.}
+Use the basis of $W$ in Theorem 1.1 of \cite{continuation}, and
+let $Q=\wedge^n p_W$. For each auxiliary arrow $j$ and each chosen
+twist at $v$, let $L_{j,v}$ denote its saturated true-image lattice.
+Transport the decomposition to the true image through the auxiliary
+arrow. The actual operator $A_j=\lambda_j C_{j,\xi_v}$ is integral on
+$L_{j,v}$ by the companion's full-image exterior bound. Thus
+$\pi^{g(L_{j,v})}Q\wedge^n A_j$ has integral trace there. The fixed
+number $G_j=\tr(Q\wedge^n C_{j,1})$ from the companion's source-order
+argument consequently satisfies
+\[
+ v_\pi(\lambda_j^{A}\mu_j^{A}G_j)\ge-g(L_{j,v}),
+ \qquad t^{A}=\prod_{z\in A}t_z^{d_z}.
+\]
+Indeed $Q\wedge^n(\lambda_j\mu_j)=(\lambda_j\mu_j)^A Q$.
+The rank-one projector fixes the wedge of the chosen columns before
+and after terminal transfer. The terminal valuation estimate for those
+columns therefore applies directly. With $w_v=[K_v:\mathbb Q_p]/[K:\mathbb Q]$
+and $q_v=(\log p)/e_v$, the fixed-trace product formula and the
+already established column estimates yield the sufficient condition
+\begin{equation}\label{eq:joint-exact-trace-criterion}
+ \sum_{p,v\mid p} w_vq_v\sum_{j=1}^m g(L_{j,v})=O(nfaL).
+\end{equation}
+If the local matrices require a further ramified extension of index
+$e'$, divide the resulting lengths by $e'$ when using $q_v$; equivalently
+use its normalized log-prime weight upstairs. In particular the same
+comparison follows from the twist-independent estimate
+\[
+ m\sum_{p,v\mid p}w_vq_v\sum_{z\in I}d_z a_{z,v}(A)=O(nfaL).
+\]
+In these estimates $Q$ and $G_j$ refer to the same globally fixed
+visible set at every place. The local bases, integral multipliers and
+lattice indices are allowed to vary. Computing the exact gluing lengths
+or bounding their average for the varying automorphic family is an
+additional arithmetic question.
+\section{The image of the auxiliary return in the congruence module}
+
+Retain the splitting $V=W\oplus U$ at a coefficient place, and write
+$M=L\cap W$, $N=L\cap U$, $K_L=L/(M\oplus N)$.
+For an integral endomorphism $T$ of $L$, put
+\[
+ t_L(T)=\length_R\operatorname{im}\bigl(M\xrightarrow{T} L\to K_L\bigr).
+\]
+This integer measures how much of the congruence module is reached from the visible lattice in one application of $T$.
+
+\begin{proposition}\label{prop:image}
+Let $S=p_W T|_W$ be invertible and set $M'=M+SM$. Then
+\begin{align}
+ t_L(T)&=\length_R(M'/M),\qquad u_L(T)=\length_R(M'/SM),\label{eq:tu}\\
+ v_\pi(\det S)&=u_L(T)-t_L(T).\label{eq:det-diff}
+\end{align}
+Let $R^h=L/M$ in any integral basis and let the columns of $H$ be
+a basis of the image of $N$ there. Let $J$ be the $h$-row matrix of
+$M\xrightarrow{T}L\to L/M$ in integral bases. Then
+\begin{equation}\label{eq:hrow}
+ t_L(T)=v_\pi(\det H)-\nu([H\mid J]).
+\end{equation}
+If the elementary divisor exponents of $K_L$ are $c_1\ge\cdots\ge c_h\ge0$, including zeros, and $\rho=\rank J$, then
+$t_L(T)\le\sum_{i=1}^{\rho}c_i$.
+\end{proposition}
+\begin{proof}
+Under $K_L\simeq p_W L/M$ the class of $Tx$ is the class of $Sx$ for
+$x\in M$. This proves the first equality. Both $M$ and $SM$ are full
+sublattices of $M'$. Subtracting their indices proves the determinant
+identity with its sign. Under $K_L\simeq R^h/HR^h$, the same image
+is $(HR^h+JR^n)/HR^h$. Taking determinant ideals gives
+\eqref{eq:hrow}. This submodule is generated by at most $\rho$ elements,
+since $JR^n$ is free of rank $\rho$. For a submodule $B$ of a finite
+module $K$ over a DVR, the number of exponents of $B$ at least $k$ is
+$\dim((\pi^{k-1}B)[\pi])$, bounded by the corresponding number for $K$.
+It is also at most the number of generators of $B$. Summing over $k$
+gives the last assertion.
+\end{proof}
+
+The same image can be measured by a commutator. Choose an integral
+source operator $y$ vanishing on $W$ and invertible on $U$.
+Multiplication by $y$ identifies $p_U L/N$ with $yp_U L/yN$.
+Since $yTx=[y,T]x$ for $x\in M$, this gives
+\[
+ t_L(T)=\length_R\bigl((yN+[y,T]M)/yN\bigr).
+\]
+In particular, mapping $M$ into $M\oplus N$ suffices for zero image cost. This is an integral congruence condition even when $T(W)$ has a nonzero component on $U$.
+
+\begin{theorem}[A finite test for the selected determinant]\label{thm:actual}
+At $v\mid p$ use its prescribed twist $\xi_v$. For the $j$th auxiliary
+return take $T_j=\lambda_j C_{j,\xi_v}$ on its own saturated lattice
+$L_{j,v}$. Set $t_{j,v}=t_{L_{j,v}}(T_j)$, $u_{j,v}=u_{L_{j,v}}(T_j)$ and
+$k_{j,v}=v_\pi(\det(\lambda_j|_U))\ge0$. For $n=\dim W$ define
+\begin{equation}\label{eq:excess}
+ E_v=\left[\sum_{j=1}^m(t_{j,v}-u_{j,v}-k_{j,v})\right]_+,
+ \qquad [z]_+=\max(z,0).
+\end{equation}
+The selected determinant comparison follows if
+$\sum_{p,v\mid p}w_vq_v E_v=O(nfa\log b)$.
+The same conclusion follows on replacing $E_v$ by
+$[\sum_j(t_{j,v}-k_{j,v})]_+$, which only needs the $h$-row test
+\eqref{eq:hrow} and the omitted part of each clearer.
+\end{theorem}
+\begin{proof}
+On the common source, $C_{j,\xi_v}=\mu_j C_{j,1}$, where $\lambda_j$
+and $\mu_j$ are diagonal with respect to the spherical systems.
+Put $G_j=\det(p_W C_{j,1}|_W)$. It equals the fixed trace used above,
+since the projection on the exterior line has rank one. Its positivity,
+algebraicity and conjugate estimates are those of the companion's Theorem 13.8. Thus
+$S_j=p_W T_j|_W=(\lambda_j\mu_j)|_W\,(p_W C_{j,1}|_W)$ is invertible.
+For $\mu=\prod_j\mu_j$, equations \eqref{eq:tu}--\eqref{eq:det-diff} give the identity
+\begin{equation}\label{eq:ribet-saving}
+ -v_\pi(\det(\mu|_W))=
+ \sum_j v_\pi(\det\lambda_j)+v_\pi\left(\prod_jG_j\right)
+ +\sum_j(t_{j,v}-u_{j,v}-k_{j,v}).
+\end{equation}
+The first sum has the Ribet determinant budget. The signed second term
+is a valuation of the same fixed nonzero algebraic number at every place.
+Its weighted sum is at most $n\sum_j\tau_j=O(nfa\log b)$ by the product
+formula and the fixed conjugate norm bounds. The terminal exterior
+multiplier acts by $\det(\mu|_W)$ on the chosen wedge. Applying the
+averaged finite comparison of the companion gives the assertion. The
+nonnegative excess has finite support for each datum, since
+$E_v\le\sum_j t_{j,v}\le\sum_j g(L_{j,v})$ and Proposition~\ref{prop:joint-depths}
+bounds these by the depths of the fixed order. Throughout, local lengths
+in extensions use the normalization specified in Section~\ref{sec:joint-partition-lattice}.
+\end{proof}
+
+The rank used in Proposition~\ref{prop:image} has a fixed-source description:
+$\rank J=\rank(p_U C_{j,1}|_W)$. Indeed $p_U T_j|_W$ is the latter map
+followed by an invertible diagonal operator on $U$. This gives a condition
+on the untwisted return that suffices at every allowed twist for that
+arrow. For example, if $C_{j,1}(W)\subseteq W$ for all $j$, the criterion
+holds with $E_v=0$ for every $v$.
+
+\paragraph{Two integral returns on the same lattice.}
+Over $R=\mathbb Z_5$ take $W=\mathbb Q_5e_1$, $U=\mathbb Q_5e_2$ and
+$L=R(1,2)+R(0,5)$. Here $M=5Re_1$, $N=5Re_2$ and $g(L)=1$.
+The identity gives $t_L(1)=0$. With $z=(1,2)^{\mathsf t}$ consider
+$T=1+zz^{\mathsf t}/5$, positive definite over $\mathbb R$.
+It takes $z$ to $2z$ and $(0,5)^{\mathsf t}$ to $2z+(0,5)^{\mathsf t}$,
+so it preserves $L$. Its compression to $W$ is $6/5$. This gives
+$t_L(T)=1$, $u_L(T)=0$. Thus knowing the lattice and positivity allows either value of the image length in this example.
+
+For rational input matrices with entries integral at $p$, the accompanying script \texttt{visible-congruence-image.py} evaluates \eqref{eq:hrow} by column Hermite reduction. In the preceding example $H=(5)$ and $J=(2)$ for the displayed return, whereas $J=(0)$ for the identity. The program returns image lengths one and zero. Actual auxiliary data over a finite extension require Smith reduction over its own valuation ring.
+\subsection{Reduction to multiplicity lattices in each old type}
+\label{sec:packets}
+Let $P$ run over the fixed packets of old type and base-change determinant. Section 14 of \cite{companion} supplies a common positive integer $H'$ such that $H'e_P$ acts integrally on the auxiliary lattices for every packet projector $e_P$. Its size satisfies $\log H'=O(f\log b+x^{38})$. Let $G$ be the old finite group and $H_G=|G|$, with $\log H_G=O(fr^2\log b)$. Use the actual action $\rho_j$ of $G$ in each auxiliary realization, transported by its fixed intertwiner $J_j$ when using common source coordinates. The finite translation and covariance identities in Sections 21 and 24 of \cite{exposition} and the auxiliary-action lemma in Section 12 of \cite{companion} give integral actions of $g$ and $g^{-1}$ and unitary actions in the untwisted conjugate norms. They preserve every $V_z$.
+
+Use the following fixed auxiliary comparison, with the same definition for each allowed twist:
+\[
+ B_{j,\xi}|_{V_P}=H_G^{-1}\sum_{g\in G}\rho_j(g)
+       (e_P C_{j,\xi}|_{V_P})\rho_j(g)^{-1}.
+\]
+Here $B_{j,\xi}=\mu_{j,\xi} B_{j,1}$. The untwisted operator is positive definite in its auxiliary realization. Its conjugate norm is at most $e^{\tau_j}$, since diagonal compression in an orthogonal decomposition and averaging of unitary conjugates both preserve this upper bound. Its compressed determinants on the visible spaces are fixed algebraic numbers by the same ambient realization argument as for $G_j$. The finite translations and the spherical projectors have algebraic ambient realizations there. These assertions use the metric on the untwisted image, including its transport when written on the source.
+
+\begin{proposition}\label{prop:mult}
+For Theorem~\ref{thm:actual} one may replace $C_{j,1}$ by $B_{j,1}$ and use the cleared integral return $H'H_G\lambda_j B_{j,\xi_v}$. The additional logarithmic allowance is at most $mn\log(H'H_G)=o(nfa\log b)$. The signed terms $t_{j,v}-u_{j,v}$ for this return may be computed on multiplicity lattices of the individual packets and multiplied by the dimension of their old type.
+\end{proposition}
+\begin{proof}
+Write $L_P=L_{j,v}\cap V_P$ on the twisted image. For $x\in L_P$, $\rho_j(g)^{-1}x\in L_P$, so
+$(H'e_P)T_j\rho_j(g)^{-1}x\in L_P$. Translating back and summing over $g$ proves integrality of the stated return on $L_P$. There is just one packet clearer in this calculation. The determinant of the compression is independent of the lattice used to compute it. Use $\bigoplus_P L_P$ in the auxiliary trace. The selected columns and their original clearing bounds enter the terminal pairing on its own lattice. With $s=H'H_G$, the determinant of the visible compression of $s\lambda_j B_{j,\xi_v}$ gains a factor $s^n$. The right side of \eqref{eq:ribet-saving} accordingly acquires $mnv_\pi(s)$, with $k_{j,v}$ still computed from $\lambda_j$. Its global cost has the stated size.
+
+In a packet of old type $\tau$ and dimension $d=\dim\tau$, every system carries one copy of $\tau$ for the transported old action. Over a local splitting field choose matrix units $E_{ik}$ for the full matrix algebra of $\tau$ in the image of the old group algebra. Extend the lattice to $\widetilde L_P=\sum_{i,k}E_{ik} L_P$. This finite sum is a full lattice, contains $L_P$ and is stable under the matrix units. The cleared averaged return commutes with all the units, so it remains integral on $\widetilde L_P$. The diagonal units split $\widetilde L_P$ into $d$ summands, and the off-diagonal units identify these summands integrally. Both spectral projections commute with those units as well. Thus the return, the projections, and the lattice quotients in \eqref{eq:tu} consist of $d$ copies of the corresponding objects on $E_{11}\widetilde L_P$. The change of auxiliary lattice charges no index in the determinant identity. In particular the $h$-row test in that packet has just $|I\cap P|$ rows on a single copy.
+\end{proof}
+
+If a packet is wholly visible or wholly invisible its congruence image vanishes for this choice. In a mixed packet the untwisted average is the identity on $\tau$ tensored with a multiplicity matrix. Only the rows indexed by invisible systems and columns indexed by visible systems enter the map to the congruence module. Prior to averaging the analogous rank has a period interpretation. Let $D_j=u^\circ_j J_j$ be the fixed adjoint map of the gluing construction in Section 21 of \cite{exposition}. Its positive Gram $D_j^* D_j$ is a nonzero scalar times $R_{j,1}C_{j,1}$, with $R_{j,1}$ invertible and spherical, by the common-source comparison in \cite{companion}. In the common source metric this gives
+\[
+ \rank(p_U C_{j,1}|_W)=\rank\big((D_j|_U)^*(D_j|_W)\big).
+\]
+The product-spanning theorem gives injectivity of $D_j$. The displayed expression instead needs inner products between its values on the two different sums of systems.
+\section{The mean valuation on the invisible systems}
+
+There is a second use of the visible determinant line which only involves
+the eigenvalues of the relative return. At the prescribed twist for $v$,
+put $\mu=\prod_j\mu_{j,\xi_v}$, $u_z=v_\pi(\mu(z))$, and define
+\[
+ \bar u=D^{-1}\sum_z d_z u_z,\quad
+ \omega_v=\sum_{z\in I}d_z(u_z-\bar u),\quad
+ D_v=\sum_j v_\pi(\det T_j)\ge0,\quad
+ \Gamma=\prod_j\det C_{j,1}.
+\]
+Here $D_v$ denotes a valuation and $D$ is the dimension. Write
+$\lambda=\prod_j\lambda_j$. The fixed scalar $\Gamma$ is nonzero and
+algebraic, and $\log|\sigma\Gamma|\le D\sum_j\tau_j$ by the determinant
+estimate in Section 13 of \cite{companion}.
+
+\begin{proposition}\label{prop:slopes}
+At every chosen coefficient embedding,
+\begin{equation}\label{eq:means}
+ -v_\pi(\det(\mu|_W))=
+ \frac nD\bigl(v_\pi(\det\lambda)+v_\pi(\Gamma)\bigr)
+         +\omega_v-\frac nD D_v.
+\end{equation}
+Let $S$ be a finite set for each datum containing the fixed exceptional primes from Corollary 12.11 of
+\cite{companion} and the primes below the zeros and poles of $\Gamma$.
+Then a sufficient condition for the selected comparison is
+\begin{equation}\label{eq:centered-suff}
+ \sum_{p\in S}\sum_{v\mid p}w_vq_v[\omega_v-(n/D)D_v]_+
+              =O(nfa\log b).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Taking the full determinants of $T_j=\lambda_j\mu_j C_{j,1}$ gives
+$D_v=v_\pi(\det\lambda)+D\bar u+v_\pi(\Gamma)$.
+The left side of \eqref{eq:means} equals $-n\bar u+\omega_v$. At $p\in S$
+use this identity on the terminal determinant line. Outside $S$,
+Corollary 12.11 gives an integral order realization of $\lambda\mu$
+and of $\lambda$. The eigenvalues of both are integral there. Hence
+$-v_\pi(\det(\mu|_W))\le v_\pi(\det(\lambda|_W))\le v_\pi(\det\lambda)$.
+The full Ribet determinant already has the required finite budget.
+The signed sum of the $\Gamma$ term over $S$ equals its sum over all
+finite places, and the product formula gives the required archimedean
+bound with coefficient $n/D$. This proves the criterion.
+\end{proof}
+
+For $0<h<D$ let $\bar u_I$ and $\bar u_A$ be the multiplicity-weighted
+means on the two summands. Then $\omega_v=(nh/D)(\bar u_I-\bar u_A)$.
+It is unchanged by multiplying each $\mu_{j,\xi_v}$ by any nonzero
+scalar independent of the system, whenever its valuation is defined.
+If $z_*$ is any reference system and $L_{j,\xi}(z)$ denotes the
+partial standard $L$-value of \cite{companion}, with the fixed old Euler factors omitted, at
+$s=(5r+1)/2$, its Rallis identity gives
+\[
+ \frac{\mu(z)}{\mu(z_*)}=
+ \prod_{j=1}^m
+ \frac{L_{j,1}(z)L_{j,\xi_v}(z_*)}
+      {L_{j,\xi_v}(z)L_{j,1}(z_*)}.
+\]
+Take the valuation of this ratio through its equality with the
+normalized relative eigenvalue ratio. This formulation requires no
+valuation for an individual unnormalized complex $L$-value. Replacing
+all $u_z$ by these relative valuations leaves $\omega_v$ unchanged.
+
+There is an equivalent finite counting identity at each $v$. Use one
+splitting local field with integer-normalized valuations, put
+$u_{\min}=\min_z u_z$, and define $S_k=\{z:u_z\ge u_{\min}+k\}$
+for $k\ge1$. Write $d(T)=\sum_{z\in T}d_z$. Then
+\begin{equation}\label{eq:tails}
+ \omega_v=\sum_{k\ge1}\left(d(I\cap S_k)-\frac hD d(S_k)\right).
+\end{equation}
+Indeed $u_z-u_{\min}=\sum_{k\ge1}\mathbf 1_{S_k}(z)$ and the common
+minimum cancels after centering. The sum ends at the range of the
+valuations. In particular, if the fraction of invisible mass in each
+nonempty $S_k$ is at most $h/D$, this place contributes zero to
+\eqref{eq:centered-suff}. The calculation compares only valuations at
+the same prescribed twist. Taking a different reference system or
+extending the local field preserves its logarithmically normalized value.
+
+\begin{corollary}\label{cor:moments}
+Fix $q>1$, a fixed $C$, and write
+$\sigma_{q,v}=(D^{-1}\sum_zd_z|u_z-\bar u|^q)^{1/q}$.
+It suffices to prove
+\begin{equation}\label{eq:moment-target}
+ \sum_{p\in S}\sum_{v\mid p}w_vq_v\sigma_{q,v}=O(bx^C)
+\end{equation}
+for the prescribed twists. For $q=2$ one has the sharper inequality
+$|\omega_v|\le\sqrt{nh}\,\sigma_{2,v}$.
+\end{corollary}
+\begin{proof}
+H\"older's inequality gives $|\omega_v|\le D(h/D)^{1-1/q}\sigma_{q,v}$.
+For $q=2$, subtract $h/D$ from the indicator of $I$ before applying
+Cauchy--Schwarz with measure $d_z/D$. Its variance is $nh/D^2$.
+By Theorem 1.1 of \cite{continuation}, $h/D\le b^{-5+o(1)}$, and
+$b$ dominates every fixed power of $x$. Therefore \eqref{eq:moment-target}
+makes the left side of \eqref{eq:centered-suff} $o(nfa\log b)$.
+The case $h=0$ has $\omega_v=0$.
+\end{proof}
+
+The centered mean in \eqref{eq:means} is an identity for the actual
+family. Equation \eqref{eq:moment-target} is a further distribution
+estimate on its critical-value ratios. The usual complex absolute-value
+bounds at the indicated point supply no estimate in these finite valuations.
+\section{Selecting a smaller visible set and bounding the Hecke support}
+\subsection{Choosing a common visible subset at all coefficient places}
+
+Write $\mathscr Z^+$ for the visible systems, $d_z=\dim V_z$,
+and $d(A)=\sum_{z\in A}d_z$. At a finite coefficient place $v$,
+let $\mathcal P_v$ be the residual factors of the transferable source
+order, and let $s_{z,v}$ be its axis denominator exponents. Put
+$u_{z,v}=d_zs_{z,v}$. For $A\subseteq\mathscr Z^+$ define
+\[
+ C(A)=\sum_{p,v\mid p}w_vq_v\sum_{P\in\mathcal P_v}
+ \min\left\{\sum_{z\in P\cap A}u_{z,v},
+              \sum_{z\in P\setminus A}u_{z,v}\right\}.
+\]
+The sum has finite support for each fixed datum.
+
+\begin{proposition}[Selection from a visible basis]
+Suppose $d(A)\ge D/2$ and $(m+1)C(A)=O(d(A)faL)$.
+Then the selected determinant comparison holds at rank $d(A)$.
+\end{proposition}
+\begin{proof}
+Use the basis of $W$ constructed by retaining the original short
+list, adjoining old translates, and then adjoining bounded Hecke images.
+Its projections to $V_A=\bigoplus_{z\in A}V_z$ span $V_A$.
+Select $d(A)$ columns whose projections are a basis, and take the wedge
+of these columns before projecting. Its character component of
+multidegree $r_z=d_z\mathbf 1_A(z)$ is nonzero. Each old column
+retains its individual archimedean bound, and the entire allowance
+for the added Hecke images still fits $o(d(A)faL)$. The finite
+clearing index also passes to the sublist. Indeed, if $M$ is its
+coordinate sublattice in the column domain $L_0$ and $L_1$ is a
+clearing sublattice, then $M/(M\cap L_1)$ injects into $L_0/L_1$.
+Apply the fixed-source exterior comparison of the companion, Theorem
+13.8, with this multidegree. On each residual factor the complementary
+estimate takes the smaller of the chosen and omitted sums. The sum
+of those bounds is $C(A)$, as claimed.
+\end{proof}
+
+The minimization over $A$ can be expressed as a weighted cut. Introduce
+one vertex for each system and an auxiliary vertex for each pair $(v,P)$
+with positive weights. Join $(v,P)$ to each $z\in P$ with capacity
+$w_vq_vu_{z,v}$. Given $A$ as the prescribed system vertices on one
+side, assigning $(v,P)$ to the less expensive side incurs exactly the
+corresponding minimum in $C(A)$. These assignments are independent.
+Thus the least cut cost for fixed $A$ equals $C(A)$. Taking $A$ on
+the side opposite the invisible systems imposes the required visibility
+condition. The mass constraint $d(A)\ge D/2$ concerns the system
+vertices only. This description is an exact reformulation of the
+residual-factor upper bound. A particular lattice may have a smaller
+projection denominator.
+
+\begin{example}[One invisible system and many distinct congruence primes]
+Let $s\ge3$ and choose distinct primes $p_1,\ldots,p_{s-1}$ in
+$[P,2P]$. Label system $0$ invisible and all the others visible. Take
+\[
+ B=\{a\in\mathbb Z^s:a_i\equiv a_0\pmod {p_i},\ 1\le i<s\},
+ \qquad L=B^d,\qquad D=sd.
+\]
+Every system has multiplicity $d$. The identity and the elements
+$p_i e_i$ form a $\mathbb Z$-basis of $B$ with logarithmic height
+at most $\log(2P)$. Its normalized index satisfies
+$\log[\mathbb Z^s:B]=\sum_{i=1}^{s-1}\log p_i$.
+For every multidegree $0\le r_i\le d$ with $r_0=0$ and
+$n=\sum r_i$, the exact positive integer denominator of the
+multidegree projector $Q_r$ on $\bigwedge^n L$ is
+\[
+                 \prod_{i=1}^{s-1}p_i^{r_i}.
+\]
+In particular every supported multidegree with $n\ge D/2$ has
+logarithmic projector denominator at least $n\log P$.
+
+Indeed, at $p_i$ the only nonsplit residual factor is the pair
+$\{0,i\}$. In each of the $d$ copies of that factor use the local
+basis $t_j=e_{0,j}+e_{i,j}$, $u_j=p_i e_{i,j}$. The remaining
+systems split integrally. First select the total exterior degree
+$r_i$ on that pair and the degrees $r_j$ on the split systems. The
+further projection on the pair sends every selected factor to the
+leaf $i$, so multiplying by $p_i^{r_i}$ makes it integral. For the
+reverse bound choose $r_i$ distinct $t_j$ and complete their wedge
+with coordinate basis vectors at the required split systems. The
+image is $p_i^{-r_i}$ times a primitive lattice wedge, since each
+chosen $t_j$ maps to $p_i^{-1}u_j$. At other primes the order is
+split unless another leaf has its own congruence. The exact formula
+follows by multiplying the local denominators.
+\end{example}
+
+Here the invisible fraction is $1/s$ and every nonsplit local
+factor has just two systems, with congruence depth one. Uniform
+control of the largest local residual factor therefore gives no
+saving from the invisible fraction in the global projector cost.
+The example concerns the arithmetic of split orders and their
+lattices. The actual automorphic trace can have further divisibility.
+\subsection{How much support a spanning Hecke family needs}
+
+Let $P$ be a packet of fixed old type and fixed base-change determinant,
+and let $s_P$ be its number of distinct systems.  Put $L=\log b$.
+For a finite tuple of partitions $\boldsymbol\lambda$, write
+$N(\boldsymbol\lambda)=\prod_w (\mathrm N w)^{|\lambda_w|}$.
+Here $G$ is the product of the old residue groups.
+
+\begin{proposition}\label{prop:schur-counting-obstruction}
+If the Schur tuples $\boldsymbol\lambda_1,\ldots,\boldsymbol\lambda_{s_P}$
+have independent evaluations on $P$, then
+\[
+ \sum_{i=1}^{s_P}\log N(\boldsymbol\lambda_i)
+ \ \ge\ \tfrac12\log(s_P!)-C f s_P
+\]
+for an absolute $C$. For packets with $s_P>|G|^{1/4}$ the average
+on the left is $\gg fr^2L$. These packets contain all but an
+$\exp[-\Omega(fr^2L)]$ fraction of $D$ on the constructed scales.
+\end{proposition}
+\begin{proof}
+Let $A_r(Y)$ count all tuples with $N(\boldsymbol\lambda)\le Y$, even
+allowing all finite places of $E$.  A partition of length at most $r$
+is determined by the multiplicities of its columns of heights
+$1,\ldots,r$.  Multiplying the local generating series gives
+\[
+ A_r(Y)\le Y^2\prod_{j=1}^{r}\zeta_E(2j)
+ \le Y^2\exp\!\left(2f\sum_{j\ge1}\log\zeta(2j)\right).
+\]
+The series converges, and the second inequality uses the Euler factors
+and $[E:\mathbb Q]=2f$. Sort the tuples by nondecreasing norm.
+Independence makes them distinct, so $i\le A_r(N(\boldsymbol\lambda_i))$.
+Sum the logarithms of these inequalities.  The counting argument after Proposition~16.1 of
+the 99-page companion~\cite{companion} (``Sizes of the packets of fixed old type and
+determinant'') gives $\log|G|=fr^2\log M+O(f/\min p_i)$,
+$\log M\asymp L$, and the stated total dimension of the large packets.
+Since $\log s_P>\frac14\log|G|$, the final inequality follows
+from $\log(s_P!)\ge s_P\log s_P-s_P$.
+\end{proof}
+
+There is a version which counts one unit for a whole fundamental
+coefficient, regardless of its degree.  Allow arbitrary monomials in
+the $r-1$ noncentral elementary coefficients at each $w$.  At fixed
+determinant, central translations and their inverses act by scalars
+and do not add independent evaluations.  For multiplicities
+$a_{w,j}\ge0$ of the remaining generators set
+$N_1=\prod_w(\mathrm Nw)^{\sum_{j<r}a_{w,j}}$.  There are at most
+\[
+ Y^2\zeta_E(2)^{r-1}\le Y^2\exp\bigl(2f(r-1)\log\zeta(2)\bigr)
+\]
+monomials with $N_1\le Y$.  The same summation proves an average
+lower bound $\frac12\log s_P-O(fr+1)$ for $\log N_1$ in any monomial
+basis on $P$.  It still has order at least $fr^2L$ on the large
+packets.  Allowing linear combinations of these monomials does not
+increase the dimension of their span.
+
+The elementary Hadamard estimate with the uniform normalizing power
+$q^{C_*|\lambda_w|}$ includes, per tuple, the term
+$C_*\log N(\boldsymbol\lambda)$ with $C_*\ge 40b$.  Even averaging
+over a basis with varying supports, that term has mean
+$\gg bfr^2L$ on any of the large packets. A uniform order-index
+estimate that charges this mean over $m+1$ comparisons would need
+$O(fxbL/(m+1))$ per coordinate. The ratio of the stated normalization
+charges to this allowance is $\gg (m+1)r^2/x\gg x^{19/2}$. This
+comparison concerns the positive terms used by that particular upper
+bound. The power $19/2$ uses $m\asymp x^{1/2}$ and
+$x^5\le r<3x^5$ on the constructed scales. The analytic upper
+bound $\log X=O(x^{30})$ is compatible with the necessary packet
+cutoff $\log X\gg fr^2L$. The denominator of a projector and the
+signed size of an evaluation minor can both be smaller than the
+normalization charge in the Hadamard estimate.
+\begin{thebibliography}{9}
+\bibitem{exposition} Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions: a detailed exposition}, 666-page draft, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/0a1458c72049c7d395bdf3f18841fc6af0ffffc2/dirichlet_grh_exposition.pdf}{revision \texttt{0a1458c}}, 6 December 2026.
+\bibitem{companion} \emph{Exterior powers on selected theta columns}, 99-page companion, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{revision \texttt{a1a3de85}}, 5 December 2026. Sections 10 and 12--17.
+\bibitem{continuation} \emph{Hecke saturation and the remaining period-support condition}, 23-page continuation, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/2c079b1c9cc6aa624d88da2c50d25c4a0e99b394/research/period-rank-continuation.pdf}{revision \texttt{2c079b1}}, 6 December 2026.
+\bibitem{ars} A. Agashe, K. Ribet and W. Stein, \emph{The modular degree, congruence primes, and multiplicity one}, \href{https://wstein.org/papers/ars-congruence/current.pdf}{author's manuscript}, Definition 4.10.
+\end{thebibliography}
+\end{document}
