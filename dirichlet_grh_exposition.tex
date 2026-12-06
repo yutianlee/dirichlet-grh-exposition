@@ -1956,17 +1956,18 @@ proper visible support a sufficient alternative is a height bound
 on an integral source-order element vanishing exactly on that support.
 See \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/248a2b6a303d006d8f1c3993d2957cb3f9efc03f/research/period-rank-continuation.pdf}{\emph{Hecke saturation and the remaining period-support condition}, Theorem~1.1, Proposition~2.2 and \S7}.
 
-Group the spherical systems by old type and base-change determinant.
-A packet is mixed if it contains both visible and invisible systems.
-With all visible directions retained, mixed packets containing at
-most $b^{10-\varepsilon}$ visible systems together cost $o(nfaL)$
-for each fixed $\varepsilon>0$. In a larger packet one can first
-separate the residual Hecke classes at the coefficient prime. When
-one mixed pair remains, its local bound uses one congruence ideal
-and four principal minors of the untwisted return. The weighted
-sum over primes for the remaining large packets is still open. See
-\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/fa8669c41ca8977fa0288855306ebeb168e85b43/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space},
-Proposition~6.1 and Theorem~9.2}.
+Group the systems by old type and base-change determinant. Mixed
+packets with at most $b^{10-\varepsilon}$ visible systems together
+cost $o(nfaL)$ for each fixed $\varepsilon>0$. For a single mixed
+residual pair, a congruence ideal and four untwisted principal minors
+bound the local loss. On the remaining large mixed blocks one can
+instead take the full determinant and divide out the invisible
+summand. At lift $j$ the resulting correction involves only the
+ratios of twisted to untwisted standard $L$-values for the invisible
+systems in those blocks. The required upper bound for the sum of their
+logarithmic absolute values at the exceptional primes remains open. See
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/b28de68b21b81859b3ca5dadf05a6255fed6a3d7/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space},
+Proposition~6.1, Theorem~9.2 and Corollary~10.3}.
 The proof of Theorem~\ref{thm:arith} uses Proposition~\ref{prop:lower}.
 
 \subsection{The one-sided estimate at every scale}
