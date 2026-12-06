@@ -1946,28 +1946,27 @@ The companion note constructs the relative pairing on the terminal image.
 A bound on source Hecke congruences, or surjectivity of the short columns
 onto one sign of an old-level involution, would suffice; see
 \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{\emph{Exterior powers on selected theta columns}, \S\S13--17}.
-The continuation sharpens the old-translate period defect to
-$b^{-5+o(1)}D$ and proves that integral Schur Hecke products of
-logarithmic support $O(x^{30})$ fill every spherical system on which
-the period is nonzero, within the required height budget. Thus a full
-short basis would follow from nonvanishing on every source system;
-independence of the original periods within each old type is unnecessary.
-For a proper visible support, the continuation gives a sufficient
-height bound on an integral source-order element vanishing exactly
-on that support.
-These nonvanishing and arithmetic bounds remain open. See
-\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/2c079b1c9cc6aa624d88da2c50d25c4a0e99b394/research/period-rank-continuation.pdf}{\emph{Hecke saturation and the remaining period-support condition}, Theorem~1.1 and \S7}.
+Separating the identity in the finite Bessel character mean in the proof of \eqref{eq:projected-first-moment} and retaining the unrounded second moment gives
+$D-\dim V_F\le D b^{-10+o(1)}$, where $V_F$ is the span of all
+old translates of the period columns. Integral Schur Hecke products
+of logarithmic support $O(x^{30})$ then fill every spherical system
+on which the period is nonzero, within the height budget. A full
+short basis would follow from nonvanishing on every system. For
+proper visible support a sufficient alternative is a height bound
+on an integral source-order element vanishing exactly on that support.
+See \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/248a2b6a303d006d8f1c3993d2957cb3f9efc03f/research/period-rank-continuation.pdf}{\emph{Hecke saturation and the remaining period-support condition}, Theorem~1.1, Proposition~2.2 and \S7}.
 
 Group the spherical systems by old type and base-change determinant.
-A packet is mixed if the period vanishes on some of its systems and is
-nonzero on others. With all visible directions retained, the total extra
-cost from mixed packets containing at most $b^{5-\varepsilon}$ visible
-systems is $o(nfaL)$ for each fixed $\varepsilon>0$. For the larger
-mixed packets a sufficient estimate concerns primes where a congruence
-between visible and invisible Hecke eigenvalues coincides with a loss
-allowed by the principal minors of the untwisted auxiliary return.
-The uniform bound for this overlap remains open. See
-\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/2094f928e7cf01c347a8efc125b63fd1c1f468da/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space}, Proposition~6.1 and Theorem~7.3}.
+A packet is mixed if it contains both visible and invisible systems.
+With all visible directions retained, mixed packets containing at
+most $b^{10-\varepsilon}$ visible systems together cost $o(nfaL)$
+for each fixed $\varepsilon>0$. In a larger packet one can first
+separate the residual Hecke classes at the coefficient prime. When
+one mixed pair remains, its local bound uses one congruence ideal
+and four principal minors of the untwisted return. The weighted
+sum over primes for the remaining large packets is still open. See
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/fa8669c41ca8977fa0288855306ebeb168e85b43/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space},
+Proposition~6.1 and Theorem~9.2}.
 The proof of Theorem~\ref{thm:arith} uses Proposition~\ref{prop:lower}.
 
 \subsection{The one-sided estimate at every scale}
@@ -5672,15 +5671,20 @@ product of its \(f\) chosen places. Its absolute norm is at most
 return. Embed the single prime factor by \(\iota_i(s)\), the identity
 at the other prime. For its central rejected idempotent \(x\) the trace
 sum is unchanged on replacing \(\psi(\iota_i(s))\) by
-\(\psi^\natural(\iota_i(s))\). The squared sum on this slice is bounded
-by the full sum over \(G\). Cauchy--Schwarz gives
+\(\psi^\natural(\iota_i(s))\). Write $e_i=x(1)$. The identity contributes exactly $v e_i$.
+Since $x=x^*=x^2$, the squared sum of its other coefficients is
+$e_i-e_i^2$. Also $\psi^\natural(1)=1$. Subtracting this term
+from \eqref{eq:finite-bessel-coset-count} and applying Cauchy--Schwarz
+on the remaining slice gives, with $n=\varrho+1=m/2$,
 \[
- |\operatorname{tr}r_\psi(x)|
- \le v\sqrt{2\sum_s|x(s)|^2}
- =v\sqrt{2x(1)}\le b^{-4}v .
+ \left|v^{-1}\operatorname{tr}r_\psi(x)-e_i\right|
+      \le \sqrt{e_i(1-e_i)\,2^{-n}/V}.
 \]
-The middle equality uses \(x=x^*=x^2\) at the identity in the group
-algebra. For the error \(A(s)=P_s-r_\psi(s)\), cut it to the set
+Here $V\ge(1-4fb^{-10})^n\ge1/2$ for large data by
+\eqref{eq:finite-bessel-pivot}. The error is smaller than every
+fixed negative power of $b$ because $\log b=o(m)$. In particular
+$|\operatorname{tr}r_\psi(x)|\le b^{-4}v$ as required below.
+For the error \(A(s)=P_s-r_\psi(s)\), cut it to the set
 \(\bar R_0G_i\) from the return estimate. Right convolution by \(x\)
 is an orthogonal projection on square-summable operator-valued
 functions. On each \(h\in\bar R_0\) the resulting value has the same
