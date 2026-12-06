@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-The determinant on the visible spherical systems incurs a finite cost from congruences with systems on which the period vanishes. With the tenth-power bound for the invisible fraction, the total cost of packets containing at most $b^{10-\epsilon}$ visible systems is $o(nfa\log b)$ for every fixed $\epsilon>0$. For larger packets we condition on all wholly visible or wholly invisible classes of the residual Hecke order. If a single pair remains mixed at a coefficient prime, four fixed principal minors decide whether the characteristic polynomial allows a denominator there. For several mixed classes a submodular inequality gives a bound from such four-minor ratios. Factoring the full Gram determinant gives a second criterion involving only forward ratios of critical standard $L$-values on the invisible systems. A signed bound at the exceptional primes suffices after including the support of the scalar height witness. Examples with two fixed rational returns exhibit unbounded signed loss under placewise selection. We also give a comparison on the common gluing space whose cost is measured in the invisible codimension. The two criteria can be used on different blocks of each lift. The uniform bound for the actual critical values on the remaining blocks is open.
+The determinant on the visible spherical systems incurs a finite cost from congruences with systems on which the period vanishes. With the tenth-power bound for the invisible fraction, the total cost of packets containing at most $b^{10-\epsilon}$ visible systems is $o(nfa\log b)$ for every fixed $\epsilon>0$. For larger packets we condition on all wholly visible or wholly invisible classes of the residual Hecke order. If a single pair remains mixed at a coefficient prime, four fixed principal minors decide whether the characteristic polynomial allows a denominator there. For several mixed classes a submodular inequality gives a bound from such four-minor ratios. Factoring the full Gram determinant gives a second criterion involving only forward ratios of critical standard $L$-values on the invisible systems. A signed bound at the exceptional primes suffices after including the support of the scalar height witness. Examples with two fixed rational returns exhibit unbounded signed loss under placewise selection. We also give a comparison on the common gluing space whose cost is measured in the invisible codimension. The two criteria can be used on different blocks of each lift. At the last lift the two unitary groups are definite. A scaled compact theta kernel gives one algebraic integer per spherical system clearing every prescribed forward ratio there, with total cost $o(nfa\log b)$ on the invisible systems. At the earlier lifts the Euler factors above the coefficient prime cancel, leaving a bound for depleted global ratios on the remaining mixed blocks.
 \end{abstract}
 \section{Setting and scope}
 Write $V=\bigoplus_{z\in\mathscr Z}V_z$ for the good rank-$r$ automorphic space, decomposed by spherical Hecke system. Write $D=\dim V$ and $d_z=\dim V_z$. The fixed normalized Bessel period is $F$. A system $z$ is visible if the projection of $F$ onto $V_z$ is nonzero. Let $W$ be the sum of the visible systems, $U$ the sum of the others, $n=\dim W$ and $h=\dim U$. The bounded basis constructed in Theorem 1.1 of \cite{continuation} gives
@@ -31,7 +31,7 @@ We use $a=xb$, $L=\log b$, $[E:\mathbb Q]=2f$, $m\asymp\sqrt x$ and $r\asymp x^5
 
 At a coefficient place $v\mid p$, the height witness specifies a twist $\xi_v$, shared by the two slots of the terminal pairing. On the true image of the $j$th auxiliary lift, Section 12 of \cite{companion} supplies a saturated lattice $L_{j,v}$ on which the cleared return $T_j=\lambda_j C_{j,\xi_v}$ is integral. In common source coordinates the identity is $C_{j,\xi_v}=\mu_{j,\xi_v}C_{j,1}$. Each Ribet clearer $\lambda_j$ is invertible and has integral spherical coordinates. Each $\mu_{j,\xi_v}$ is scalar on every $V_z$. The fixed untwisted returns give positive compressions in their untwisted auxiliary metrics with logarithmic conjugate norm at most $\tau_j=O(fmb\log b)$. Transport to the common source is used for identities of endomorphisms. Integrality and norm estimates are applied in their specified realizations. All estimates use a number field containing the fixed determinant and trace factors, the source splitting data and the height witness. If the family height is an infimum, the required constants are uniform along the chosen witnesses, as in Proposition 12.1 of \cite{companion}. The original exposition \cite{exposition} uses its completed determinant. The results here concern its proposed replacement on the short columns.
 
-Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open. Section~\ref{sec:small-mixed-packets} proves that mixed packets with few visible systems are already within budget. Theorem~\ref{thm:combined} isolates the remaining primes using a second calculation on the same compressed determinant. Section~\ref{sec:one-carrier-insertion} gives a geometric alternative in terms of the height of a fixed subspace of the gluing tuples. Its complementary-minor form uses only the omitted rank. Section~\ref{sec:residual-conditioned} retains the integral projectors of the residual Hecke order in the same determinant calculation. Section~\ref{sec:forward-values} gives a separate sufficient estimate on the invisible systems alone, using the forward ratios of critical values at the prescribed twists.
+Theorem~\ref{thm:actual} and Proposition~\ref{prop:slopes} give two sufficient estimates on the actual family. In the first, a calculation in the invisible quotient measures how much of the gluing of the two lattices is reached by each return. In the second, only the difference between the mean finite valuations on the invisible systems and on the whole space enters. Establishing either estimate uniformly in $x$ remains open. Section~\ref{sec:small-mixed-packets} proves that mixed packets with few visible systems are already within budget. Theorem~\ref{thm:combined} isolates the remaining primes using a second calculation on the same compressed determinant. Section~\ref{sec:one-carrier-insertion} gives a geometric alternative in terms of the height of a fixed subspace of the gluing tuples. Its complementary-minor form uses only the omitted rank. Section~\ref{sec:residual-conditioned} retains the integral projectors of the residual Hecke order in the same determinant calculation. Section~\ref{sec:forward-values} gives a separate sufficient estimate on the invisible systems alone, using the forward ratios of critical values at the prescribed twists. Section~\ref{sec:compact-depleted} proves that the last lift satisfies this estimate and identifies the local factors in the remaining ratios.
 
 \section{The two summands of a local lattice}
 \subsection{The integral lattice on the two spectral summands}
@@ -2094,8 +2094,7 @@ A per-system bound $[K:\mathbb Q]^{-1}\log N\mathfrak b_z
 The inequality on the signed product can be smaller than this
 sum of denominator bounds. Neither test requires inequalities
 for the forward values outside $S$, where the proof uses the
-relative return instead. The required bounds for the actual
-invisible systems over $S$ remain open.
+relative return instead. Section~\ref{sec:compact-depleted} gives an integral witness for the last factor of this product.
 
 \subsection{Using the forward estimate only on the large mixed blocks}
 \label{sec:hybrid-forward}
@@ -2147,7 +2146,7 @@ For the full visible space $W$, it suffices to prove
          \le \bar\delta\mathcal A+O_{Q,d}(nfa\log b).
 \]
 In particular one needs forward ratios only at the individual lifts
-and invisible systems in the remaining large mixed blocks.
+and invisible systems in the remaining large mixed blocks. Proposition~\ref{prop:last-definite-forward} removes the last lift from this requirement.
 \end{corollary}
 \begin{proof}
 On a block outside $\mathcal B_j$ take the determinant on
@@ -2259,8 +2258,279 @@ defined candidate twists and their complex and integral constraints.
 The prescribed Rallis ratios in the automorphic family impose additional
 relations.
 
+\section{The last definite lift and the remaining Euler factors}
+\label{sec:compact-depleted}
+\subsection{The forward value at the last definite lift}
+\label{sec:definite-forward-last}
+
+Write $N=r+t=6r$. For $j=m$ the source $W_m$ and receiver
+$I_N$ are both standard definite. This gives a forward integral
+return on the actual twist family. Put
+$f_{m,z}(\xi)=L_{m,\xi}(z)/L_{m,1}(z)$, in the notation of
+Proposition~\ref{prop:invisible-forward}.
+
+\begin{proposition}[A common denominator at the last lift]\label{prop:last-definite-forward}
+For every spherical system $z$ in the good space there is a nonzero
+algebraic integer $\alpha_z$, independent of the twist, with
+\[
+   \log|\sigma\alpha_z|\le b x^{O(1)},\qquad
+   |\iota(\alpha_z f_{m,z}(\xi))|_p\le1
+              \quad(p\nmid q_\xi).
+\]
+Here $q_\xi$ is the norm of the conductor, and the constants in the first bound depend only on the fixed parameters of the exposition. They are uniform in $z$ and in the complex embedding $\sigma$. The finite inequality holds at every embedding above $p$ for every allowed twist of conductor prime to $p$.
+\end{proposition}
+
+\begin{proof}
+Write the ordered rank-$r$ parameter at $\tau$ as
+$s_0>\cdots>s_{r-1}$, with $s_a=\varsigma_{\tau,a}$.
+The number of negative signs of $W_j$ is $m-j$.
+In the descent pair at $j=m$, the negative column counts vanish and
+the positive counts give the shape
+\[
+ \kappa_\tau(a)=
+ \begin{cases}
+ s_{a-1}-s_a-1,&1\le a<r,\\
+ s_{r-1}+w_{m,\tau}-(t+1)/2,&a=r,\\
+ 0,&r<a<N .
+ \end{cases}
+\]
+Indeed $s_{r-1}=r^8-w_{m,\tau}$, strictly above the inserted
+block, so the middle quantity is $r^8-(t+1)/2$.
+The two splitting characters have weights $0$ and $N/2-w_{m,\tau}$. The target determinant
+exponent is zero. In rank $r$ the full-height columns add to the
+determinant exponent, giving exactly
+\[
+ N/2-w_{m,\tau}+\kappa_\tau(r)
+                    =s_{r-1}+(r-1)/2.
+\]
+Thus the compact Schur coefficient has the prescribed parameters on
+both sides. Here the algebraic form is realized by its conjugate Weyl
+matrix coefficient, as in the compact-kernel formula. The total degree
+$k_0=\sum_{\tau,a}a\kappa_\tau(a)$ satisfies $k_0\le b x^{O(1)}$. Indeed the successive differences telescope, $a\le r$, and the explicit parameters preceding (9.51) of \cite{exposition} have size at most $bx^{O(1)}$, as do the splitting weights. Thus $k_0<M$ and $r,N\le 2r^8$ on the prescribed scales.
+
+Define $T_\vartheta$ by taking, for each integral Schur matrix-entry
+polynomial $P_0(Z)$, the kernel $C(r,N,k_0)\Theta_{P_0}(g,h)$
+of Lemma~21.23 of \cite{exposition},
+and then taking the source class sum. In this convention $\Theta_{P_0}$
+is the unscaled polynomial theta functional. Its jet scale occurs once,
+inside $C(r,N,k_0)$.
+Use the actual block datum of the single lift. It is the indicator
+of the inclusion at the chosen places and the specified determinant
+character of the top block, extended by zero, at $Q$.
+The relation between $T_\vartheta$ and the analytic lift uses
+one scalar independent of $\vartheta$. In fact the joint highest
+Fock polynomial is the product of the leading minors of sizes $a$
+to powers $\kappa_\tau(a)$, since the negative factors are empty. This
+is the highest matrix coefficient of $S_\kappa(Z)$. Equivariance
+gives its other coefficients, and the compact theta coefficient
+identity identifies their kernels with the corresponding ordinary
+Schur jets. Compact Schur orthogonality then takes the source
+matrix-coefficient integral to the vector class sum times a scalar
+depending only on the real types, the chosen scale and the source
+level index. This calculation holds for every finite datum.
+The index is $[K_r^0:J_M]$, fixed because the splitting character
+at $Q$ cancels the change of the block datum. Both $C(r,N,k_0)$
+and the highest polynomial are fixed before the twist.
+The scalar is nonzero by injectivity of the actual single lift
+whenever the good space is nonzero. The source Petersson and
+class-sum metrics likewise differ by a fixed scalar. Proposition~21.3 of \cite{exposition} uses the receiver class-sum norm and includes the index of its twist-dependent parabolic level. The formulas for the two weights, the polynomial coefficient, its averaging, and the actual single lift are recorded in \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/Rows.lean\#L797}{\emph{Rows}}, \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/ThetaKernelDefs.lean\#L345}{\emph{ThetaKernelDefs}}, \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Weil/CompactLift/DefiniteThetaLift.lean\#L184}{\emph{DefiniteThetaLift}}, and \href{https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Norms/AdjointThetaLift.lean\#L896}{\emph{AdjointThetaLift}} in the formal source of \cite{exposition}.
+
+Use standard-tableau coordinates in each finite source and receiver
+class. The stabilizers at principal source level $J_M$ are trivial. A torsion element reducing to the identity above each of the two
+chosen rational primes has order a power of each. Thus source class
+values are unrestricted and the source metric $P$ is a direct sum
+of the integral Weyl Gram matrices. For the receiver use the ambient
+space of all class values with block metric $P_\vartheta'$ given by
+the integral Weyl Gram divided by the class stabilizer order, even
+when the level character restricts its possible values. Every such stabilizer acts on the underlying $\mathbb Z$-lattice of rank $2fN$. Reduction modulo $3$ embeds it in $\mathrm{GL}_{2fN}(\mathbb F_3)$, since the principal congruence kernel is torsion free, as in the proof of (11.2) of \cite{exposition}. Thus its order divides $g=|\mathrm{GL}_{2fN}(\mathbb F_3)|$, with $\log g=x^{O(1)}$.
+If $H$ is the product of hook numbers of the determinant-free source
+diagrams, the integral Gram--Fock identity in Section~20 of \cite{exposition} makes
+$HP^{-1}$ integral, with $H\le k_0!$ (take $H=1$ at $k_0=0$).
+The full-height columns give a determinant line of unit Gram norm.
+Form, on the full principal source, the endomorphism
+\[
+ B_\vartheta=H g P^{-1}\overline{T_\vartheta}^{\,t}
+                              P_\vartheta' T_\vartheta .
+\]
+The metric on the actual image is the restriction of this ambient metric. We may therefore form the adjoint on the full space of source class values before choosing a spherical system.
+
+At $p\nmid q_\xi$ choose source and receiver representatives integral
+at every place of $E$ above $p$ by weak approximation on the two
+unitary groups. Let $\widehat\iota=\iota\circ c$, with $c$ complex
+conjugation. The residue datum has entries zero or roots of unity.
+The defining modulus contains $(q_\xi M^2)$, since $q_\xi\in Q$ and
+$M^2\in(\varpi_M^2)$. At both $\iota$ and $\widehat\iota$ the
+finite assertion of the simultaneous definite-kernel lemma applies
+with $D=q_\xi$ to every integral Schur entry. Therefore $T_\vartheta$
+in these representatives has integral entries at both embeddings.
+This includes primes dividing $M$ and the discriminant. The kernel
+is summed with weight one over the source classes. The displayed
+matrix for $B_\vartheta$ has integral entries at $\iota$.
+Changing representatives changes source coordinates by similarity
+in this endomorphism, since the real rational actions are unitary in
+the Weyl metrics. In particular every eigenvalue is integral at
+$\iota$ in any choice of representatives.
+
+At the empty twist the same scale controls all conjugates in fixed
+representatives. On $|Z_{uv,\tau}|\le M^4$, the exterior-tensor
+construction gives
+$\|S_\kappa(Z)\|\le (M^4\sqrt{rN})^{k_0}$. For each coefficient
+automorphism test the kernel on the inverse images of an arbitrary
+unit source vector and unit dual target vector. The complex assertion
+of the simultaneous scale lemma with $A=1$ consequently gives the
+block operator bound
+\[
+ \|\sigma T_1(h,g)\|
+       \le\exp(x_1)(M^4\sqrt{rN})^{k_0}.
+\]
+At the empty twist both levels contain the principal level of $M^2$.
+The definite class bound (11.2) of \cite{exposition} gives
+$\log(\#\mathrm{Cl}_{\rm src}\,\#\mathrm{Cl}_{\rm rec,1})=x^{O(1)}$.
+The norm of the full matrix is at most the displayed bound times
+the square root of this product, since source stabilizers are trivial
+and receiver stabilizer weights are at most one.
+The Weyl metrics have rational entries. Thus the operator norm of
+$\sigma B_1$ is at most $H g$ times the product of the two full
+matrix bounds for $\sigma$ and $c\sigma c$, because applying $\sigma$ to the adjoint of $T_1$ gives the adjoint of $(c\sigma c)T_1$. We obtain uniformly
+\[
+       \log\|\sigma B_1\|\le b x^{O(1)}
+\]
+from $x_1\le b$, $M\ge b^{20}$, $\log M\le22\log b$,
+$k_0\le bx^{O(1)}$, and $\log H\le k_0\log(k_0+1)$.
+
+The polarized doubling formula in the proof of Proposition~21.3 of \cite{exposition} applies to principal-level pairs before taking the good part. Its convolution commutes with the good projector by Lemma~21.2 there. It preserves each split spherical system because the split local factors are spherical and the nonsplit factors commute with them by disjoint support. Thus the full principal-source Gram endomorphism restricts to $V_z$. The relative single-lift identity and its partial
+standard-value formula, Sections~9--10 of \cite{companion}, now read
+on each such system
+\[
+             B_{\xi^m}|_{V_z}
+             =q_\xi^{rt} f_{m,z}(\xi)\,B_1|_{V_z}.
+\]
+The common real and class-sum normalizations cancel in the ratio. Pick any eigenvalue $\alpha_z$ of
+$B_1|_{V_z}$. It is positive by injectivity and an eigenvalue
+of the full matrix. For every $\sigma\in\operatorname{Aut}(\mathbb C)$, $\sigma\alpha_z$ is an eigenvalue of $\sigma B_1$, hence satisfies the conjugate bound. Boundedness on this orbit gives algebraicity, since a transcendental element can be sent to transcendental elements of arbitrarily large absolute value. The empty-twist result gives integrality at every finite prime.
+On the same vector the twisted matrix
+has eigenvalue $q_\xi^{rt}f_{m,z}(\xi)\alpha_z$, integral at every
+embedding over $p\nmid q_\xi$. Since $q_\xi$ is then a unit,
+the finite assertion follows.
+\end{proof}
+
+For fixed $x$ enlarge the coefficient field $K$ to contain the finitely
+many $\alpha_z$ before choosing the local embeddings.
+The principal integral ideal $(\alpha_z)$ has
+\[
+ \frac{\log |N_{K/\mathbb Q}(\alpha_z)|}{[K:\mathbb Q]}
+      =\frac{1}{[K:\mathbb Q]}\sum_\sigma\log|\sigma\alpha_z|
+      \le b x^{O(1)}.
+\]
+It bounds the signed cost of the last forward value on every subset of
+the chosen places, because all its finite valuations are nonnegative.
+Its total cost over the invisible systems, with their multiplicities,
+is at most $h b x^{O(1)}=o(nfa\log b)$. Consequently the last
+forward factor can be removed from the sufficient exceptional-place
+test, retaining any existing determinant credit for that arrow.
+For $j<m$ the source $W_j$ has $m-j$ negative directions at each real place. The same compact Schur construction would require a negative number of height-$r$ columns. Indeed $s_{r-1}=r^8-w_{m,\tau}$ and $w_{j,\tau}-w_{m,\tau}=2(j-m)r^8$, so the required number would be
+\[
+ s_{r-1}+w_{j,\tau}-(t+1)/2=(2(j-m)+1)r^8-(t+1)/2<0.
+\]
+This identifies the obstruction to applying the last-lift calculation with the earlier splitting weights.
+
+\subsection{Removing Euler factors at the coefficient and auxiliary primes}
+\label{sec:forward-depletion}
+Fix a coefficient embedding $\iota$ above $p$ and the character
+given by Theorem~13.10 of \cite{exposition}. Denote the original
+omission set of the standard values by $S_0$ and the oriented set
+of twist primes by $Q$. Let $S'=S_0\cup Q\cup\bar Q\cup\{w:w\mid p\}$.
+For system $z$ and index $j$ put
+\[
+ f_{j,z}=L_{j,\xi}(z)/L_{j,1}(z),\qquad
+ f_{j,z}^{S'}=L^{S'}_{j,\xi}(z)/L^{S'}_{j,1}(z).
+\]
+The superscript in the latter expression means that the Euler product
+in both numerator and denominator omits all of $S'$.
+Let $R_z$ be the source Galois representation and $\nu_{j,1}$ the
+untwisted normalizing avatar of Section~10 of \cite{companion}.
+For $w\in Q\cup\bar Q$ define
+\[
+ d_{j,z,w}=\det\bigl(1-(R_z\otimes\nu_{j,1})(\phi_w)\bigr)
+\]
+in the normalization of geometric Frobenius used there. These are
+the inverses, at the given coefficient embedding, of the individual
+untwisted local Euler factors at the prescribed critical point.
+
+\begin{proposition}[Exact depletion at the selected twist]
+\label{prop:forward-depletion}
+For every $j,z$ at the prescribed coefficient embedding,
+\[
+ \log|\iota f_{j,z}|_p
+ =\log|\iota f_{j,z}^{S'}|_p
+       -\log p\sum_{w\in Q\cup\bar Q}v_p(d_{j,z,w}),\qquad
+ v_p(d_{j,z,w})\ge0,\quad v_p(p)=1.
+\]
+Thus the forward-value criteria apply to the depleted ratios, with
+the displayed nonnegative local valuations subtracted from the logarithmic cost.
+\end{proposition}
+\begin{proof}
+The character and all its powers are trivial on the full decomposition
+groups above $p$ by the construction just after (13.13) in
+\cite{exposition}. The local standard factors above $p$ coincide
+exactly, including at places where the common representation is
+ramified. At every $w\in Q\cup\bar Q$ the untwisted representation
+is unramified, whereas every prescribed twisted power is nontrivial
+on inertia. The twisted tensor has no inertia invariants and its
+local factor is one. Omitting $w$ therefore multiplies the untwisted
+value by $d_{j,z,w}$ under $\iota$. The local comparison, including
+its norm twist, is the paired Euler formula of Section~10 of
+\cite{companion}, applied to the untwisted data at each split pair. The representation has a stable integral lattice
+at $p$ and the avatar is a $p$-adic unit there, since $w\nmid p$.
+The determinant is integral and nonzero by the complex convergence
+bound. Multiplication over these places proves the formula.
+\end{proof}
+
+\begin{proposition}[An additional ramified pair]\label{prop:extra-pair}
+For any fixed positive integer $k$, the construction of the
+admissible twist at $p$ can be made with one additional prime
+$P$ in $Q$ such that, simultaneously on every $j,z$,
+\[
+       v_p(d_{j,z,P})+v_p(d_{j,z,\bar P})\ \ge\ 2rk .
+\]
+\end{proposition}
+\begin{proof}
+Let $s$ be the bound of Theorem~13.4 of \cite{exposition}. Reserve room for $s+1$ oriented primes when fixing the common dimension constant $s_0$, before choosing the torsion radius, the character order bound and the depth. Specifically take $s_0\ge2c(s+1)$ with $c$ at least every Selmer rank and every rank-one Euler-list length, and $c\ge1$. Having constructed the tied set $J$ at the
+resulting depth, let $P_0$ be its distinguished first prime and
+$\gamma_0$ its chosen inertia generator. Apply Lemma~13.1 of
+\cite{exposition} at $\gamma_0$ with
+$B=J\setminus\{P_0\}$ and with the avoidance set containing the
+original ramification, $J,\bar J$, and the primes over their
+rational norms. Intersect the Frobenius neighborhood of $\gamma_0$ with each subgroup $U_i\cap U_i^c$ of the original finite-level Selmer construction. They contain $\gamma_0$, since the corresponding representations and cyclotomic character are unramified at $P_0$ and $\bar P_0$. Shrink the neighborhood so that every existing auxiliary character takes its value at
+$\gamma_0$ there. In additive notation $h_u(\gamma_0)=\mathbf1_{u=P_0}$ for $u\in J$. Shrink it further to impose reduction to the identity
+modulo $p^k$ on every $R_z\otimes\nu_{j,1}$ and its conjugate
+by complex conjugation. There are finitely many lattices for
+the fixed source, and every such representation is unramified
+at both $P_0$ and $\bar P_0$. All the resulting open conditions
+therefore hold at $\gamma_0$. Inverting Frobenius, when changing
+between arithmetic and geometric conventions, preserves congruence
+to the identity.
+
+The lemma supplies $P$ and its auxiliary character with these
+compatibilities, including $\mathrm NP\equiv1\pmod{p^N}$ at the fixed depth $N$. Give the new pair slope zero for every datum.
+Its ties impose unramifiedness at both new places, so at every
+torsion level the tied groups identify with the old ones. The first-prime conditions in Theorem~13.7 are inherited. In Theorem~13.9 the added place gives two linear factors with unit linear coefficient per Euler exponent. Its additional weighted Gauss valuation is at most $2r_i\rho$ for a list of length $r_i$ and radius parameter $\rho$. The choice of $s_0$ covers this contribution and the enlarged number of Selmer variables. Rerun Theorem~13.10 on the enlarged tied set. All required powers of this one specialization ramify at $P$ and $\bar P$, and their two untwisted Euler determinants have valuation at least $rk$ each. The choice of $k$ can be made after fixing the preliminary tied set, the depth and the bound for the character order.
+\end{proof}
+
+\paragraph{What the added pair would have to control.} Fix the preliminary data and the error $\epsilon$ of Theorem~13.10. Suppose that at its simultaneous specialization the earlier lifts and systems in question satisfy
+\[
+ v_p(\iota f^{S'}_{j,z})\ge -B-A\sum_{w\in Q\cup\bar Q}v_p(\psi^j(\gamma_w)-1)
+\]
+with $B,A\ge0$ uniform in the last added prime and the precision $k$. Here $\psi$ is the character attached to $\xi$, and $\gamma_w$ is a tame inertia generator. The constants may depend on the fixed preliminary data. By (13.13) of \cite{exposition} the sum is at most $\epsilon$. Choosing $2rk>B+A\epsilon$ would give $v_p(\iota f_{j,z})\ge0$ simultaneously. This is a sufficient condition for a choice of admissible twist. The uniform lower bound for the depleted, base-normalized values is open.
+
+The denominator in this condition depends on the new prime, since depleting the untwisted value multiplies it by the same two Frobenius determinants. A finite group-ring example measures the effect. Let $G=\langle g\rangle$ be cyclic of order $p^H>1$, let $d=p^{2rk}$ and put $\Theta=d+2-g-g^{-1}\in\mathbb Z_p[G]$. Its value at the trivial character is $d$. At a primitive $\chi(g)=\zeta$ we have $2-\zeta-\zeta^{-1}=-(\zeta-1)^2/\zeta$. For $2rk>2/\varphi(p^H)$ this gives
+\[
+ v_p\bigl(\chi(\Theta)/d\bigr)=2/\varphi(p^H)-2rk.
+\]
+Even an integral group-ring numerator therefore allows unbounded loss after division by its value at the trivial character. Any fixed power of the augmentation parameter $\zeta-1$ contributes only its fixed valuation. For the remaining lifts Corollary~\ref{cor:block-forward} still permits a signed estimate on the product over the invisible systems.
+
 \begin{thebibliography}{9}
-\bibitem{exposition} Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions: a detailed exposition}, 666-page draft, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/0a1458c72049c7d395bdf3f18841fc6af0ffffc2/dirichlet_grh_exposition.pdf}{revision \texttt{0a1458c}}, 6 December 2026.
+\bibitem{exposition} Yutian Li, \emph{Alp\"oge's proof of the generalized Riemann hypothesis for Dirichlet $L$-functions: a detailed exposition}, 666-page draft, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/0263841935dadd838b605851b427e5ff1045be13/dirichlet_grh_exposition.pdf}{revision \texttt{0263841}}, 6 December 2026.
 \bibitem{companion} \emph{Exterior powers on selected theta columns}, 99-page companion, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{revision \texttt{a1a3de85}}, 5 December 2026. Sections 10 and 12--17.
 \bibitem{continuation} \emph{Hecke saturation and the remaining period-support condition}, 24-page continuation, \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/248a2b6a303d006d8f1c3993d2957cb3f9efc03f/research/period-rank-continuation.pdf}{revision \texttt{248a2b6}}, 6 December 2026.
 \bibitem{ars} A. Agashe, K. Ribet and W. Stein, \emph{The modular degree, congruence primes, and multiplicity one}, \href{https://wstein.org/papers/ars-congruence/current.pdf}{author's manuscript}, Definition 4.10.
