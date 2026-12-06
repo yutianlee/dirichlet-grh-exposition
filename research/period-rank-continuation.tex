@@ -39,7 +39,7 @@
 \maketitle
 \begin{abstract}
 We sharpen the relative defect of the old-translate period span to
-$b^{-5+o(1)}$, uniformly on every determinant-character fibre.
+$b^{-10+o(1)}$, uniformly on every allowed determinant-character fibre. The identity term in the finite Bessel character sum accounts for the full leading contribution of each rejected projector.
 We then prove that Schur Hecke products with logarithmic support
 $O(x^{30})$ span the full algebra of spherical eigenvalue tuples
 in the actual source family. The proof uses a positive
@@ -124,7 +124,7 @@ column has a nonzero component on the system in question.
 For the actual constructed family the following statements hold.
 \begin{enumerate}
 \item The old-translate defect satisfies
-$\kappa/D\le b^{-5+o_{Q,d}(1)}$. The same relative bound holds on
+$\kappa/D\le b^{-10+o_{Q,d}(1)}$. The same relative bound holds on
 each determinant fibre of any group of unramified determinant
 characters whose order is prime to $r$.
 \item There is a finite family of source Schur Hecke products
@@ -142,7 +142,7 @@ $\kappa-h$ further columns from the bounded Hecke family.
 Their additional logarithmic squared-norm allowance is
 \begin{equation}\label{eq:continuation-extra-height}
  O\bigl((\kappa-h)bx^{30}\bigr)
-       \le D b^{-4+o_{Q,d}(1)}x^{30}=o(DfaL).
+       \le D b^{-9+o_{Q,d}(1)}x^{30}=o(DfaL).
 \end{equation}
 The simultaneous finite valuation and short-column clearing budget
 is preserved, with an additional index $o(DfaL)$.
@@ -457,87 +457,110 @@ provided the parenthesized expression is positive. This establishes
 the moment estimates and the rank inequality on each determinant fibre.
 
 
-\subsection{Unrounded errors and the relative rank defect}
-\label{sec:unrounded-fibre-defect}
-Put $n_0=m/2$ and let $m_0=q_2(s)$ be the order of the forbidden
-residue characters in the source's construction of the good types.
-For $i=0,1$ set
+\subsection{The identity contribution to the finite Bessel character}
+\label{sec:bessel-identity-defect}
+Let $V_F$ be the span of all old translates of the period columns. Write
+$\kappa=D-\dim V_F$, so $h\le\kappa$. Here $r=k+m-1$, $m=2n_0$,
+$\varrho=n_0-1$, and $N$ is the fine level. Write $m_0=q_2(s)$ for the order of
+the forbidden residue characters at the two old primes. On the determinant fibres let $t$ be the order of the group of unramified
+determinant characters of order prime to $r$. The choice $t=1$ gives the global estimate.
+
+\begin{proposition}[The period defect on each determinant fibre]\label{prop:sharp-defect}
+On the constructed scales the actual old-translate period span satisfies
 \[
- u_i=\frac{\varphi(p_i^r-1)}{r p_i^r},\qquad
- E_i=\min\left(1,\frac{f(1+m_0+2r)}{p_i}+(1-u_i)^f\right),
- \qquad \epsilon_i=\sqrt{2E_i}.
+ \frac{h}{D}\le\frac{\kappa}{D}
+ \ll_{Q,d}\bigl(f(1+m_0+2r)+m\bigr)b^{-10}.
 \]
-Define
-\[
- s_b=(1+b^{-6})\bigl[(1+b^{-9})^2(1+b^{-6})+b^{-10}\bigr],
- \qquad
- c_b=\frac{(\sqrt{s_b}+b^{-15})^2}{1-3n_0 b^{-10}},
-\]
-and put
-\[
- a_b=\left(\frac{N-2}{N-1}\right)^f
-                       -\epsilon_0-\epsilon_1-3b^{-6}.
-\]
-\begin{proposition}[A sharper defect on every determinant fibre]
-\label{prop:sharp-defect}
-For all sufficiently large data, $a_b>0$. For every determinant
-fibre the averaged positive operator constructed above satisfies
-\[
- \operatorname{tr}S_\gamma\ge a_b\frac vt,
- \qquad
- \operatorname{tr}(S_\gamma^2)\le c_b\frac{v^2}{tD}.
-\]
-Consequently
-\[
- \dim V_{F,\gamma}\ge\frac{a_b^2}{c_b}\frac Dt,
- \qquad
- 1-\frac{a_b^2}{c_b}\le b^{-5+o_{Q,d}(1)}.
-\]
-The error is uniform in the determinant fibre and in every freely
-acting twist group allowed by \eqref{fibre-twist-size}. In particular
-$\dim V_F\ge(1-b^{-5+o_{Q,d}(1)})D$.
+For each allowed determinant fibre, the same bound holds for $(D/t-\dim V_{F,\gamma})/(D/t)$. In particular
+$h/D\le b^{-10+o_{Q,d}(1)}$.
 \end{proposition}
 \begin{proof}
-Keep the bad-label probability before rounding it in the source's
-paragraph \emph{The dimension discarded at either level prime}.
-Each rejected central idempotent satisfies $x_i(1)\le E_i$: the
-union bound for forbidden or repeated roots, together with the loss
-from the Green degrees, is $f(1+m_0+2r)/p_i$, and the probability
-that none of the $f$ labels is primitive is $(1-u_i)^f$.
-Use \eqref{fibre-first-moment} on the exact ramified source fibre
-in \eqref{fibre-dimensions}. This gives the displayed first moment.
-The localized second moment \eqref{fibre-second-moment} gives the
-second one with the displayed $c_b$. Since $S_\gamma$ is positive
-and has range $V_{F,\gamma}$, Cauchy--Schwarz on its nonzero
-eigenvalues gives
+Let $\psi^\natural(s)=|G|^{-1}\sum_{g\in G}\psi(gsg^{-1})$
+be the conjugacy average of the finite Bessel character extended by
+zero. It has $\psi^\natural(1)=1$. Write $V_T$ for the volume of
+the integral group in the filling Haar measure. Equations (8.11) and (9.2) of the exposition give
 \[
- \dim V_{F,\gamma}\ge
- \frac{(\operatorname{tr}S_\gamma)^2}
-      {\operatorname{tr}(S_\gamma^2)}
- \ge\frac{a_b^2}{c_b}\frac Dt.
+ \sum_{s\ne1}|\psi^\natural(s)|^2\le\frac{2^{-n_0}}{V_T},
+ \qquad
+ V_T\ge (1-4f b^{-10})^{n_0}\ge\tfrac12
 \]
+for sufficiently large $x$. Indeed, the finite set $T$ has at most
+$4f$ places, all of residue size at least $b^{10}$, and
+$n_0 f b^{-10}\to0$.
 
-Finally $p_i\ge b^{10}$, while $m_0,f,r$ are bounded by powers of
-$x$ with exponents depending only on $Q,d$. The elementary totient
-bound in the same source paragraph gives
-$u_i\gg1/(r^2\log p_i)$. Since $f\ge x^{11}$,
-$r\le3x^5$ and $\log p_i\le11\log b$,
+Let $x_i$ be the rejected central idempotent at $p_i$ and put
+$e_i=x_i(1)$. In the group algebra's coefficient normalization,
+$x_i=x_i^*=x_i^2$ gives $\sum_s|x_i(s)|^2=e_i$.
+The trace formula on the $i$th old-prime factor, localized on a
+determinant fibre as in the localized first moment above, says that its contribution
+divided by $v/t$ is $\sum_s x_i(s)\psi^\natural(\iota_i(s))$,
+where $v$ is the full input dimension and $\iota_i$ sets the other
+factor equal to $1$. Conjugation or inversion of the coefficients
+in this formula gives the same estimate. Separate $s=1$ and apply
+Cauchy--Schwarz to the rest. The resulting upper bound is
 \[
- (1-u_i)^f\le\exp[-c_{Q,d}x/\log b].
+ e_i+\sqrt{e_i(1-e_i)\,2^{-n_0}/V_T}.
 \]
-The parameter hierarchy gives $\log x=o(\log b)$ and
-$x/(\log b)^2\longrightarrow\infty$. Hence
-$E_i\le b^{-10+o_{Q,d}(1)}$ and
-$\epsilon_i\le b^{-5+o_{Q,d}(1)}$.
-Also
+In particular the error after $e_i$ is smaller than $b^{-B}$ for
+every fixed $B>0$, since $\log b=o(m)$.
+
+The comparison of the actual return with the reduced Bessel return
+also has an unrounded bound in the localized first moment above. Its squared error on the level-prime cut is at most
+$9b^{-kf}|\bar R_0|v$. After fibre compression and division by
+$|\bar R_0|(v/t)$ this is at most $9b^{-kf/2}$, since
+$t\le b^{kf/2}$. In the normalized trace, convolution by $x_i$
+therefore costs at most $3b^{-kf/4}$, as does the identity test.
+For the ramified input subspace, positivity bounds each of its rejected traces by the rejected trace on the full fibre, as in \eqref{fibre-first-moment}. The ramified input occupies the fraction
+$((N-2)/(N-1))^f\ge 1-f/(N-1)$ of the fibre. The fitted lower
+bound $N\ge b^m$ makes this additional loss smaller than any
+fixed reciprocal power of $b$. Finally the old-label count gives
 \[
- 1-\left(\frac{N-2}{N-1}\right)^f\le b^{-8},\qquad
- c_b=1+O(b^{-6}+n_0b^{-10})=1+O(b^{-6}).
+ e_i\le f(1+m_0+2r)b^{-10}
+                +\exp(-c_{Q,d}x/\log b).
 \]
-These estimates give $a_b>0$ for large data and the asserted
-relative defect. Summing the fibre estimates gives the final bound.
+The last term is smaller than $b^{-B}$ for fixed $B$, because
+$x/(\log b)^2\to\infty$. Thus the first moment of the positive
+operator $S_\gamma$ above is at least
+$(v/t)(1-O_{Q,d}(f(1+m_0+2r)b^{-10}))$.
+
+We record the second-moment constants to the same accuracy. In the
+open cut estimate, two factors previously rounded to $1+b^{-6}$
+come from the full finite-group mass and the Siegel density away
+from $T$. The former is bounded by $V_T+2^{-n_0}\le1+2^{1-n_0}$
+by the full-group mass and its compact volume bound. The latter is
+at most $1+2^{-\varrho}$ by the Euler product for
+$\zeta_E(3\varrho+4)$. The fitted scalar factor previously rounded
+to $1+b^{-9}$ is bounded by
+$\exp((r-k)2^{1-\varrho}+4f/N)$, by the consecutive-rank sphere
+products and fine-level class count. The product of the
+archimedean zero-frequency allowances is at most $(1+b^{-10})^f$.
+These bounds are given in the exposition's paragraphs on the absolute
+mass at the full finite set, the Siegel bound off $T$, and the
+calculation following (9.47). The nonzero
+frequency error there, relative to the marked-fixer budget, is at most
+$b^{-10}$. Hence the open cut constant can be taken to be
+\[
+ s_*=(1+2^{-\varrho})
+ \left[\exp((r-k)2^{1-\varrho}+4f/N)
+       (1+b^{-10})^f(1+2^{1-n_0})+b^{-10}\right]
+       =1+O((f+1)b^{-10}).
+\]
+The localized second moment bounds passage from the cut to the full return by
+$b^{-15}$ on the square-root scale. The all-places marked fixer is
+already within its full budget. The nonopen contribution costs at most
+the fraction $3n_0b^{-10}$ of the largest normalized fixer mass.
+Consequently the normalized second-moment bound on each fibre is
+\[
+ \operatorname{tr}(S_\gamma^2)
+ \le\frac{v^2}{tD}\,
+       \frac{(\sqrt{s_*}+b^{-15})^2}{1-3n_0b^{-10}}
+ =\frac{v^2}{tD}\bigl(1+O((f+m)b^{-10})\bigr).
+\]
+The rank inequality
+$\operatorname{rank}S_\gamma\ge(\operatorname{tr}S_\gamma)^2/
+\operatorname{tr}(S_\gamma^2)$ gives the asserted relative
+codimension in dimension $D/t$. Taking $t=1$ gives the global result.
 \end{proof}
-
 
 \section{An effective spanning theorem with varying rank and field}
 
@@ -1260,10 +1283,10 @@ Writing $L=\log b$ and using $L\le x^{1/100}$, substitution in
 \]
 Every implied constant here is absolute.  Also
 $R\le2x^6$, $C_*=40b+mt/2=O(b)$, and $B_\infty=O(b)$.
-With Proposition~\ref{prop:sharp-defect}, $\kappa\le D b^{-5+o(1)}$,
+With Proposition~\ref{prop:sharp-defect}, $\kappa\le D b^{-10+o(1)}$,
 \eqref{eq:fill-cost} is therefore
 \[
- O(D b^{-4+o(1)}x^{30})=o(DfaL),\qquad a=xb.
+ O(D b^{-9+o(1)}x^{30})=o(DfaL),\qquad a=xb.
 \]
 This discharges the bounded-height cost of completing the actual
 period span to its visible spherical saturation.  It supplies no
@@ -1421,7 +1444,7 @@ Whittaker rank test.
 
 The defect estimate bounds only the total dimension of zero
 components and of the remaining relations. The number of systems
-is much too large for $\kappa/D\le b^{-5+o(1)}$ to force
+is much too large for $\kappa/D\le b^{-10+o(1)}$ to force
 $\kappa=0$ or $h=0$ by integer rounding. The same remains true
 after localization to determinant fibres. Those estimates do not
 prove \eqref{eq:visibility-test}.
