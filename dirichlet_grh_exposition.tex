@@ -61,7 +61,7 @@ for Dirichlet \(L\)-functions\\[0.45em]
 {\large\normalfont A detailed exposition}}
 \author{Yutian Li\\
   {\small\href{mailto:yutianlee@gmail.com}{\nolinkurl{yutianlee@gmail.com}}}}
-\date{\small 6 December 2026}
+\date{\small 8 December 2026}
 \makeatletter
 \def\ps@grh{\def\@oddhead{\normalfont\footnotesize\itshape\leftmark\hfil}
   \let\@evenhead\@oddhead\def\@oddfoot{\hfil\normalfont\thepage\hfil}
@@ -169,11 +169,11 @@ at its abscissa of convergence, by Landau's theorem. The residue
 formula there has the wrong sign for a nonnegative integral.
 Proposition~\ref{prop:analytic-criterion} shows that the same argument
 allows gaps between cutoffs and a smaller set of primes \(d\).
-Corollary~\ref{cor:fourth-power-grh} gives a further sufficient
-condition using a signed average at fourth powers. Following
-Holtz~\cite{holtz2026}, Lemma~\ref{lem:fourth-power-mean} passes
-from this discrete average to the signed mean in
-Proposition~\ref{prop:analytic-criterion}.
+Corollary~\ref{cor:signed-fourth-powers} uses Holtz's quadrature
+\cite[Lemma~2.1]{holtz} to pass from a signed sum at fourth powers
+to the continuous mean in Proposition~\ref{prop:analytic-criterion}.
+Proposition~\ref{prop:alternative-prime-estimates} expresses that sum
+in terms of the two-cutoff arithmetic data with a bounded total error.
 
 \subsection*{How a determinant bounds the prime sum}
 Fix \(d\). In each interval \([16^k,16^{k+1}]\) one can select a fourth
@@ -298,8 +298,8 @@ estimates. The remaining parts prove the dimension estimate by period
 and trace calculations (Part~\ref{part:periods}), bound the index
 of the integral Hecke eigenspaces (Part~\ref{part:galois}), prove
 local divisibility (Part~\ref{part:localtheta}), and estimate the
-completed determinant (Part~\ref{part:height}). Each proof records
-the related Lean source and indicates departures from the formal
+completed determinant (Part~\ref{part:height}). The proof notes
+identify the related Lean sources and explain differences from the formal
 argument \cite{lean}. The heading \emph{Lean,
 formal context} gives the formal result to which the argument contributes.
 Appendix~\ref{full:formal} records the source revisions and classical inputs.
@@ -799,120 +799,72 @@ Here convexity and the exceptional-prime count weaken both hypotheses.
 The real-axis test is \src{Lib/Analytic/Landau}{217}{IsPolar.landau}}
 \end{proof}
 
-\subsection{Signed sampling on fourth powers}
-
-Holtz~\cite[Theorem~1.1 and Lemma~2.1]{holtz2026} gives a criterion
-for the Riemann hypothesis using a signed average at fourth powers.
-The following interpolation argument places that hypothesis within
-Proposition~\ref{prop:analytic-criterion}, at the fixed modulus
-\(Q=18480q\) needed for Dirichlet characters.
-
-\begin{lemma}[Signed fourth-power interpolation]\label{lem:fourth-power-mean}
-Fix \(Q,d\), write \(R=R_{d,Q}\), and set
+\begin{corollary}[Signed fourth-power criterion]\label{cor:signed-fourth-powers}
+Let \(q\ge1\), \(Q=18480q\), and let \(\mathcal G\) be a set of primes
+\(d\equiv Q/2-1\pmod Q\), as in Proposition~\ref{prop:analytic-criterion}.
+For each \(d\in\mathcal G\) write \(R=R_{d,Q}\). Suppose that for every
+\(\varepsilon>0\) and all sufficiently large integers \(T\),
 \[
- f(t)=4t^3R(t^4),\qquad
- B_N=\sum_{j=1}^N f(j),\qquad B_0=0.
+ S(T):=\sum_{1\le j\le T}4j^3R(j^4)\le C_{d,Q,\varepsilon}T^{2+\varepsilon}.
 \]
-For every integer \(N\ge2\) and every \(0\le r\le1\),
-\begin{align}\label{eq:fourth-power-mean}
- \int_1^{(N+r)^4}R(y)\,dy
- ={}&\frac{(1-r)^2}{2}B_{N-1}
-   +\left(\frac12+r-r^2\right)B_N
-   +\frac{r^2}{2}B_{N+1}\notag\\
- &-\frac{f(1)}2+O_{Q,d}(N^2).
-\end{align}
-Consequently, if for every \(\varepsilon>0\) one has
-\(B_N\le C_{Q,d,\varepsilon}N^{2+\varepsilon}\) for all sufficiently
-large integers \(N\), then
+Then for all sufficiently large real \(Y\),
 \[
  P(Y)=\frac1Y\int_1^Y R(y)\,dy
- \le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon/4}
- \qquad(Y\ \text{sufficiently large}).
+ \le C'_{d,Q,\varepsilon}Y^{-1/2+\varepsilon/4}.
 \]
-\end{lemma}
-\begin{proof}
-The function \(R\) is locally absolutely continuous. In the variation
-estimates below, derivatives denote their right-continuous
-representatives, and \(\operatorname{Var}_I\) denotes total variation
-on the interval \(I\). Since \(A_Q\) is nondecreasing and
-\(A_Q(y)=O_{Q,d}(y)\), the formula
-\[
- R'(y)=A_Q(y)y^{-2}-\mu_Qy^{-1}
-\]
-gives
-\[
- \sup_{Y\le y\le16Y}|R'(y)|
- +\operatorname{Var}_{[Y,16Y]}R'=O_{Q,d}(Y^{-1}).
-\]
-Indeed, the increase of \(A_Q\) is \(O_{Q,d}(Y)\), while the
-supremum and variation of \(y^{-2}\) are \(O(Y^{-2})\).
-Also \(R=O_{Q,d}(1)\) by Lemma~\ref{lem:tail}, and its variation
-on this interval is \(O_{Q,d}(1)\). Therefore
-\[
- f'(t)=12t^2R(t^4)+16t^6R'(t^4),\qquad
- \operatorname{Var}_{[J,2J]}f'=O_{Q,d}(J^2).
-\]
-Let \(L\) be the piecewise linear interpolant through \((j,f(j))\)
-for positive integers \(j\). On each unit interval its slope is
-the mean of \(f'\). Subtracting the chord therefore bounds the
-integral of \(|f-L|\) by the variation of \(f'\) there. Summing
-over dyadic intervals, including the last partial interval, gives
-\[
- \int_1^{N+r}(f-L)\,dt=O_{Q,d}(N^2).
-\]
-The integral of \(L\) through \(N\) is
-\((B_N+B_{N-1})/2-f(1)/2\). Its integral from \(N\) to \(N+r\) is
-\(rf(N)+r^2(f(N+1)-f(N))/2\).
-Substituting \(f(N)=B_N-B_{N-1}\), and then \(y=t^4\), proves
-\eqref{eq:fourth-power-mean}. The three coefficients of the partial
-sums are nonnegative and sum to one. Their upper bounds thus give
-an upper bound \(O_{Q,d,\varepsilon}(N^{2+\varepsilon})\) for the
-integral. Take \(N=\lfloor Y^{1/4}\rfloor\) and
-\(r=Y^{1/4}-N\), and divide by \(Y\).
-\proofcode{, comparison}{This interpolation proof is an additional
-classical argument. The cited formal criterion uses pointwise bounds;
-see \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}}
-\end{proof}
-
-\begin{corollary}[A fourth-power criterion for Dirichlet zeros]
-\label{cor:fourth-power-grh}
-Let \(q\ge1\), put \(Q=18480q\), and let \(\mathcal G\) be a set of
-primes \(d\equiv Q/2-1\pmod Q\) whose exponent \(\delta\) in
-Proposition~\ref{prop:analytic-criterion} is one. Suppose that, for each
-\(d\in\mathcal G\) and each \(\varepsilon>0\),
-\begin{equation}\label{eq:fourth-power-criterion}
- \sum_{j=1}^N4j^3R_{d,Q}(j^4)
- \le C_{Q,d,\varepsilon}N^{2+\varepsilon}
-\end{equation}
-for all sufficiently large integers \(N\). The constant and starting
-scale may depend on \(Q,d,\varepsilon\).
-Then every \(L(s,\chi)\), \(\chi\bmod q\), has no zero in
-\(\Re s>1/2\), and every zero in the open critical strip has real
-part \(1/2\).
+In particular, the zero-exclusion conclusion of the proposition holds
+with the same \(\delta\).
 \end{corollary}
 \begin{proof}
-For a real \(\sigma>1/2\), choose
-\(0<\varepsilon<4(\sigma-1/2)\). Lemma~\ref{lem:fourth-power-mean}
-gives
+We adapt the quadrature argument of Olga Holtz \cite[Lemma~2.1]{holtz}.
+The tail integral in Lemma~\ref{lem:tail} gives a bounded, locally
+absolutely continuous \(R\) with right derivative \(D(y)=A_Q(y)y^{-2}-\mu_Q/y\).
+On \([U,16U]\), \(U\ge1\), the nondecreasing count \(A_Q\) has
+supremum and total variation \(O_{d,Q}(U)\). Since \(y^{-2}\) has
+supremum and variation \(O(U^{-2})\), the product rule for variation
+gives \(\sup|D|+\operatorname{Var}D\ll_{d,Q}U^{-1}\), including all
+jumps. Integration gives \(\operatorname{Var}R\ll_{d,Q}1\).
+
+Set \(F(t)=4t^3R(t^4)\). Its right derivative is
 \[
- \max(P(Y),0)Y^{-\sigma}
- \ll_{Q,d,\varepsilon}Y^{-\sigma-1/2+\varepsilon/4},
+ F'_+(t)=12t^2R(t^4)+16t^6D(t^4).
 \]
-which is integrable at infinity. Its integral on each compact
-interval is finite since \(R\) is continuous.
-Proposition~\ref{prop:analytic-criterion} with \(\delta=1\)
-proves the assertion.
-\proofcode{, comparison}{The sampled hypothesis implies the signed
-mean condition proved above. The corresponding pointwise formal
-criterion is
-\src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}}
+On \([J,2J]\) take \(U=J^4\). The substitution \(y=t^4\) preserves
+variation on the corresponding intervals, and the supremum and
+variation of \(t^k\) are \(O(J^k)\) for \(k=2,6\). Hence
+\(\sup|F'_+|+\operatorname{Var}F'_+\ll_{d,Q}J^2\).
+On each unit interval the chord of \(F\) has slope equal to the
+mean of its derivative. The derivative of \(F\) minus this slope is
+bounded almost everywhere by the variation of \(F'_+\) there.
+Integrating from the left endpoint bounds the distance to the chord,
+and hence the trapezoidal error, by that variation.
+Summing on dyadic blocks up to \(T\), including the last partial block,
+costs \(O_{d,Q}(T^2)\). Writing \(H(v)=\int_1^v F(t)\,dt\) for \(v\ge1\),
+we obtain for integers \(T\ge2\)
+\[
+ \int_1^T F(t)\,dt
+ =\tfrac12\bigl(S(T)+S(T-1)-F(1)\bigr)+O_{d,Q}(T^2).
+\]
+
+The hypothesis gives \(H(T)\le C T^{2+\varepsilon}\) for large integers
+\(T\). For \(0\le\theta\le1\), the derivative bound gives
+\(H(T+\theta)-H(T)=\theta F(T)+O_{d,Q}(T^2)\), uniformly in \(\theta\).
+Subtracting \(\theta\) times this identity at \(\theta=1\) yields
+\[
+ H(T+\theta)=(1-\theta)H(T)+\theta H(T+1)+O_{d,Q}(T^2).
+\]
+Both endpoint coefficients are nonnegative, so \(H(v)\le C'v^{2+\varepsilon}\)
+for all sufficiently large real \(v\). Now \(y=t^4\) gives
+\(P(Y)=H(Y^{1/4})/Y\), as claimed. For \(\sigma>1/2\) choose
+\(0<\varepsilon<4(\sigma-1/2)\). Then
+\(\int_1^\infty\max(P(Y),0)Y^{-\sigma}\,dY<\infty\), as required
+by Proposition~\ref{prop:analytic-criterion}.
 \end{proof}
 
-The same interpolation gives the conclusion of
-Proposition~\ref{prop:analytic-criterion} for its other values of
-\(\delta\). The pointwise estimate \eqref{eq:introbound} implies
-\eqref{eq:fourth-power-criterion} by summation, whereas the latter
-allows cancellation between scales.
+A direct arithmetic estimate for the signed sum \(S(T)\) remains
+unproved by this quadrature argument. Proposition~\ref{prop:rbound}
+below proves a stronger pointwise bound, which also implies the
+displayed hypothesis by summation.
 
 % Local spacing for the closely spaced displays and source notes in Part II.
 \begingroup
@@ -1927,7 +1879,7 @@ The bound \(c\) in \eqref{eq:c} and the index \(\delta\) in
 space \(V\). Proposition~\ref{prop:lower} completes the selected
 family to a basis, and \eqref{eq:rank} controls the resulting cost.
 
-The comparison in \cite[Proposition~5.1]{holtz2026} identifies a
+The comparison in \cite[Proposition~5.1]{holtz} identifies a
 possible alternative. To replace the completion step, it would
 suffice to prove, uniformly on the constructed scales,
 \[
@@ -1958,7 +1910,18 @@ See \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/248a2b6a303
 
 Group the systems by old type and base-change determinant. Mixed
 packets with at most $b^{10-\varepsilon}$ visible systems together
-cost $o(nfaL)$ for each fixed $\varepsilon>0$. For a single mixed residual pair, a congruence ideal and four untwisted principal minors bound the local loss. On larger mixed blocks one may take the full determinant and divide out the invisible systems. At the last lift both groups are definite. An eigenvalue of the untwisted theta Gram operator clears every prescribed ratio of twisted to untwisted standard $L$-values on its spherical system, at total cost $o(nfaL)$ on the invisible systems. For $j<m$ the Euler factors above the coefficient prime cancel. The signed bound for the remaining global ratios at the exceptional primes is open. See
+cost $o(nfaL)$ for each fixed $\varepsilon>0$. For a single mixed
+residual pair, a congruence ideal and four untwisted principal minors
+bound the local loss. On larger mixed blocks one may take the full
+determinant and divide out the invisible systems. At the last lift
+both groups are definite. An eigenvalue of the untwisted theta Gram
+operator clears the prescribed ratios of twisted to untwisted standard
+$L$-values on its spherical system at coefficient primes away from the
+twist conductor. The total cost on the invisible systems is $o(nfaL)$.
+For $j<m$ the Euler factors above the coefficient prime cancel. It
+remains to bound the signed sum of valuations of the resulting global
+ratios on the invisible systems of the remaining large mixed blocks,
+at the exceptional primes including the support of the scalar witnesses. See
 \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/bef6c8e2ab192705c6ff4a72b69dbf34cf0d40c1/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space}, Corollary~10.3 and Propositions~11.1--11.3}.
 The proof of Theorem~\ref{thm:arith} uses Proposition~\ref{prop:lower}.
 
@@ -2103,13 +2066,14 @@ by Lemma~\ref{lem:tail}. The first hypothesis therefore gives
 For the second, the fibre identity and the prescribed error at
 \(x=j^4\) give
 \[
- \sum_{j_0\le j\le T}4j^3
- \left(R_Q(j^4)-\frac{S_{j^4}}{a_{j^4}B_{j^4}}\right)
- =O_{Q,d}(1),
+ \left|\sum_{j_0\le j\le T}4j^3
+ \left(R_Q(j^4)-\frac{S_{j^4}}{a_{j^4}B_{j^4}}\right)\right|
+ \le 4\sum_{j=j_0}^T j^{-5}\le 4\sum_{j=j_0}^\infty j^{-5}.
 \]
-since \(\sum_{j\ge j_0}j^3(j^4)^{-2}<\infty\).
-Adding the finitely many initial terms and applying
-Lemma~\ref{lem:fourth-power-mean} proves the condition on \(P\).
+The initial terms \(j<j_0\) contribute a fixed constant. Thus
+\eqref{eq:arithmetic-fourth-mean} is equivalent to the one-sided
+hypothesis of Corollary~\ref{cor:signed-fourth-powers} for this \(d\).
+The corollary gives the required bound on \(P\).
 
 For the third, let \(Tf(y)=f(\lambda y)\). The operator
 \((T-1)(T-\lambda^{-1})\) sends \((1/n-1/y)_+\) to \(k_y(n)\) and
@@ -2127,8 +2091,8 @@ positive part of the mean has the required Mellin integral.
 \src{New/Reduction/OneSidedBound}{200}{eventually_primeRemainder_le_rpow}
 and \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}.
 The first two alternatives take a signed mean before applying Landau's
-theorem; the fourth-power interpolation is proved in
-Lemma~\ref{lem:fourth-power-mean}. The third uses two dilations
+theorem. Corollary~\ref{cor:signed-fourth-powers} proves the
+fourth-power interpolation. The third uses two dilations
 to eliminate the centering constant}
 \end{proof}
 \par\endgroup
@@ -6415,15 +6379,42 @@ and outer variables \(y'\). In these coordinates the quadric measure is
 \]
 where \(\beta_0\) is the orbit value and \(Q\) denotes the form on
 the complementary coordinates in the given value-line normalization.
-This identity follows by Fubini disintegration of a sum of orthogonal
-forms. It holds at the specified value: for a compactly supported
-locally constant test the block density is continuous. Away from the
-origin this follows by solving in a coordinate with nonzero derivative.
-At the origin the test is constant on a small ball, whose continuous
-density is the unit-box series above after scaling. Products of such
-tests suffice on a split product. Integrating over the compact outer
-support preserves continuity, so agreement almost everywhere gives
-agreement at \(\beta_0\).
+To obtain the identity at the specified value, we use Jos\'e Brox's
+hyperbolic coordinates \cite[\S\S1--2]{broxcoarea}. At this split
+pair \(A=F\times F\), the block norm is \(x\cdot y\) for
+\(x,y\in F^d\). The skew unit \(\delta=(e,-e)\),
+\(e\in\mathcal O_F^\times\), identifies its scalar value \(t\) with
+\(\delta(t,t)\). This preserves Haar measure since both integral value
+lattices have mass one. The split coordinates likewise give the
+prescribed product measure, with \(\operatorname{vol}(\mathcal O_F)=1\).
+
+Use the first two coordinates of the block, available since \(d=2m+4\ge2\).
+Put \(a=(x_1,x_2)\) and \(\|a\|=\max(|x_1|_F,|x_2|_F)\). For
+\(a\ne0\), interchange the first two entries of both vectors when
+necessary so that \(|x_1|_F=\|a\|\). Subtract the contribution of
+the remaining coordinates from the prescribed scalar value and call the
+difference \(h\). The chart
+\[
+ (y_1,y_2)=(h/x_1-x_2s,\,x_1s),\qquad s\in F,
+\]
+gives \(x_1y_1+x_2y_2=h\). Its determinant in \((h,s)\) is
+\((1/x_1)x_1=1\). Since \(a=0\) is Haar-null, Fubini gives the
+disintegration with \(ds\) and product measure in the remaining variables.
+
+For a compactly supported continuous test, take \(C\) bounding both
+\(y\)-coordinates on its support. Then \(|s|_F\le C/\|a\|\) for every
+value \(h\). This \(s\)-ball has measure at most \(C/\|a\|\), integrable
+on the bounded \(a\)-range since \(\{\|a\|\le q^{-j}\}\) has measure
+\(q^{-2j}\) for residue cardinality \(q\). All other free coordinates
+range over a compact set. The chart is continuous in \(h\) for each
+\(a\ne0\), so dominated convergence gives continuity of the density,
+including at zero and after integration in \(y',u\). Agreement with
+the prescribed continuous quadric disintegration almost everywhere thus
+gives agreement at \(\beta_0\), since value-line Haar measure has full
+support. The same chart applies factor by factor to the
+\hyperref[moment-all-place-block]{blocks at all places in \(T\)} below,
+where integral trace-dual bases give the same dot product at unramified
+quadratic factors and \(\delta^{-1}\) identifies the integral value lattices.
 \Slink{Lib/DiscreteSeries/Bruhat/QuadricBlocks}{L224-L263}{Disintegration in a block},
 \Slink{New/Spanning/Frames/QuadricVolumes}{L48-L121}{Coordinate sizes and blocks}.
 
@@ -59929,15 +59920,14 @@ of Jacobi sums at large primes, as in Rubin's construction for
 Gauss sums \cite{rubingauss}.
 
 \paragraph{References to the Lean proof.}
-Each numbered theorem, lemma, proposition and corollary with a proof has
-a Lean citation at the end of that proof. A citation marked
+The source notes at the ends of proofs cite the corresponding formal
+arguments. A citation marked
 \emph{formal context} gives the source passage for the surrounding
 argument or the formal conclusion in which the calculation is used.
 Several intermediate lemmas in the prose break up a single formal
 argument and have no separately named Lean counterpart. Each link points to the cited lines in a fixed revision of the source.
-The fourth-power interpolation in Lemma~\ref{lem:fourth-power-mean}
-is an additional classical argument inspired by \cite{holtz2026};
-its source note identifies the formal criterion to which it leads.
+Corollary~\ref{cor:signed-fourth-powers} gives a classical quadrature
+proof following Holtz \cite[Lemma~2.1]{holtz}.
 The readable Lean project \cite{lean} contains the background results in
 \nolinkurl{grh/src/Lib/} and the proof in \nolinkurl{grh/src/New/}.
 Its main statements and their proofs are collected in
@@ -60061,6 +60051,10 @@ Studies 129, Princeton University Press, 1993.
 \bibitem[BC09]{brinonconrad} O. Brinon and B. Conrad, \emph{CMI Summer
 School Notes on \(p\)-adic Hodge Theory}, 2009.
 \href{https://math.stanford.edu/~conrad/papers/notes.pdf}{Authors' text}.
+
+\bibitem[Brox26]{broxcoarea} J. Brox, \emph{Local norm-fiber coarea and
+isolated Fourier estimate}, \S\S1--2, 2026.
+\href{https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-local-norm-fiber-coarea.md}{Author's note}.
 
 \bibitem[Bro82]{browncohomology} K. S. Brown, \emph{Cohomology of Groups},
 Graduate Texts in Mathematics \textbf{87}, Springer, 1982.
@@ -60235,9 +60229,10 @@ congruence ideals and Selmer groups, \emph{J. Inst. Math. Jussieu}
 \textbf{19} (2020), 1521--1572.
 \href{https://doi.org/10.1017/S1474748018000476}{DOI}.
 
-\bibitem[Hol26]{holtz2026} O. Holtz,
-The Riemann Hypothesis for humans, preprint, 2026.
-\href{https://arxiv.org/abs/2612.03144v1}{arXiv:2612.03144v1}.
+\bibitem[Hol26]{holtz} O. Holtz, \emph{The Riemann Hypothesis for humans},
+arXiv:2612.03144v1 (2026).
+\href{https://arxiv.org/html/2612.03144v1\#S2}{Lemma~2.1} and
+\href{https://arxiv.org/html/2612.03144v1\#S5}{Proposition~5.1}.
 
 \bibitem[HL00]{honoldlandjev} T. Honold and I. Landjev,
 Linear codes over finite chain rings, \emph{Electron. J. Combin.}
