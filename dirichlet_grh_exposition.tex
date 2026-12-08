@@ -41162,6 +41162,45 @@ have integer entries.  Consequently multiplying any integral
 minor-product polynomial by $h$ puts it in the polynomial
 image of an integral Weyl vector.
 
+We compute \(h\) by Gaussian integration. The resulting hook identity
+is Theorem~4 of Dehaye and Fr\"ohlich \cite[\S4.2]{dehayefrohlich}.
+At one embedding take a diagram with row lengths
+\(\lambda_1\ge\cdots\ge\lambda_N\ge\lambda_{N+1}=0\), padded by
+zero rows if necessary. Write \(\Delta_j\) for the leading minor of
+order \(j\) and \(P_\lambda=\prod_{j=1}^N\Delta_j^{\lambda_j-\lambda_{j+1}}\).
+Only the leading \(N\times N\) square is needed. Let \(Z\) be such a
+matrix with independent entries of density \(\pi^{-1}e^{-|z|^2}\,d^2z\).
+Since \(\mathbb E[z^a\bar z^b]=\mathbf1_{a=b}\,a!\) and \(P_\lambda\)
+has real coefficients, \(P_\lambda(\partial)P_\lambda(0)=\mathbb E|P_\lambda(Z)|^2\).
+
+Write \(Z=UR\) with \(R\) upper triangular and \(R_{ii}>0\).
+Left unitary invariance makes \(U\) Haar on \(U(N)\) and independent
+of \(R\). In column Gram--Schmidt, conditional on the preceding columns,
+\(R_{ii}^2\) is the squared norm of a standard complex Gaussian in
+dimension \(N-i+1\). Thus the diagonal squares are independent with
+laws \(\mathrm{Gamma}(N-i+1,1)\). Triangularity gives
+\(\Delta_j(Z)=\Delta_j(U)\prod_{i\le j}R_{ii}\).
+The tensor of the unit wedges \(e_1\wedge\cdots\wedge e_j\), taken
+with multiplicities \(\lambda_j-\lambda_{j+1}\), is a unit highest
+weight vector \(v\) in the irreducible module \(V_\lambda\).
+Hence \(P_\lambda(U)=\langle v,Uv\rangle\), and Schur orthogonality
+gives \(\mathbb E|P_\lambda(U)|^2=1/\dim V_\lambda\).
+Put \(\beta_i=\lambda_i+N-i\). The gamma moments and Weyl's
+dimension formula now give
+\[
+ P_\lambda(\partial)P_\lambda(0)
+ =\frac{1}{\dim V_\lambda}\prod_{i=1}^N\frac{\beta_i!}{(N-i)!}
+ =\frac{\prod_i\beta_i!}{\prod_{i<j}(\beta_i-\beta_j)}
+ =\prod_{\square\in\lambda}\operatorname{hook}_\lambda(\square).
+\]
+Indeed the hook of a box counts the box itself and the boxes to its
+right and below. In row \(i\) these lengths run through
+\(\{1,\ldots,\beta_i\}\) with the values \(\beta_i-\beta_j\)
+for \(j>i\) omitted. The variables at distinct embeddings are
+disjoint, so \(h=\prod_\tau\prod_{\square\in\lambda_\tau}
+\operatorname{hook}_{\lambda_\tau}(\square)\), with an empty diagram
+contributing one.
+
 Apply this observation to the remaining $d_0$ boxes of the
 determinant-free diagram.  Inserting fixed leading exterior
 vectors into every column carries its integral Weyl module
@@ -60118,6 +60157,11 @@ centre de Bernstein, \emph{J. reine angew. Math.} \textbf{508} (1999), 61--83.
 3rd ed., revised by H. L. Montgomery, Graduate Texts in Mathematics 74,
 Springer, 2000.
 \href{https://link.springer.com/book/9780387950976}{Publisher's edition}.
+
+\bibitem[DF26]{dehayefrohlich} P.-O. Dehaye and M. Fr\"ohlich,
+\emph{Normalizations and recursions in the Lean proof of GRH},
+arXiv:2612.04205v1 (2026).
+\href{https://arxiv.org/html/2612.04205v1\#S4.SS2}{\S4.2, Theorem~4}.
 
 \bibitem[DE09]{deitmarechterhoff} A. Deitmar and S. Echterhoff,
 \emph{Principles of Harmonic Analysis}, Universitext, Springer, 2009.
