@@ -14,7 +14,7 @@
 \setlength{\emergencystretch}{2em}\raggedbottom
 \title{Congruence modules for the visible period space\\[3pt]\large Auxiliary returns and the selected determinant}
 \author{Research note accompanying the Dirichlet GRH exposition}
-\date{6 December 2026}
+\date{8 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -2516,6 +2516,49 @@ compatibilities, including $\mathrm NP\equiv1\pmod{p^N}$ at the fixed depth $N$.
 Its ties impose unramifiedness at both new places, so at every
 torsion level the tied groups identify with the old ones. The first-prime conditions in Theorem~13.7 are inherited. In Theorem~13.9 the added place gives two linear factors with unit linear coefficient per Euler exponent. Its additional weighted Gauss valuation is at most $2r_i\rho$ for a list of length $r_i$ and radius parameter $\rho$. The choice of $s_0$ covers this contribution and the enlarged number of Selmer variables. Rerun Theorem~13.10 on the enlarged tied set. All required powers of this one specialization ramify at $P$ and $\bar P$, and their two untwisted Euler determinants have valuation at least $rk$ each. The choice of $k$ can be made after fixing the preliminary tied set, the depth and the bound for the character order.
 \end{proof}
+
+\begin{corollary}[A product test at one coefficient place]
+\label{cor:depleted-product}
+Fix an embedding $\iota$ above $p$, the preliminary data of
+Proposition~\ref{prop:extra-pair}, and the mixed blocks
+$\mathcal B_j$ in Corollary~\ref{cor:block-forward}. For each precision
+$k\ge1$ choose an admissible twist $\xi_k$ by
+Proposition~\ref{prop:extra-pair}, and write $S'_k$ for its omission set.
+Form the product over the earlier lifts
+\[
+ G(\xi_k)=\prod_{j<m}\prod_{B\in\mathcal B_j}\prod_{z\in I_B}
+                  f_{j,z}(\xi_k)^{d_B},
+ \qquad H=\sum_{j<m}\delta_j .
+\]
+Write $G^{S'_k}(\xi_k)$ for the same product with every ratio depleted
+at $S'_k$. If $H>0$ and
+\[
+ \liminf_{k\to\infty}
+ \frac{\log|\iota G^{S'_k}(\xi_k)|_p}{k\log p}<2rH ,
+\]
+then $\log|\iota G(\xi_k)|_p<0$ for infinitely many $k$.
+For $H=0$ the product is one.
+\end{corollary}
+\begin{proof}
+Sum Proposition~\ref{prop:forward-depletion} over the displayed product.
+Each factor contributes at least $2rk$ to the sum of valuations at
+the added pair. The other Euler determinants have nonnegative
+valuation. Counting multiplicities gives
+\[
+ \log|\iota G(\xi_k)|_p
+ \le \log|\iota G^{S'_k}(\xi_k)|_p-2rkH\log p .
+\]
+Along a subsequence the right side is at most $-c k\log p$ for some
+$c>0$. This proves the assertion before subtracting the nonnegative
+determinant term $q_vD_{\mathcal B,v}$ in Corollary~\ref{cor:block-forward}.
+\end{proof}
+
+This condition permits cancellation between systems and between lifts
+at the same place. The twist and omission set in the two products come
+from the same choice at precision $k$. The strict slope bound for the
+automorphic values remains open. To apply Corollary~\ref{cor:block-forward},
+the choices at the coefficient places must also satisfy its simultaneous
+twist and scalar-witness hypotheses.
 
 \paragraph{What the added pair would have to control.} Fix the preliminary data and the error $\epsilon$ of Theorem~13.10. Suppose that at its simultaneous specialization the earlier lifts and systems in question satisfy
 \[
