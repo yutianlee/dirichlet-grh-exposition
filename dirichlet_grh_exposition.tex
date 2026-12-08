@@ -6191,15 +6191,42 @@ and outer variables \(y'\). In these coordinates the quadric measure is
 \]
 where \(\beta_0\) is the orbit value and \(Q\) denotes the form on
 the complementary coordinates in the given value-line normalization.
-This identity follows by Fubini disintegration of a sum of orthogonal
-forms. It holds at the specified value: for a compactly supported
-locally constant test the block density is continuous. Away from the
-origin this follows by solving in a coordinate with nonzero derivative.
-At the origin the test is constant on a small ball, whose continuous
-density is the unit-box series above after scaling. Products of such
-tests suffice on a split product. Integrating over the compact outer
-support preserves continuity, so agreement almost everywhere gives
-agreement at \(\beta_0\).
+To obtain the identity at the specified value, we use Jos\'e Brox's
+hyperbolic coordinates \cite[\S\S1--2]{broxcoarea}. At this split
+pair \(A=F\times F\), the block norm is \(x\cdot y\) for
+\(x,y\in F^d\). The skew unit \(\delta=(e,-e)\),
+\(e\in\mathcal O_F^\times\), identifies its scalar value \(t\) with
+\(\delta(t,t)\). This preserves Haar measure since both integral value
+lattices have mass one. The split coordinates likewise give the
+prescribed product measure, with \(\operatorname{vol}(\mathcal O_F)=1\).
+
+Use the first two coordinates of the block, available since \(d=2m+4\ge2\).
+Put \(a=(x_1,x_2)\) and \(\|a\|=\max(|x_1|_F,|x_2|_F)\). For
+\(a\ne0\), interchange the first two entries of both vectors when
+necessary so that \(|x_1|_F=\|a\|\). Subtract the contribution of
+the remaining coordinates from the prescribed scalar value and call the
+difference \(h\). The chart
+\[
+ (y_1,y_2)=(h/x_1-x_2s,\,x_1s),\qquad s\in F,
+\]
+gives \(x_1y_1+x_2y_2=h\). Its determinant in \((h,s)\) is
+\((1/x_1)x_1=1\). Since \(a=0\) is Haar-null, Fubini gives the
+disintegration with \(ds\) and product measure in the remaining variables.
+
+For a compactly supported continuous test, take \(C\) bounding both
+\(y\)-coordinates on its support. Then \(|s|_F\le C/\|a\|\) for every
+value \(h\). This \(s\)-ball has measure at most \(C/\|a\|\), integrable
+on the bounded \(a\)-range since \(\{\|a\|\le q^{-j}\}\) has measure
+\(q^{-2j}\) for residue cardinality \(q\). All other free coordinates
+range over a compact set. The chart is continuous in \(h\) for each
+\(a\ne0\), so dominated convergence gives continuity of the density,
+including at zero and after integration in \(y',u\). Agreement with
+the prescribed continuous quadric disintegration almost everywhere thus
+gives agreement at \(\beta_0\), since value-line Haar measure has full
+support. The same chart applies factor by factor to the
+\hyperref[moment-all-place-block]{blocks at all places in \(T\)} below,
+where integral trace-dual bases give the same dot product at unramified
+quadratic factors and \(\delta^{-1}\) identifies the integral value lattices.
 \Slink{Lib/DiscreteSeries/Bruhat/QuadricBlocks}{L224-L263}{Disintegration in a block},
 \Slink{New/Spanning/Frames/QuadricVolumes}{L48-L121}{Coordinate sizes and blocks}.
 
@@ -59799,6 +59826,10 @@ Studies 129, Princeton University Press, 1993.
 \bibitem[BC09]{brinonconrad} O. Brinon and B. Conrad, \emph{CMI Summer
 School Notes on \(p\)-adic Hodge Theory}, 2009.
 \href{https://math.stanford.edu/~conrad/papers/notes.pdf}{Authors' text}.
+
+\bibitem[Brox26]{broxcoarea} J. Brox, \emph{Local norm-fiber coarea and
+isolated Fourier estimate}, \S\S1--2, 2026.
+\href{https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-local-norm-fiber-coarea.md}{Author's note}.
 
 \bibitem[Bro82]{browncohomology} K. S. Brown, \emph{Cohomology of Groups},
 Graduate Texts in Mathematics \textbf{87}, Springer, 1982.
