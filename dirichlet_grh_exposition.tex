@@ -61,7 +61,7 @@ for Dirichlet \(L\)-functions\\[0.45em]
 {\large\normalfont A detailed exposition}}
 \author{Yutian Li\\
   {\small\href{mailto:yutianlee@gmail.com}{\nolinkurl{yutianlee@gmail.com}}}}
-\date{\small 29 November 2026}
+\date{\small 8 December 2026}
 \makeatletter
 \def\ps@grh{\def\@oddhead{\normalfont\footnotesize\itshape\leftmark\hfil}
   \let\@evenhead\@oddhead\def\@oddfoot{\hfil\normalfont\thepage\hfil}
@@ -169,6 +169,11 @@ at its abscissa of convergence, by Landau's theorem. The residue
 formula there has the wrong sign for a nonnegative integral.
 Proposition~\ref{prop:analytic-criterion} shows that the same argument
 allows gaps between cutoffs and a smaller set of primes \(d\).
+Corollary~\ref{cor:signed-fourth-powers} uses Holtz's quadrature
+\cite[Lemma~2.1]{holtz} to pass from a signed sum at fourth powers
+to the continuous mean in Proposition~\ref{prop:analytic-criterion}.
+Proposition~\ref{prop:alternative-prime-estimates} expresses that sum
+in terms of the two-cutoff arithmetic data with a bounded total error.
 
 \subsection*{How a determinant bounds the prime sum}
 Fix \(d\). In each interval \([16^k,16^{k+1}]\) one can select a fourth
@@ -293,8 +298,9 @@ estimates. The remaining parts prove the dimension estimate by period
 and trace calculations (Part~\ref{part:periods}), bound the index
 of the integral Hecke eigenspaces (Part~\ref{part:galois}), prove
 local divisibility (Part~\ref{part:localtheta}), and estimate the
-completed determinant (Part~\ref{part:height}). Each proof identifies
-the corresponding Lean source \cite{lean}. The heading \emph{Lean,
+completed determinant (Part~\ref{part:height}). The proof notes
+identify the related Lean sources and explain differences from the formal
+argument \cite{lean}. The heading \emph{Lean,
 formal context} gives the formal result to which the argument contributes.
 Appendix~\ref{full:formal} records the source revisions and classical inputs.
 
@@ -603,7 +609,9 @@ and \mathsrc{Mathlib/NumberTheory/LSeries/DirichletContinuation}{283}{completedL
 
 A single prime must work for every character modulo \(Q\), even when
 the rectangle meets the real axis. A second moment suffices for the
-full progression. The sharper count below also applies to sparse sets of primes.
+full progression used in the proof of Theorem~\ref{thm:grh}.
+The sharper count below is retained for the sparse sets of primes in
+Proposition~\ref{prop:analytic-criterion}.
 
 \begin{proposition}\label{prop:twist}
 Let \(Q\ge1\), \((a_0,Q)=1\), \(1/2<\beta<1\), and \(T_0\ge0\).
@@ -1834,6 +1842,89 @@ block index to every selected translate at the cutoff in
 using \src{New/Reduction/PrimeSums}{295}{mainAmount_nonneg}}
 \end{proof}
 
+\paragraph{Why the chain has length of order $\sqrt{x}$.}
+Each theta lift contributes the same remainder $S$ to the determinant
+comparison, so the gain in \eqref{eq:arith} is $mS$.
+The accumulated errors include terms quadratic in $m$.
+For example, the loss $2mfb$ at the fine prime $N$ contributes
+$2mfb\log N=O(fm^2bL)$, since $\log N\le25mL$.
+The single-lift determinant estimate
+\eqref{lift37-single-height} has error $O(DfmbL)$, whose sum over
+$m$ lifts is $O(Dfm^2bL)$. After division by the determinant
+rank, both contributions fit the allowance $O(faL)$ because
+\[
+                 fm^2bL\le4fxbL=4faL.
+\]
+Thus the choice of a power of two with $\sqrt{x}\le m<2\sqrt{x}$
+in Proposition~\ref{prop:scales} gives a linear gain of order
+$\sqrt{x}$ while keeping these quadratic costs within the allowance.
+This balance is also described in
+\href{https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf}{Rubinstein's outline, \S10}.
+
+More explicitly, combine \eqref{eq:arith} with \eqref{eq:fibre} to obtain
+\[
+ R_Q(x)\le R_Q(x_1)-\frac AB R_1(x_1)
+                  +C_{Q,d}\frac{fL}{mB}.
+\]
+The chosen second cutoff makes the first two terms together at most
+$x^{-2}$. Since $f=A\varphi(Q)$, $A/B=x^{o(1)}$ and $L=x^{o(1)}$,
+the last term is $x^{-1/2+o(1)}$. Proposition~\ref{prop:rbound}
+passes this estimate to every sufficiently large real cutoff.
+
+\paragraph{Comparison on a selected subspace.}
+Let \(W=\operatorname{span}\{y_1,\ldots,y_n\}\subseteq V\).
+The bound \(c\) in \eqref{eq:c} and the index \(\delta\) in
+\eqref{eq:index} concern these same columns. The quotient in
+\eqref{eq:chain}, however, is the determinant quotient on the whole
+space \(V\). Proposition~\ref{prop:lower} completes the selected
+family to a basis, and \eqref{eq:rank} controls the resulting cost.
+
+The comparison in \cite[Proposition~5.1]{holtz} identifies a
+possible alternative. To replace the completion step, it would
+suffice to prove, uniformly on the constructed scales,
+\[
+ n(\mathcal A-CfaL)
+ \le c+2\delta-2n\sum_p h_p\log p,
+ \qquad \delta/n=O_{Q,d}(faL),
+\]
+for this same family, with \(C\) depending only on \(Q,d\).
+Substituting \eqref{eq:c} and using \eqref{short37-error-sum}
+would then give
+\[
+ mS\le C'faL+2\sum_p(g_p-h_p)\log p+2\delta/n
+      =O_{Q,d}(faL).
+\]
+The companion note constructs the relative pairing on the terminal image.
+A bound on source Hecke congruences, or surjectivity of the short columns
+onto one sign of an old-level involution, would suffice; see
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/a1a3de85eb418580150c9d112363d4e5e00cc7ea/research/selected-subspace-lattices.pdf}{\emph{Exterior powers on selected theta columns}, \S\S13--17}.
+Separating the identity in the finite Bessel character mean in the proof of \eqref{eq:projected-first-moment} and retaining the unrounded second moment gives
+$D-\dim V_F\le D b^{-10+o(1)}$, where $V_F$ is the span of all
+old translates of the period columns. Integral Schur Hecke products
+of logarithmic support $O(x^{30})$ then fill every spherical system
+on which the period is nonzero, within the height budget. A full
+short basis would follow from nonvanishing on every system. For
+proper visible support a sufficient alternative is a height bound
+on an integral source-order element vanishing exactly on that support.
+See \href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/248a2b6a303d006d8f1c3993d2957cb3f9efc03f/research/period-rank-continuation.pdf}{\emph{Hecke saturation and the remaining period-support condition}, Theorem~1.1, Proposition~2.2 and \S7}.
+
+Group the systems by old type and base-change determinant. Mixed
+packets with at most $b^{10-\varepsilon}$ visible systems together
+cost $o(nfaL)$ for each fixed $\varepsilon>0$. For a single mixed
+residual pair, a congruence ideal and four untwisted principal minors
+bound the local loss. On larger mixed blocks one may take the full
+determinant and divide out the invisible systems. At the last lift
+both groups are definite. An eigenvalue of the untwisted theta Gram
+operator clears the prescribed ratios of twisted to untwisted standard
+$L$-values on its spherical system at coefficient primes away from the
+twist conductor. The total cost on the invisible systems is $o(nfaL)$.
+For $j<m$ the Euler factors above the coefficient prime cancel. It
+remains to bound the signed sum of valuations of the resulting global
+ratios on the invisible systems of the remaining large mixed blocks,
+at the exceptional primes including the support of the scalar witnesses. See
+\href{https://github.com/yutianlee/dirichlet-grh-exposition/blob/bef6c8e2ab192705c6ff4a72b69dbf34cf0d40c1/research/visible-support-congruences.pdf}{\emph{Congruence modules for the visible period space}, Corollary~10.3 and Propositions~11.1--11.3}.
+The proof of Theorem~\ref{thm:arith} uses Proposition~\ref{prop:lower}.
+
 \subsection{The one-sided estimate at every scale}
 
 \begin{proposition}[The one-sided estimate]\label{prop:rbound}
@@ -1922,9 +2013,9 @@ integrated form, Proposition~\ref{prop:analytic-criterion}, applies at fixed \(q
 \mathsrc{Mathlib/NumberTheory/LSeries/DirichletContinuation}{181}{LFunctionTrivChar_residue_one}}
 \end{proof}
 
-\begin{proposition}[A signed mean and a prime sum on a fixed window]\label{prop:alternative-prime-estimates}
-For a fixed prime \(d\) in Proposition~\ref{prop:analytic-criterion}, either
-of the following estimates, for every \(\varepsilon>0\), implies its
+\begin{proposition}[Signed means and a prime sum on a fixed window]\label{prop:alternative-prime-estimates}
+For a fixed prime \(d\) in Proposition~\ref{prop:analytic-criterion}, each
+of the following three estimates, for every \(\varepsilon>0\), implies its
 hypothesis on \(P\). For the first, take an integer \(x_0\) large enough
 for Proposition~\ref{prop:scales}. For each \(N\) divide
 \([x_0,N]\cap\mathbb Z\) into dyadic intervals and then into the
@@ -1935,7 +2026,18 @@ piece use its common data for the signed sum. It suffices that
              \le C_{Q,d,\varepsilon} N^{1/2+\varepsilon}
  \qquad (N\ \text{a sufficiently large integer}).
 \]
-For the second estimate fix \(\lambda>1\) and put
+For the second estimate take an integer \(j_0\) such that
+\(j_0^4\) is large enough for Proposition~\ref{prop:scales}.
+For each \(j\ge j_0\), choose its data at \(x=j^4\) with
+\(\lvert R_Q(x_1)-(A/B)R_1(x_1)\rvert\le x^{-2}\),
+and keep these choices fixed as \(T\) varies. It suffices that
+\begin{equation}\label{eq:arithmetic-fourth-mean}
+ \sum_{j_0\le j\le T}
+ 4j^3\frac{S_{j^4}}{a_{j^4}B_{j^4}}
+ \le C_{Q,d,\varepsilon}T^{2+\varepsilon}
+ \qquad(T\ \text{a sufficiently large integer}).
+\end{equation}
+For the third estimate fix \(\lambda>1\) and put
 \[
  k_y(n)=
  \begin{cases}
@@ -1961,7 +2063,19 @@ On \((n-1,n]\), monotonicity of \(R(y)+\mu_Q\log y\) gives
 by Lemma~\ref{lem:tail}. The first hypothesis therefore gives
 \(P(Y)\le C'_{Q,d,\varepsilon}Y^{-1/2+\varepsilon}\).
 
-For the second, let \(Tf(y)=f(\lambda y)\). The operator
+For the second, the fibre identity and the prescribed error at
+\(x=j^4\) give
+\[
+ \left|\sum_{j_0\le j\le T}4j^3
+ \left(R_Q(j^4)-\frac{S_{j^4}}{a_{j^4}B_{j^4}}\right)\right|
+ \le 4\sum_{j=j_0}^T j^{-5}\le 4\sum_{j=j_0}^\infty j^{-5}.
+\]
+The initial terms \(j<j_0\) contribute a fixed constant. Thus
+\eqref{eq:arithmetic-fourth-mean} is equivalent to the one-sided
+hypothesis of Corollary~\ref{cor:signed-fourth-powers} for this \(d\).
+The corollary gives the required bound on \(P\).
+
+For the third, let \(Tf(y)=f(\lambda y)\). The operator
 \((T-1)(T-\lambda^{-1})\) sends \((1/n-1/y)_+\) to \(k_y(n)\) and
 \(\mu_Q\log y+c_{d,Q}\) to \(\mu_Q(1-\lambda^{-1})\log\lambda\).
 Including the discarded prime powers costs \(O_{d,Q,\lambda}(y^{-2/3})\),
@@ -1971,13 +2085,15 @@ by Lemma~\ref{lem:tail}. Thus \(D(y)=R(y)-R(\lambda y)\) satisfies
 Iteration from a fixed interval \([Y_0,\lambda Y_0]\) gives
 \(D(y)\le C'y^{-\alpha}\), since \(\lambda^{\alpha-1}<1\).
 Now \(R(\lambda^j y)\to0\) by Lemma~\ref{lem:tail}. Telescoping gives
-\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). In both cases the
+\(R(y)\le C'y^{-\alpha}/(1-\lambda^{-\alpha})\). In all three cases the
 positive part of the mean has the required Mellin integral.
 \leanproof{The pointwise argument is
 \src{New/Reduction/OneSidedBound}{200}{eventually_primeRemainder_le_rpow}
 and \src{New/Reduction/Zeros/Criterion}{37}{New.LFunction_ne_zero_of_primeRemainder_le}.
-The first alternative takes a mean before applying Landau's theorem, and
-the second uses two dilations to eliminate the centering constant}
+The first two alternatives take a signed mean before applying Landau's
+theorem. Corollary~\ref{cor:signed-fourth-powers} proves the
+fourth-power interpolation. The third uses two dilations
+to eliminate the centering constant}
 \end{proof}
 \par\endgroup
 
@@ -5512,15 +5628,20 @@ product of its \(f\) chosen places. Its absolute norm is at most
 return. Embed the single prime factor by \(\iota_i(s)\), the identity
 at the other prime. For its central rejected idempotent \(x\) the trace
 sum is unchanged on replacing \(\psi(\iota_i(s))\) by
-\(\psi^\natural(\iota_i(s))\). The squared sum on this slice is bounded
-by the full sum over \(G\). Cauchy--Schwarz gives
+\(\psi^\natural(\iota_i(s))\). Write $e_i=x(1)$. The identity contributes exactly $v e_i$.
+Since $x=x^*=x^2$, the squared sum of its other coefficients is
+$e_i-e_i^2$. Also $\psi^\natural(1)=1$. Subtracting this term
+from \eqref{eq:finite-bessel-coset-count} and applying Cauchy--Schwarz
+on the remaining slice gives, with $n=\varrho+1=m/2$,
 \[
- |\operatorname{tr}r_\psi(x)|
- \le v\sqrt{2\sum_s|x(s)|^2}
- =v\sqrt{2x(1)}\le b^{-4}v .
+ \left|v^{-1}\operatorname{tr}r_\psi(x)-e_i\right|
+      \le \sqrt{e_i(1-e_i)\,2^{-n}/V}.
 \]
-The middle equality uses \(x=x^*=x^2\) at the identity in the group
-algebra. For the error \(A(s)=P_s-r_\psi(s)\), cut it to the set
+Here $V\ge(1-4fb^{-10})^n\ge1/2$ for large data by
+\eqref{eq:finite-bessel-pivot}. The error is smaller than every
+fixed negative power of $b$ because $\log b=o(m)$. In particular
+$|\operatorname{tr}r_\psi(x)|\le b^{-4}v$ as required below.
+For the error \(A(s)=P_s-r_\psi(s)\), cut it to the set
 \(\bar R_0G_i\) from the return estimate. Right convolution by \(x\)
 is an orthogonal projection on square-summable operator-valued
 functions. On each \(h\in\bar R_0\) the resulting value has the same
@@ -10865,6 +10986,40 @@ Its proof is not supplied by the coordinate argument above.
 \Slink{New/UpperBound/Divisibility/HeckeEdges}{L769-L868}{Actual Hecke action and the edge operator};
 \Slink{New/UpperBound/ElementaryDivisors/ElementaryDivisorTheorem}{L1158-L1214}{Frobenius-cycle theorem}.
 
+\paragraph{The divisibility left after marked Hecke transfer.}
+Fix an exceptional prime $p$ and a full mark $\Lambda$. Let
+$S_\Lambda$ be the embeddings inducing a prime of $\Lambda$, as in
+Proposition~\ref{local20-cycle}. In the weight diagram at these embeddings, the marked
+construction removes the height-one columns belonging to $\Phi_a$.
+Write $D_{p,j}(S_\Lambda)$ for the resulting jet valuation before
+the neighbor charge, as defined before
+Lemma~\ref{local20-only-collisions}. The prime $p$ is inert, a full
+mark removes every collision, and that lemma gives
+\[
+ D_{p,j}(S_\Lambda)\ge\frac{g_p}{m}
+       +|\Phi_a\cap S_\Lambda|\frac a{x_1}
+       -\frac{5fa}{mp}.
+\]
+Transferring the marked operators through the first $j+1$ lifts
+costs, by Lemma~\ref{local20-marked-budget}, at most
+\[
+       \frac{\lambda_p}{m}
+                  +|\Phi_a\cap S_\Lambda|\frac a{x_1}.
+\]
+The term from the removed columns therefore cancels in the
+valuation estimate. Every stage retains at least
+\[
+ \frac{g_p}{m}-\frac{5fa}{mp}-\frac{\lambda_p}{m}
+       \ge\frac{g_p-2\lambda_p}{m},
+       \qquad \lambda_p=\frac{16fa}{p}.
+\]
+The finite class expansion preserves this estimate on each
+jointly invariant sum of transferred kernels. Consequently the
+$m$ stages add to $g_p-2\lambda_p$, uniformly in the allowed twist
+and chain datum, as proved in Theorem~\ref{local20-nonsplit-module}.
+The cost of choosing the source module is its colength, obtained
+below from \eqref{short37-exceptional-input}.
+
 The passage from \eqref{short37-exceptional-input} to the local
 colength is elementary.  Set
 \(j=\lceil2mfa/p\rceil\) and \(Y=\prod_{\mathfrak p\in\Lambda}
@@ -10882,11 +11037,11 @@ composition argument above.  Since
 Indeed \(14fa+p/m\le15fa\), since \(p<x_1\le a\).
 Thus one may take
 \(\mathcal S_p=Y^m\mathcal M_p+p^j\mathcal M_p\).
-The local theta valuation proves
-\(v_p(B_{\xi,\Psi}\phi)\ge g_p-2\lambda_p\) on this module,
-uniformly in the allowed twist and chain datum; it uses the
-marked Hecke-transfer identity as well as the single-jet
-divisibility estimate.
+Theorem~\ref{local20-nonsplit-module} gives the same valuation
+bound on the scalar summand $p^j\mathcal M_p$. Together with the
+marked-transfer calculation above, this proves
+$ v_p(B_{\xi,\Psi}\phi)\ge g_p-2\lambda_p$ on $\mathcal S_p$,
+uniformly in the allowed twist and chain datum.
 \Slink{New/UpperBound/Divisibility/LocalDivisibility}{L183-L355}{Valuation and product of marked operators}.
 
 Take the basis \(y_1,\ldots,y_n\) selected in \eqref{eq:rank}
@@ -44927,7 +45082,7 @@ at most \(N^{mfb}\); the original integral branching map
 does not increase the transported gauge.  This proves the
 displayed valuation without a new scalar or normalization.
 
-Finally the earlier coordinate-congruence proof gives
+The coordinate-congruence argument gives
 \(\mathcal A_0\subseteq\mathcal A_\vee\) and
 \(\operatorname{ColengthDvd}
 (\mathcal A_\vee,\mathcal A_L,N^{d_{\rm tot}})\).
@@ -56558,6 +56713,7 @@ whole family.
 
 \begin{checkpointproposition}[The square law with a common finite-character scalar]
 \label{auxturn20-square}
+\leavevmode\par\noindent
 Write $\mathrm{untwistedLiftChar}(s)$ for the splitting character
 of the untwisted $s$-th lift. For $i,j<m$, put
 \begin{equation}
@@ -59745,8 +59901,8 @@ In the earlier account, an upper estimate for a character sum on
 arbitrarily large intervals is converted into zero exclusion by separating
 poles of its transform. This belongs to the line of work of Landau and
 Tur\'an on oscillations of prime-counting remainders \cite{widder,turan}.
-In Parts~\ref{part:criterion} and~\ref{part:arithmetic} the estimate holds
-at every sufficiently large cutoff. The quadratic twist is what permits
+The main proof in Parts~\ref{part:criterion} and~\ref{part:arithmetic}
+uses an estimate at every sufficiently large cutoff. The quadratic twist is what permits
 the shorter residue argument. The shared numerical feature is the choice
 \(m\asymp\sqrt{x}\). In the interval calculation the competing errors
 have sizes \(x/m\) and \(m\). In \eqref{eq:rb} the gain is the explicit
@@ -59764,12 +59920,14 @@ of Jacobi sums at large primes, as in Rubin's construction for
 Gauss sums \cite{rubingauss}.
 
 \paragraph{References to the Lean proof.}
-Each numbered theorem, lemma, proposition and corollary with a proof has
-a Lean citation at the end of that proof. A citation marked
+The source notes at the ends of proofs cite the corresponding formal
+arguments. A citation marked
 \emph{formal context} gives the source passage for the surrounding
 argument or the formal conclusion in which the calculation is used.
 Several intermediate lemmas in the prose break up a single formal
 argument and have no separately named Lean counterpart. Each link points to the cited lines in a fixed revision of the source.
+Corollary~\ref{cor:signed-fourth-powers} gives a classical quadrature
+proof following Holtz \cite[Lemma~2.1]{holtz}.
 The readable Lean project \cite{lean} contains the background results in
 \nolinkurl{grh/src/Lib/} and the proof in \nolinkurl{grh/src/New/}.
 Its main statements and their proofs are collected in
@@ -60073,7 +60231,8 @@ congruence ideals and Selmer groups, \emph{J. Inst. Math. Jussieu}
 
 \bibitem[Hol26]{holtz} O. Holtz, \emph{The Riemann Hypothesis for humans},
 arXiv:2612.03144v1 (2026).
-\href{https://arxiv.org/html/2612.03144v1\#S2}{Lemma~2.1}.
+\href{https://arxiv.org/html/2612.03144v1\#S2}{Lemma~2.1} and
+\href{https://arxiv.org/html/2612.03144v1\#S5}{Proposition~5.1}.
 
 \bibitem[HL00]{honoldlandjev} T. Honold and I. Landjev,
 Linear codes over finite chain rings, \emph{Electron. J. Combin.}
