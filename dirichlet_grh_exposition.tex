@@ -791,6 +791,73 @@ Here convexity and the exceptional-prime count weaken both hypotheses.
 The real-axis test is \src{Lib/Analytic/Landau}{217}{IsPolar.landau}}
 \end{proof}
 
+\begin{corollary}[Signed fourth-power criterion]\label{cor:signed-fourth-powers}
+Let \(q\ge1\), \(Q=18480q\), and let \(\mathcal G\) be a set of primes
+\(d\equiv Q/2-1\pmod Q\), as in Proposition~\ref{prop:analytic-criterion}.
+For each \(d\in\mathcal G\) write \(R=R_{d,Q}\). Suppose that for every
+\(\varepsilon>0\) and all sufficiently large integers \(T\),
+\[
+ S(T):=\sum_{1\le j\le T}4j^3R(j^4)\le C_{d,Q,\varepsilon}T^{2+\varepsilon}.
+\]
+Then for all sufficiently large real \(Y\),
+\[
+ P(Y)=\frac1Y\int_1^Y R(y)\,dy
+ \le C'_{d,Q,\varepsilon}Y^{-1/2+\varepsilon/4}.
+\]
+In particular, the zero-exclusion conclusion of the proposition holds
+with the same \(\delta\).
+\end{corollary}
+\begin{proof}
+We adapt the quadrature argument of Olga Holtz \cite[Lemma~2.1]{holtz}.
+The tail integral in Lemma~\ref{lem:tail} gives a bounded, locally
+absolutely continuous \(R\) with right derivative \(D(y)=A_Q(y)y^{-2}-\mu_Q/y\).
+On \([U,16U]\), \(U\ge1\), the nondecreasing count \(A_Q\) has
+supremum and total variation \(O_{d,Q}(U)\). Since \(y^{-2}\) has
+supremum and variation \(O(U^{-2})\), the product rule for variation
+gives \(\sup|D|+\operatorname{Var}D\ll_{d,Q}U^{-1}\), including all
+jumps. Integration gives \(\operatorname{Var}R\ll_{d,Q}1\).
+
+Set \(F(t)=4t^3R(t^4)\). Its right derivative is
+\[
+ F'_+(t)=12t^2R(t^4)+16t^6D(t^4).
+\]
+On \([J,2J]\) take \(U=J^4\). The substitution \(y=t^4\) preserves
+variation on the corresponding intervals, and the supremum and
+variation of \(t^k\) are \(O(J^k)\) for \(k=2,6\). Hence
+\(\sup|F'_+|+\operatorname{Var}F'_+\ll_{d,Q}J^2\).
+On each unit interval the chord of \(F\) has slope equal to the
+mean of its derivative. The derivative of \(F\) minus this slope is
+bounded almost everywhere by the variation of \(F'_+\) there.
+Integrating from the left endpoint bounds the distance to the chord,
+and hence the trapezoidal error, by that variation.
+Summing on dyadic blocks up to \(T\), including the last partial block,
+costs \(O_{d,Q}(T^2)\). Writing \(H(v)=\int_1^v F(t)\,dt\) for \(v\ge1\),
+we obtain for integers \(T\ge2\)
+\[
+ \int_1^T F(t)\,dt
+ =\tfrac12\bigl(S(T)+S(T-1)-F(1)\bigr)+O_{d,Q}(T^2).
+\]
+
+The hypothesis gives \(H(T)\le C T^{2+\varepsilon}\) for large integers
+\(T\). For \(0\le\theta\le1\), the derivative bound gives
+\(H(T+\theta)-H(T)=\theta F(T)+O_{d,Q}(T^2)\), uniformly in \(\theta\).
+Subtracting \(\theta\) times this identity at \(\theta=1\) yields
+\[
+ H(T+\theta)=(1-\theta)H(T)+\theta H(T+1)+O_{d,Q}(T^2).
+\]
+Both endpoint coefficients are nonnegative, so \(H(v)\le C'v^{2+\varepsilon}\)
+for all sufficiently large real \(v\). Now \(y=t^4\) gives
+\(P(Y)=H(Y^{1/4})/Y\), as claimed. For \(\sigma>1/2\) choose
+\(0<\varepsilon<4(\sigma-1/2)\). Then
+\(\int_1^\infty\max(P(Y),0)Y^{-\sigma}\,dY<\infty\), as required
+by Proposition~\ref{prop:analytic-criterion}.
+\end{proof}
+
+A direct arithmetic estimate for the signed sum \(S(T)\) remains
+unproved by this quadrature argument. Proposition~\ref{prop:rbound}
+below proves a stronger pointwise bound, which also implies the
+displayed hypothesis by summation.
+
 % Local spacing for the closely spaced displays and source notes in Part II.
 \begingroup
 \setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
@@ -6191,15 +6258,42 @@ and outer variables \(y'\). In these coordinates the quadric measure is
 \]
 where \(\beta_0\) is the orbit value and \(Q\) denotes the form on
 the complementary coordinates in the given value-line normalization.
-This identity follows by Fubini disintegration of a sum of orthogonal
-forms. It holds at the specified value: for a compactly supported
-locally constant test the block density is continuous. Away from the
-origin this follows by solving in a coordinate with nonzero derivative.
-At the origin the test is constant on a small ball, whose continuous
-density is the unit-box series above after scaling. Products of such
-tests suffice on a split product. Integrating over the compact outer
-support preserves continuity, so agreement almost everywhere gives
-agreement at \(\beta_0\).
+To obtain the identity at the specified value, we use Jos\'e Brox's
+hyperbolic coordinates \cite[\S\S1--2]{broxcoarea}. At this split
+pair \(A=F\times F\), the block norm is \(x\cdot y\) for
+\(x,y\in F^d\). The skew unit \(\delta=(e,-e)\),
+\(e\in\mathcal O_F^\times\), identifies its scalar value \(t\) with
+\(\delta(t,t)\). This preserves Haar measure since both integral value
+lattices have mass one. The split coordinates likewise give the
+prescribed product measure, with \(\operatorname{vol}(\mathcal O_F)=1\).
+
+Use the first two coordinates of the block, available since \(d=2m+4\ge2\).
+Put \(a=(x_1,x_2)\) and \(\|a\|=\max(|x_1|_F,|x_2|_F)\). For
+\(a\ne0\), interchange the first two entries of both vectors when
+necessary so that \(|x_1|_F=\|a\|\). Subtract the contribution of
+the remaining coordinates from the prescribed scalar value and call the
+difference \(h\). The chart
+\[
+ (y_1,y_2)=(h/x_1-x_2s,\,x_1s),\qquad s\in F,
+\]
+gives \(x_1y_1+x_2y_2=h\). Its determinant in \((h,s)\) is
+\((1/x_1)x_1=1\). Since \(a=0\) is Haar-null, Fubini gives the
+disintegration with \(ds\) and product measure in the remaining variables.
+
+For a compactly supported continuous test, take \(C\) bounding both
+\(y\)-coordinates on its support. Then \(|s|_F\le C/\|a\|\) for every
+value \(h\). This \(s\)-ball has measure at most \(C/\|a\|\), integrable
+on the bounded \(a\)-range since \(\{\|a\|\le q^{-j}\}\) has measure
+\(q^{-2j}\) for residue cardinality \(q\). All other free coordinates
+range over a compact set. The chart is continuous in \(h\) for each
+\(a\ne0\), so dominated convergence gives continuity of the density,
+including at zero and after integration in \(y',u\). Agreement with
+the prescribed continuous quadric disintegration almost everywhere thus
+gives agreement at \(\beta_0\), since value-line Haar measure has full
+support. The same chart applies factor by factor to the
+\hyperref[moment-all-place-block]{blocks at all places in \(T\)} below,
+where integral trace-dual bases give the same dot product at unramified
+quadratic factors and \(\delta^{-1}\) identifies the integral value lattices.
 \Slink{Lib/DiscreteSeries/Bruhat/QuadricBlocks}{L224-L263}{Disintegration in a block},
 \Slink{New/Spanning/Frames/QuadricVolumes}{L48-L121}{Coordinate sizes and blocks}.
 
@@ -59800,6 +59894,10 @@ Studies 129, Princeton University Press, 1993.
 School Notes on \(p\)-adic Hodge Theory}, 2009.
 \href{https://math.stanford.edu/~conrad/papers/notes.pdf}{Authors' text}.
 
+\bibitem[Brox26]{broxcoarea} J. Brox, \emph{Local norm-fiber coarea and
+isolated Fourier estimate}, \S\S1--2, 2026.
+\href{https://github.com/JoseBrox/GRH_distillation/blob/16b62f13bdcc8694919d9224530a5400df5fe7b6/notes/lsernau-local-norm-fiber-coarea.md}{Author's note}.
+
 \bibitem[Bro82]{browncohomology} K. S. Brown, \emph{Cohomology of Groups},
 Graduate Texts in Mathematics \textbf{87}, Springer, 1982.
 \href{https://doi.org/10.1007/978-1-4684-9327-6}{Publisher's edition}.
@@ -59972,6 +60070,10 @@ Corollaries~1 and~3.
 congruence ideals and Selmer groups, \emph{J. Inst. Math. Jussieu}
 \textbf{19} (2020), 1521--1572.
 \href{https://doi.org/10.1017/S1474748018000476}{DOI}.
+
+\bibitem[Hol26]{holtz} O. Holtz, \emph{The Riemann Hypothesis for humans},
+arXiv:2612.03144v1 (2026).
+\href{https://arxiv.org/html/2612.03144v1\#S2}{Lemma~2.1}.
 
 \bibitem[HL00]{honoldlandjev} T. Honold and I. Landjev,
 Linear codes over finite chain rings, \emph{Electron. J. Combin.}
